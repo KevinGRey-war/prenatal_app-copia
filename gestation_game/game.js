@@ -89,14 +89,14 @@ function choose(index){
   const title=document.createElement('strong');title.textContent=(f.good?'✓ Buena elección: ':'✕ Revisemos esta elección: ')+f.name;
   $('feedback').append(title);
   const teaching=document.createElement('div');teaching.className='teaching';
-  for(const [label,text] of [['Por qué: ',f.why||f.explanation],['Ponlo en práctica: ',f.practice||'Busca ayuda sin retrasar la atención.']]){
+  for(const [label,text] of [['Fundamento clínico: ',f.why||f.explanation],['En este caso: ',f.practice||'Busca ayuda sin retrasar la atención.']]){
     const p=document.createElement('p'),b=document.createElement('b');b.textContent=label;p.append(b,document.createTextNode(text));teaching.append(p);
   }
   $('feedback').append(teaching);
   $('reaction').textContent=f.good?'¡Muy bien! ★':'Repasemos juntas';
   clearTimeout(emotionTimer);$('dropzone').classList.remove('error','success');$('dropzone').classList.add(f.good?'success':'error');
   emotionTimer=setTimeout(()=>$('dropzone').classList.remove('error','success'),1800);
-  Music.effect(f.good);speak((f.good?'Correcto. Esta acción ayuda a cuidarte. ':'Esta vez conviene elegir otra acción. Vamos a repasarlo juntas. ')+f.explanation);resize();
+  Music.effect(f.good);speak((f.good?'Bien aplicado. ':'Revisemos esta decisión. ')+f.explanation);resize();
 
 }
 function renderSummary(stats){

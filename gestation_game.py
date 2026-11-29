@@ -83,6 +83,7 @@ STAGES = [
 ]
 
 from obstetric_learning import add_obstetric_cases, SOURCE as OBSTETRIC_SOURCE
+from obstetric_practice import SOURCES as PRACTICE_SOURCES
 add_obstetric_cases(STAGES)
 for stage, label in zip(STAGES, ('Mamá · Inicio del embarazo', 'Mamá · El embarazo avanza',
                                 'Mamá · Crecemos juntos', 'Mamá · Preparándonos para el encuentro',
@@ -93,11 +94,7 @@ SOURCES = [
     OBSTETRIC_SOURCE,
     ("CDC · Comunicar tus preocupaciones", "https://www.cdc.gov/hearher/pregnant-postpartum/index.html"),
     ("OMS · Preeclampsia", "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia"),
-    ("OMS · Alimentación del lactante", "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"),
-    ("CDC · Alimentos seguros en el embarazo", "https://www.cdc.gov/food-safety/foods/pregnant-women.html"),
-    ("CDC · Ácido fólico", "https://www.cdc.gov/folic-acid/about/intake-and-sources.html"),
-    ("CDC · Preparación de fórmula", "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html"),
-    ("FDA · Pescado en el embarazo", "https://www.fda.gov/food/consumers/questions-answers-fdaepa-advice-about-eating-fish-those-who-might-become-or-are-pregnant-or"),
+    *PRACTICE_SOURCES,
 ]
 
 

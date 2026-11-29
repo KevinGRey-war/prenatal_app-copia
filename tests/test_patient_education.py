@@ -10,10 +10,11 @@ class PatientEducationTests(unittest.TestCase):
         guide = learning_guide()
         self.assertEqual(len(guide), 5)
         for stage in STAGES:
-            point = next(p for p in guide if p['situation'] == stage['emergency']['situation'])
+            point = next(p for p in guide if p['title'] == stage['learning_topic'])
             care = next(a for a in stage['foods'] if a['icon'] == 'care')
-            self.assertEqual(point['answer'], care['name'])
-            self.assertIn(point['reason'], care['explanation'])
+            self.assertEqual(point['answer'], stage['learning_answer'])
+            self.assertNotEqual(point['situation'], stage['emergency']['situation'])
+            self.assertNotIn(point['reason'], care['explanation'])
 
     def test_both_quiz_outcomes_teach_with_the_same_reason_and_example(self):
         for questions in EVENTS.values():
@@ -37,6 +38,9 @@ class PatientEducationTests(unittest.TestCase):
                 details = cards[1]['details']
                 self.assertEqual(details['question'], stage['emergency']['situation'])
                 self.assertEqual(details['answer'], action['recommended_action'])
-                self.assertEqual(details['reason'], action['why'])
+                self.assertEqual(details['reason'], action['recap'])
+                self.assertNotEqual(details['reason'], action['why'])
                 self.assertEqual(details['example'], action['practice'])
-                self.assertIn(action['why'], cards[1]['text'])
+                self.assertIn(action['recap'], cards[1]['text'])
+                self.assertIn(action['recommended_action'], cards[1]['text'])
+                self.assertEqual(cards[1]['source_url'], action['source_url'])

@@ -49,3 +49,16 @@ class GameTests(unittest.TestCase):
         result = subprocess.run(['node', 'tests/test_game.cjs'], input=json.dumps(STAGES), text=True,
                                 encoding='utf-8', capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_applied_practice_has_distinct_feedback_and_preserves_saved_choices(self):
+        actions = [a for stage in STAGES for a in stage['foods']]
+        self.assertEqual(len({a['why'] for a in actions}), 45)
+        self.assertEqual(len({a['practice'] for a in actions}), 45)
+        self.assertEqual(len({a['recap'] for a in actions if not a['good']}), 20)
+        # Stored histories identify cards by index. Keep their skill and polarity.
+        for stage in STAGES:
+            self.assertEqual([a['icon'] for a in stage['foods']],
+                             ['care', 'support', 'message', 'calendar', 'record',
+                              'clock', 'ignore', 'fruit', 'tea'])
+            self.assertEqual([a['good'] for a in stage['foods']], [True]*5 + [False]*4)
+            self.assertTrue(all(a['source_url'].startswith('https://') for a in stage['foods']))

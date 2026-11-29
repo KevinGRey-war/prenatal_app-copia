@@ -6,13 +6,18 @@ from feedback_examples import example_for
 class ObstetricQuestionTests(unittest.TestCase):
     def test_quiz_event_matches_the_corresponding_game_stage(self):
         from gestation_game import STAGES
+        from obstetric_learning import CASES
+        taught_by_topic = {case[0]: case for case in CASES}
         for stage in STAGES:
             event_question = EVENTS[stage['name']][0]
-            self.assertIn(stage['emergency']['situation'], event_question['q'])
+            taught = taught_by_topic[stage['learning_topic']]
+            self.assertIn(taught[1], event_question['q'])
+            self.assertEqual(event_question['corr'], stage['learning_answer'])
+            self.assertNotEqual(stage['emergency']['situation'], taught[1])
             safe_action = next(f for f in stage['foods'] if f['icon'] == 'care')
-            self.assertEqual(event_question['corr'], safe_action['name'])
-            self.assertIn(event_question['bien'], safe_action['explanation'])
-            self.assertIn('Ponlo en práctica:', safe_action['explanation'])
+            self.assertTrue(safe_action['good'] and safe_action['recommended_action'])
+            self.assertNotIn(event_question['bien'], safe_action['explanation'])
+            self.assertIn('En este caso:', safe_action['explanation'])
 
     def test_each_stage_has_three_required_event_questions(self):
         original = [dict(q=f'Original {i}', opts=['A', 'B'], corr='A') for i in range(10)]

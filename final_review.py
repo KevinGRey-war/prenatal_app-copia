@@ -29,14 +29,18 @@ def review_cards(answers, actions):
               'text': 'Hola, soy Nia, la asistente de inteligencia artificial de esta aplicación prenatal. En el test aprendiste y en el juego practicaste cómo cuidarte. Ahora repasaremos con calma solo las respuestas y decisiones que necesitan refuerzo. Equivocarte aquí es una oportunidad para aprender. Te explicaré qué puedes hacer y por qué, con ejemplos. Esta orientación educativa acompaña la atención de tu equipo de salud.'}]
     cards.extend(test_error_cards(answers))
     for row in wrong_actions:
+        reason = row.get('recap') or row.get('why', row['explanation'])
+        recommended = row.get('recommended_action', '')
+        example = row.get('practice', '')
+        next_action = f'\nLa acción indicada es: {recommended}.' if recommended else ''
         cards.append({'title': 'Juego · ' + row['stage'],
                       'details': {'question': row.get('situation', row['stage']), 'choice': row['name'],
-                                  'answer': row.get('recommended_action', ''),
-                                  'reason': row.get('why', row['explanation']),
-                                  'example': row.get('practice', '')},
-                      'text': f"Elegiste: {row['name']}.\nVamos a revisarlo juntas. {row['explanation']}\nNo necesitas saber un diagnóstico para pedir ayuda. Tus síntomas y tus dudas merecen atención.",
-                      'source': 'CDC · Señales de alarma materna',
-                      'source_url': 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html'})
+                                  'answer': recommended,
+                                  'reason': reason,
+                                  'example': example},
+                      'text': f"Elegiste: {row['name']}.\nQuédate con esta idea: {reason}{next_action}\n{example}",
+                      'source': row.get('source', 'CDC · Señales de alarma materna'),
+                      'source_url': row.get('source_url', 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html')})
     if not wrong_answers and not wrong_actions:
         cards.append({'title': '¡Sin errores en las dos actividades!', 'text': 'No hay respuestas equivocadas que repasar. Gracias por practicar cómo cuidarte y buscar ayuda.'})
     count = len(wrong_actions)
