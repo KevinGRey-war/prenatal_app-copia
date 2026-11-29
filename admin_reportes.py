@@ -249,6 +249,8 @@ def cargar_registros_locales(ruta_db):
     conexion = sqlite3.connect(str(ruta), timeout=10)
 
     try:
+        if not conexion.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ranking'").fetchone():
+            return pd.DataFrame(columns=['ID', 'Usuario', 'Puntaje', 'Trimestre', 'Fecha', 'Origen'])
         datos = pd.read_sql_query(
             """
             SELECT
@@ -444,10 +446,16 @@ with st.sidebar:
         st.rerun()
 
 
+from admin_learning import show_learning_admin
+show_learning_admin(str(RANKING_DB_PATH))
+
+st.divider()
+st.subheader('Registros anteriores y reportes del test')
+st.caption('Esta sección conserva los registros históricos del test. El detalle de las dos actividades está en Seguimiento educativo.')
 registros = cargar_registros_locales(str(RANKING_DB_PATH))
 
 if registros.empty:
-    st.info("Todavía no existen resultados guardados.")
+    st.info("Todavía no existen registros históricos del test.")
     st.stop()
 
 f1, f2, f3 = st.columns([1.4, 1.2, 1.2])

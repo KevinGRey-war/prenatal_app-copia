@@ -30,7 +30,13 @@ El usuario confirmó sustituir los umbrales por cantidad de errores en el juego 
 | Desde el 70 % y menos del 90 % | Riesgo educativo leve |
 | Desde el 90 % hasta el 100 % | Sin riesgo educativo |
 
-Antes de elegir una tarjeta se muestra «Por evaluar». Durante la partida el resultado es provisional; al completar las cinco decisiones adecuadas se calcula el resultado definitivo. Con cero, uno, dos, tres o cuatro errores, los porcentajes finales son 100 %, 83,33 %, 71,43 %, 62,5 % y 55,56 %, respectivamente. La clasificación y el porcentaje coinciden en el tablero, la explicación final y el ranking. Estas categorías no representan riesgo clínico. El test conserva su escala de diez respuestas: 0–6 alto, 7–8 leve y 9–10 sin riesgo educativo.
+Antes de elegir una tarjeta se muestra «Por evaluar». Durante la partida el resultado es provisional; al completar las cinco decisiones adecuadas se calcula el resultado definitivo. Con cero, uno, dos, tres o cuatro errores, los porcentajes finales son 100 %, 83,33 %, 71,43 %, 62,5 % y 55,56 %, respectivamente. La misma métrica determina el nivel del cierre y del ranking; el desglose numérico final se consulta en administración. Estas categorías no representan riesgo clínico. El test conserva su escala de diez respuestas: 0–6 alto, 7–8 leve y 9–10 sin riesgo educativo.
+
+## Resultados para la participante y para administración
+
+En el cierre narrado del juego se comunica el nivel de riesgo educativo sin recuentos ni porcentajes de aciertos. Tras la narración queda visible ese nivel. El ranking público conserva la posición, el puntaje conjunto y el riesgo educativo del juego; el resultado de este recorrido se distingue de los mejores resultados históricos.
+
+El panel administrativo, bajo su autenticación existente, muestra el detalle de los nuevos recorridos: participante, etapa, fecha, estado, aciertos, errores, porcentajes, categorías y puntaje conjunto. Permite consultar respuestas y decisiones con su fundamento y ejemplo, filtrar los aspectos por reforzar y descargar el detalle en CSV. Cada intento se guarda una sola vez aunque la pantalla se vuelva a ejecutar. Los registros históricos conservan sus puntajes sin inventar respuestas que nunca se almacenaron. El nuevo detalle se guarda en la base local; no se envía a servicios externos.
 
 ## Base del contenido revisado
 

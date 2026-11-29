@@ -112,7 +112,7 @@ function renderSummary(stats){
   const last=stages[stages.length-1];
   $('completionArt').innerHTML=art(last.art_index??stages.length-1);$('completionArt').setAttribute('aria-label',last.short);
   $('completionTitle').textContent='¡Completaste tu práctica!';
-  $('finalScore').textContent=`${stats.good} aciertos de ${stats.attempts} elecciones · ${percent(stats.accuracy)} · ${stats.errors} ${stats.errors===1?'error':'errores'} · ${stages.length===1?last.name:stages.length+' etapas recorridas'}`;
+  $('finalScore').textContent=`Práctica completada · ${stages.length===1?last.name:stages.length+' etapas recorridas'}`;
   $('finalRisk').textContent=E.risk(stats.accuracy)+'. Esta categoría mide aprendizaje, no riesgo clínico.';
   const mistakes=state.history.filter(h=>!h.good);$('review').replaceChildren();
   if(!mistakes.length){const p=document.createElement('p');p.textContent='¡Sin errores! Reconociste decisiones que ayudan a buscar atención oportuna en esta etapa.';$('review').append(p);}

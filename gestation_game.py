@@ -148,8 +148,14 @@ def show_game(database_path=None, participant=None, *, stage_name):
             ]
             try:
                 save_score(database_path, participant, "game", score)
+                from learning_attempts import save_test_attempt, save_game_attempt
+                answers = st.session_state.get('answers', [])
+                if len(answers) == 10:
+                    attempt_id = st.session_state.setdefault('learning_attempt_id', uuid.uuid4().hex)
+                    save_test_attempt(database_path, attempt_id, participant, stage_name, answers)
+                    save_game_attempt(database_path, attempt_id, participant, stage_name, st.session_state.game_review)
             except sqlite3.Error:
-                st.warning("Tu recorrido está completo, pero no se pudo guardar el puntaje conjunto.")
+                st.warning("Tu recorrido está completo, pero no se pudo guardar todo el resultado y su detalle.")
             return score
     return None
 

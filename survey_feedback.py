@@ -1,9 +1,11 @@
 """Voice review appended to the original survey's result screen."""
 import streamlit as st
+import uuid
 
 
 
 def reset_attempt():
+    st.session_state.learning_attempt_id = uuid.uuid4().hex
     st.session_state.answers = []
     st.session_state.update(pts=0, idx=0, resp=False, fb="", correcto=False,
                             respuesta_seleccionada=None, ranking_guardado=False)

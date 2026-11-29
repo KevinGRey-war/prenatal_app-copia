@@ -2,7 +2,7 @@
 import sqlite3
 from contextlib import contextmanager
 import unicodedata
-from learning_metrics import game_accuracy, game_risk, format_percentage, show_game_metric
+from learning_metrics import game_accuracy, game_risk, show_game_risk
 
 
 def identity(name):
@@ -92,21 +92,20 @@ def show_learning_ranking(path, name, current_test=None, current_game=None):
         st.warning('No se pudo consultar el puntaje conjunto. Tus resultados de esta actividad siguen visibles.')
         return
     st.subheader('Tu aprendizaje, un solo puntaje')
-    st.caption('Test: 50 puntos · Juego: 50 puntos. Se conserva tu mejor resultado de cada actividad. '
-               'El juego se calcula por aciertos entre elecciones realizadas. Las categorías de riesgo educativo se evalúan por separado.')
+    st.caption('El ranking reúne el aprendizaje del test y del juego, con el mismo peso para ambas actividades.')
     own = next((r for r in rows if r['person'] == identity(name)), None)
     if current_test is not None and current_game is not None:
         st.metric('Puntaje conjunto de este recorrido', f"{(current_test + current_game)/2:.1f}/100")
-        st.caption(f"Este recorrido · Test: {current_test:g}/100 · Juego: {format_percentage(current_game)} de aciertos · {game_risk(current_game).lower()}")
+        show_game_risk(current_game)
+    elif own and own['complete']:
+        show_game_risk(own['game'])
     if own and own['complete']:
         st.caption(f"Tu mejor puntaje combinado en el ranking: {own['puntos']:g}/100")
-    show_game_metric()
-    st.caption('Test: aciertos ÷ 10 × 100. Puntaje conjunto: (porcentaje del test + porcentaje del juego) ÷ 2. '
-               'Cada actividad aporta hasta 50 puntos de los 100 del ranking.')
+    st.caption('La tabla conserva los mejores resultados de cada actividad. El nivel mostrado corresponde al juego de ese registro.')
     completed = [r for r in rows if r['complete']][:10]
     if completed:
-        st.dataframe([{'Participante': r['nombre'], 'Test /50': round(r['test']/2, 1),
-                       'Juego /50': round(r['game']/2, 1), 'Total /100': r['puntos']} for r in completed],
+        st.dataframe([{'Posición': i, 'Participante': r['nombre'], 'Puntaje conjunto': r['puntos'],
+                       'Riesgo educativo del juego': game_risk(r['game'])} for i, r in enumerate(completed, 1)],
                      hide_index=True, use_container_width=True)
     else:
         st.info('El ranking conjunto se habilita al completar un test y el recorrido del juego.')

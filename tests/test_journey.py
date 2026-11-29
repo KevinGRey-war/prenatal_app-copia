@@ -72,6 +72,12 @@ class JourneyTests(unittest.TestCase):
             self.assertEqual(app.session_state['journey_game_score'], 83.33)
             self.assertEqual({r['stage'] for r in app.session_state['game_review']}, {selected_stage})
             self.assertEqual(sum(not r['good'] for r in app.session_state['game_review']), 1)
+            from learning_attempts import read_attempts
+            stored = read_attempts(str(Path(folder) / 'route.db'))
+            self.assertEqual(len(stored), 1)
+            self.assertEqual(stored[0]['stage'], selected_stage)
+            self.assertEqual((stored[0]['test_correct'], stored[0]['game_correct'], stored[0]['game_errors']), (9, 5, 1))
+            self.assertEqual(stored[0]['game_risk'], 'Riesgo educativo leve')
             cards = tutor.call_args.args[0]
             self.assertEqual(len(cards), 4)  # Introduction, one quiz error, one game error, closing.
             self.assertFalse(tutor.call_args.kwargs['compact'])

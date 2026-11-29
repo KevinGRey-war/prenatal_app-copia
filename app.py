@@ -1343,6 +1343,15 @@ elif st.session_state.fase == "final":
     st.session_state.test_completed = True
     st.session_state.journey_test_score = st.session_state.pts
 
+    from learning_attempts import save_test_attempt
+    from uuid import uuid4
+    attempt_id = st.session_state.setdefault('learning_attempt_id', uuid4().hex)
+    try:
+        save_test_attempt(RANKING_DB_PATH, attempt_id, st.session_state.user,
+                          st.session_state.trimestre, st.session_state.answers)
+    except sqlite3.Error:
+        st.warning('No se pudo guardar el detalle del test. Tu resultado sigue disponible en esta sesión.')
+
     if not st.session_state.ranking_guardado:
 
         guardar_resultado(

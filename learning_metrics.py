@@ -19,7 +19,7 @@ GAME_METRIC_GUIDE = (
 
 
 def show_game_metric(correct=None, total=None):
-    """Keep the scoring rules visible after the spoken recap and in the ranking."""
+    """Explain the numerical scoring rules in the administrator's report."""
     import streamlit as st
     with st.container(border=True):
         st.markdown('**Métrica de aciertos del juego**')
@@ -31,6 +31,29 @@ def show_game_metric(correct=None, total=None):
         st.write(GAME_METRIC_RANGES)
         st.caption('Elecciones realizadas = aciertos + errores. Las tarjetas no elegidas no cuentan. '
                    'Esta clasificación mide aprendizaje, no riesgo clínico.')
+
+
+def show_game_risk(percentage):
+    import streamlit as st
+    label = game_risk(percentage)
+    message = f'**Tu nivel de riesgo educativo en el juego: {label.lower()}.**'
+    ink, background = ('#53376b', '#f5edf9') if percentage is None else (
+        ('#812438', '#fff0f2') if percentage < 70 else
+        ('#634400', '#fff5d8') if percentage < 90 else ('#24583e', '#edf8f1'))
+    st.markdown(f'''<style>
+    .st-key-patient_game_risk [data-testid="stAlert"] {{background:{background}!important;border:1px solid {ink};border-radius:14px;}}
+    .st-key-patient_game_risk [data-testid="stAlert"] * {{color:{ink}!important;}}
+    </style>''', unsafe_allow_html=True)
+    with st.container(key='patient_game_risk'):
+        if percentage is None:
+            st.info(message)
+        elif percentage < 70:
+            st.error(message + ' Repasa las decisiones que revisamos juntas para reconocer cuándo pedir ayuda.')
+        elif percentage < 90:
+            st.warning(message + ' Vas avanzando. Refuerza las decisiones revisadas para aplicar lo aprendido con más seguridad.')
+        else:
+            st.success(message + ' Sigue poniendo en práctica lo aprendido para cuidarte y pedir apoyo.')
+    st.caption('Este resultado describe tu aprendizaje; no evalúa tu salud ni la de tu bebé.')
 
 
 def game_accuracy(correct, total):

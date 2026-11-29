@@ -52,7 +52,8 @@ st.button('Continuar', disabled=not ready)
         self.assertIn('Ejemplo', cards[1]['text'])
         self.assertIn('Posparto', cards[2]['title'])
         self.assertIn('No retrases', cards[2]['text'])
-        self.assertIn('9 de 10', cards[-1]['text'])
+        self.assertIn('Tu nivel en el test es: sin riesgo educativo', cards[-1]['text'])
+        self.assertNotIn('9 de 10', cards[-1]['text'])
 
     def test_incomplete_data_does_not_invent_success(self):
         self.assertEqual(review_cards([], self.actions), [])
@@ -70,5 +71,6 @@ st.button('Continuar', disabled=not ready)
             actions = [dict(good=True, stage='Etapa', name='Pedir ayuda', explanation='Atención inmediata.')] * correct
             actions += [dict(good=False, stage='Etapa', name='Esperar', explanation='Busca ayuda.')] * errors
             closing = review_cards(self.answers, actions)[-1]['text']
-            self.assertIn(f'{correct} de {correct + errors} elecciones realizadas', closing)
-            self.assertIn(f'{percentage} % de aciertos, {risk}', closing)
+            self.assertIn(f'en el juego es: {risk}', closing)
+            self.assertNotIn('aciertos', closing)
+            self.assertNotIn('%', closing)
