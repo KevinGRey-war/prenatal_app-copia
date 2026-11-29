@@ -1081,6 +1081,30 @@ elif st.session_state.fase == "ranking":
 
 elif st.session_state.fase == "test":
 
+    st.markdown('''<style>
+    /* Keep the patient's choice distinct from the correct/incorrect row color. */
+    .stRadio [data-baseweb="radio"] > div:first-child {
+        width:20px!important;height:20px!important;min-width:20px;
+        box-sizing:border-box;border:2px solid #A494B2!important;
+        background:#FFFFFF!important;border-radius:50%;opacity:1!important;
+        display:flex;align-items:center;justify-content:center;
+    }
+    .stRadio [data-baseweb="radio"] > div:first-child > div {
+        width:10px!important;height:10px!important;border-radius:50%;
+        background:transparent!important;opacity:0;
+    }
+    .stRadio [data-baseweb="radio"]:has(input:checked) {opacity:1!important}
+    .stRadio [data-baseweb="radio"]:has(input:checked) > div:first-child {
+        border-color:#783A9B!important;box-shadow:0 0 0 3px #EADAF3;
+    }
+    .stRadio [data-baseweb="radio"]:has(input:checked) > div:first-child > div {
+        background:#783A9B!important;opacity:1!important;
+    }
+    .stRadio [data-baseweb="radio"]:has(input:focus-visible) > div:first-child {
+        outline:2px solid #783A9B;outline-offset:4px;
+    }
+    </style>''', unsafe_allow_html=True)
+
     from test_music import show_test_music
     show_test_music(narrating=st.session_state.resp)
 
@@ -1204,7 +1228,9 @@ elif st.session_state.fase == "test":
             actual["opts"],
             index=actual["opts"].index(seleccionada) if respondida else None,
             format_func=mostrar_opcion,
-            key=f"r_{st.session_state.idx}",
+            # Feedback labels change after verification. A separate disabled
+            # widget uses the saved choice instead of resetting its checked dot.
+            key=f"r_{st.session_state.idx}_review" if respondida else f"r_{st.session_state.idx}",
             disabled=st.session_state.resp,
             label_visibility="collapsed"
         )

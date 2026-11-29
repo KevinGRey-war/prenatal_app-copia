@@ -114,6 +114,8 @@ class SurveyTests(unittest.TestCase):
                 next(b for b in app.button if b.label == "VERIFICAR").click().run()
                 self.assertFalse(app.exception)
                 self.assertTrue(app.session_state["resp"])
+                reviewed = next(r for r in app.radio if r.disabled)
+                self.assertEqual(reviewed.value, answer, "La selección debe seguir marcada al verificar")
                 for block in app.markdown:
                     self.assertNotIn("<div class='error-box'>", block.value)
                     self.assertNotIn("<div class='success-box'>", block.value)
