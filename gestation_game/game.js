@@ -54,22 +54,26 @@ function art(stage){
   return `<span class="character stage-${stage}" aria-hidden="true"></span>`;
 }
 function render(){
+  if(!stages.length)return;
+  $('introText').textContent=stages.length===1?`Tu test fue de ${stages[0].name.toLowerCase()}. Ahora aplica lo aprendido en un caso de esa misma etapa: elige qué harías para cuidarte y pedir ayuda.`:'Aplica lo aprendido: elige acciones para cuidarte y pedir ayuda durante el embarazo y el posparto.';
   $('intro').hidden=state.started;$('board').hidden=!state.started||state.done;$('summary').hidden=!state.done;
   $('pause').disabled=!state.started||state.done;
   if(!state.started){resize();return;}
   const s=stages[state.stage],stats=E.stats(state,stages);
+  const artIndex=s.art_index??state.stage;
   $('correct').textContent=stats.good;$('errors').textContent=stats.errors;$('risk').textContent=E.risk(stats.errors);
   $('timeline').replaceChildren(...stages.map((stage,i)=>{const li=document.createElement('li');li.className=i===state.stage?'active':i<state.stage?'complete':'';
     const icon=document.createElement('b');icon.textContent=i<state.stage?'✓':stage.icon;li.append(icon,document.createTextNode(stage.name));if(i===state.stage)li.setAttribute('aria-current','step');return li;}));
+  $('timeline').style.gridTemplateColumns=`repeat(${stages.length},minmax(0,1fr))`;
   $('weeks').textContent=s.weeks;$('stageTitle').textContent=s.name;$('focus').textContent=s.focus;
-  $('illustration').innerHTML=art(state.stage);$('illustration').setAttribute('aria-label',s.short+'; ilustración educativa');
+  $('illustration').innerHTML=art(artIndex);$('illustration').setAttribute('aria-label',s.short+'; ilustración educativa');
   $('illustration').style.transform=`scale(${.88+.12*stats.stageGood/stats.target})`;
   $('figureLabel').textContent=s.short;$('growth').max=stats.target;$('growth').value=stats.stageGood;
   $('progressLabel').textContent=`Aprendizaje de la etapa: ${stats.stageGood} de ${stats.target} elecciones adecuadas`;
   $('recipientHint').textContent='Practica lo que tú puedes hacer para cuidarte. Los puntos representan aprendizaje.';
   $('eventTitle').textContent=s.emergency.title;
   $('eventSituation').textContent=s.emergency.situation;
-  const order=s.foods.map((_,i)=>i).sort((a,b)=>((a*7+state.stage*3)%9)-((b*7+state.stage*3)%9));
+  const order=s.foods.map((_,i)=>i).sort((a,b)=>((a*7+artIndex*3)%9)-((b*7+artIndex*3)%9));
   $('foods').replaceChildren(...order.map(i=>{const f=s.foods[i],used=state.chosen.includes(`${state.stage}:${i}`),button=document.createElement('button');
     button.type='button';button.className='food'+(used?' chosen '+(f.good?'good':'bad'):'');button.disabled=used||voiceBusy;button.draggable=!used&&!voiceBusy;
     button.setAttribute('aria-label',`${f.name}. ${f.detail}. Para ${f.recipient}${used?'. Ya elegida':''}`);
@@ -77,7 +81,7 @@ function render(){
     for(const [tag,cls,text] of [['b','',f.name],['small','',f.detail],['span','recipient','Para '+f.recipient]]){const el=document.createElement(tag);el.className=cls;el.textContent=text;button.append(el);}
     if(used){const mark=document.createElement('span');mark.className='check';mark.textContent=f.good?'✓':'✕';button.append(mark);}
     button.onclick=()=>choose(i);button.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='copy';};return button;}));
-  $('next').disabled=!stats.ready||voiceBusy;$('next').textContent=state.stage===4?'FINALIZAR Y ESCUCHAR REPASO →':'SIGUIENTE ETAPA →';
+  $('next').disabled=!stats.ready||voiceBusy;$('next').textContent=state.stage===stages.length-1?'FINALIZAR Y ESCUCHAR REPASO →':'SIGUIENTE ETAPA →';
   const remaining=stats.target-stats.stageGood;
   $('hint').textContent=voiceBusy?'Escucha la explicación antes de elegir otra acción o avanzar.':stats.ready?'¡Etapa completada! Puedes seguir explorando o avanzar.':`Descubre ${remaining} ${remaining===1?'elección adecuada':'elecciones adecuadas'} más para avanzar.`;
   if(state.done)renderSummary(stats);resize();
@@ -100,13 +104,16 @@ function choose(index){
 
 }
 function renderSummary(stats){
-  $('finalScore').textContent=`${stats.good} elecciones adecuadas · ${stats.errors} ${stats.errors===1?'error':'errores'} · 5 etapas recorridas`;
+  const last=stages[stages.length-1];
+  $('completionArt').innerHTML=art(last.art_index??stages.length-1);$('completionArt').setAttribute('aria-label',last.short);
+  $('completionTitle').textContent='¡Completaste tu práctica!';
+  $('finalScore').textContent=`${stats.good} elecciones adecuadas · ${stats.errors} ${stats.errors===1?'error':'errores'} · ${stages.length===1?last.name:stages.length+' etapas recorridas'}`;
   $('finalRisk').textContent=E.risk(stats.errors)+'. Esta categoría mide aprendizaje, no riesgo clínico.';
   const mistakes=state.history.filter(h=>!h.good);$('review').replaceChildren();
   if(!mistakes.length){const p=document.createElement('p');p.textContent='¡Sin errores! Practicaste acciones de cuidado y búsqueda oportuna de ayuda. Los alimentos no sustituyen la atención de una emergencia.';$('review').append(p);}
   for(const h of mistakes){const f=stages[h.stage].foods[h.index],d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');
     s.textContent=stages[h.stage].name+' · '+f.name;p.textContent=f.explanation;d.append(s,p);d.open=true;$('review').append(d);}
-  const recap=document.createElement('details'),heading=document.createElement('summary');heading.textContent='Repasar las cinco etapas';recap.append(heading);
+  const recap=document.createElement('details'),heading=document.createElement('summary');heading.textContent=stages.length===1?'Repasar '+last.name.toLowerCase():'Repasar las etapas';recap.append(heading);
   for(const s of stages){const p=document.createElement('p');p.textContent=s.name+': '+s.lesson;recap.append(p);}$('review').append(recap);
 }
 $('start').onclick=async()=>{state.started=true;save();render();await Music.start();musicLabel();};

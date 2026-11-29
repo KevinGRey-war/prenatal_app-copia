@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
-from gestation_game import STAGES
+from gestation_game import game_stages
 
 
 class JourneyTests(unittest.TestCase):
@@ -22,7 +22,9 @@ class JourneyTests(unittest.TestCase):
         }
         if(!state.done)throw Error('Game incomplete');
         process.stdout.write(JSON.stringify({history:state.history.map(({stage,index})=>({stage,index}))}));'''
-        payload = json.loads(subprocess.check_output(['node', '-e', engine_script], input=json.dumps(STAGES).encode()))
+        selected_stage = 'Posparto'
+        selected = game_stages(selected_stage)
+        payload = json.loads(subprocess.check_output(['node', '-e', engine_script], input=json.dumps(selected).encode()))
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'RANKING_DB_PATH': str(Path(folder) / 'route.db')}), patch('prenatal_tutor.show_tutor', return_value=False) as tutor:
             # The recap module retains its imported callable across AppTest runs.
             recap_patch = patch('journey_completion.show_tutor', tutor)
@@ -32,7 +34,7 @@ class JourneyTests(unittest.TestCase):
             app.text_input[0].set_value('Ruta completa de prueba')
             next(b for b in app.button if b.label == 'COMENZAR EXPERIENCIA').click().run()
             self.assertEqual(app.session_state['fase'], 'etapa')
-            app.selectbox[0].select('Primer trimestre')
+            app.selectbox[0].select(selected_stage)
             next(b for b in app.button if b.label == 'COMENZAR TEST').click().run()
             # AppTest retains removed login widgets across reruns; rebind the same state.
             keys = ['fase','user','examen','trimestre','pts','idx','resp','fb','correcto',
@@ -61,12 +63,14 @@ class JourneyTests(unittest.TestCase):
             app.run()
             next(b for b in app.button if b.label == 'CONTINUAR AL JUEGO').click().run()
             self.assertEqual(app.session_state['fase'], 'juego')
+            self.assertEqual(app.session_state['game_stage_name'], selected_stage)
             tutor.return_value = False
             with patch('gestation_game.components.declare_component', return_value=lambda **kwargs: payload):
                 app.run()
             self.assertFalse(app.exception)
             self.assertEqual(app.session_state['fase'], 'repaso_juego')
-            self.assertEqual(app.session_state['journey_game_score'], 96.15)
+            self.assertEqual(app.session_state['journey_game_score'], 83.33)
+            self.assertEqual({r['stage'] for r in app.session_state['game_review']}, {selected_stage})
             self.assertEqual(sum(not r['good'] for r in app.session_state['game_review']), 1)
             cards = tutor.call_args.args[0]
             self.assertEqual(len(cards), 4)  # Introduction, one quiz error, one game error, closing.
@@ -78,7 +82,7 @@ class JourneyTests(unittest.TestCase):
             app.run()
             next(b for b in app.button if b.label == 'VER RANKING').click().run()
             self.assertEqual(app.session_state['fase'], 'ranking')
-            self.assertTrue(any('93.1/100' in m.value for m in app.metric))
+            self.assertTrue(any('86.7/100' in m.value for m in app.metric))
             next(b for b in app.button if b.label == 'FINALIZAR Y VOLVER AL INICIO').click().run()
             self.assertEqual(app.session_state['fase'], 'login')
             self.assertEqual(app.session_state['user'], '')

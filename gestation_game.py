@@ -106,30 +106,42 @@ def artwork_payload():
             for name, filename in (("characters", "maternal-stages-v3.png"), ("foods", "foods-v2.png"))}
 
 
-def show_game(database_path=None, participant=None):
+def game_stages(stage_name):
+    """One practice stage, preserving its original illustration position."""
+    for index, stage in enumerate(STAGES):
+        if stage['name'] == stage_name:
+            return [dict(stage, art_index=index)]
+    raise ValueError('La etapa del juego debe coincidir con una etapa válida del test.')
+
+
+def show_game(database_path=None, participant=None, *, stage_name):
+    stages = game_stages(stage_name)
     st.markdown('''<style>
     [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:only-child){display:none!important}
     @media(min-width:769px){.block-container{padding-top:12px!important;padding-bottom:0!important;max-width:1500px!important}}
     </style>''', unsafe_allow_html=True)
-    if st.session_state.get('game_content_version') != 'obstetric-actions-v4':
+    if (st.session_state.get('game_content_version') != 'obstetric-selected-stage-v1'
+            or st.session_state.get('game_stage_name') != stage_name):
         st.session_state.nutrition_session = uuid.uuid4().hex
-        st.session_state.game_content_version = 'obstetric-actions-v4'
+        st.session_state.game_content_version = 'obstetric-selected-stage-v1'
+        st.session_state.game_stage_name = stage_name
         st.session_state.game_completed = False
         st.session_state.pop('journey_game_score', None)
+        st.session_state.pop('game_review', None)
     if "nutrition_session" not in st.session_state:
         st.session_state.nutrition_session = uuid.uuid4().hex
     # A stable component key preserves playback and the board across reruns.
     game = components.declare_component("gestation_nutrition", path=str(ROOT))
-    result = game(stages=STAGES, session=st.session_state.nutrition_session, sources=SOURCES,
+    result = game(stages=stages, session=st.session_state.nutrition_session, sources=SOURCES,
          artwork=artwork_payload(),
          key="gestation_nutrition_" + st.session_state.nutrition_session, default=None)
     if result is not None and database_path and participant:
         from learning_score import validated_game_score, save_score
         import sqlite3
-        score = validated_game_score(result, STAGES)
+        score = validated_game_score(result, stages)
         if score is not None:
             st.session_state.game_review = [
-                dict(stage=STAGES[row['stage']]['name'], **STAGES[row['stage']]['foods'][row['index']])
+                dict(stage=stages[row['stage']]['name'], **stages[row['stage']]['foods'][row['index']])
                 for row in result['history']
             ]
             try:

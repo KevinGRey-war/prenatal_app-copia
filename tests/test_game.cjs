@@ -29,4 +29,15 @@ assert.deepEqual(E.restore(JSON.stringify({history:[{stage:4,index:0}],started:t
 let perfect={...E.fresh(),started:true};
 for(const stage of stages){stage.foods.forEach((f,i)=>{if(f.good)perfect=E.choose(perfect,stages,i);});perfect=E.next(perfect,stages);}
 assert.equal(perfect.done,true);assert.equal(E.stats(perfect,stages).errors,0);
-console.log('Game transitions, all five stages, duplicate prevention, persistence and risk boundaries passed.');
+for(const stage of stages){
+  const selected=[stage];let practice={...E.fresh(),started:true};
+  assert.equal(E.next(practice,selected),practice,'Selected stage cannot be skipped');
+  stage.foods.forEach((f,i)=>{if(f.good)practice=E.choose(practice,selected,i);});
+  assert.equal(E.stats(practice,selected).good,5);
+  practice=E.next(practice,selected);
+  assert.equal(practice.done,true,'Every selected stage finishes without visiting another stage');
+  assert.equal(practice.stage,0);
+  assert.deepEqual(E.restore(JSON.stringify(practice),selected),practice);
+  assert.equal(E.choose(practice,selected,5),practice,'Finished selected stage cannot add errors');
+}
+console.log('Five stage-specific routes, full catalogue, persistence and risk boundaries passed.');

@@ -1066,7 +1066,7 @@ elif st.session_state.fase == "etapa":
             st.rerun()
         with st.expander("Guía de apoyo · 5 señales de alarma", expanded=False):
             st.caption("Tu test incluye 7 preguntas de la etapa elegida y 3 sobre señales de alarma.")
-            st.write("Estas son las cinco situaciones que luego practicarás en el juego. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
+            st.write("Esta guía reúne cinco señales de alarma. Después del test practicarás un caso de la misma etapa que elegiste. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
             for point in learning_guide():
                 st.markdown(f"**{point['title']}.** {point['reason']}")
             st.write("Para pedir ayuda: cuenta qué sientes y desde cuándo, di si estás embarazada o hace cuánto diste a luz y comparte tus medicamentos o alergias. Puedes pedir compañía, pero no demores la atención por esperar a alguien o buscar documentos.")
@@ -1080,8 +1080,9 @@ elif st.session_state.fase == "etapa":
 elif st.session_state.fase == "juego":
 
     from gestation_game import show_game
-    st.caption("Paso 2 de 3 · Ahora practica: elige qué harías para cuidarte y pedir ayuda")
-    game_score = show_game(RANKING_DB_PATH, st.session_state.user)
+    st.caption(f"Paso 2 de 3 · Practica lo aprendido en {st.session_state.trimestre.lower()}")
+    game_score = show_game(RANKING_DB_PATH, st.session_state.user,
+                           stage_name=st.session_state.trimestre)
     if game_score is not None:
         st.session_state.game_completed = True
         st.session_state.journey_game_score = game_score
