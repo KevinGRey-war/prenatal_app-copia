@@ -10,6 +10,17 @@ function play(){
   if(busy||complete||!cards.length)return;
   stop();$('retry').hidden=true;busy=true;const own=generation,card=cards[index];
   $('title').textContent=card.title;$('text').textContent=card.text;
+  const details=card.details;
+  $('details').hidden=!details;
+  $('narrative').hidden=Boolean(details);
+  for(const name of ['question','choice','answer','reason','example']){
+    $(name).textContent=details?.[name]||'';
+    if(name!=='question')$(name+'-box').hidden=!details?.[name];
+  }
+  $('details').classList.remove('reveal');
+  void $('details').getBoundingClientRect();
+  $('details').classList.add('reveal');
+  $('step').textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
   $('text').classList.remove('reveal');
   void $('text').getBoundingClientRect();
   $('text').classList.add('reveal');

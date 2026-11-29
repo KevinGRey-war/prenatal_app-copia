@@ -965,20 +965,23 @@ if st.session_state.fase == "login":
         nombre = st.text_input(
             "Nombre de la persona",
             value=st.session_state.user,
-            placeholder="Escribe tu nombre..."
+            placeholder="Escribe tu nombre...",
+            max_chars=60
         )
 
         if st.button("COMENZAR EXPERIENCIA", use_container_width=True):
 
-            if nombre.strip():
+            # Use the same identity in both modules and in guardar_resultado.
+            nombre_limpio = " ".join(nombre.split())[:60]
+            if nombre_limpio:
 
-                if nombre.strip() != st.session_state.user:
+                if nombre_limpio != st.session_state.user:
                     st.session_state.pop("nutrition_session", None)
                     st.session_state.test_completed = False
                     st.session_state.game_completed = False
                     st.session_state.pop("journey_test_score", None)
                     st.session_state.pop("journey_game_score", None)
-                st.session_state.user = nombre.strip()
+                st.session_state.user = nombre_limpio
                 st.session_state.fase = "etapa"
                 st.rerun()
 

@@ -4,6 +4,9 @@ from feedback_examples import test_risk
 
 def test_error_cards(answers):
     return [{'title': f'Test · Pregunta {n}',
+             'details': {'question': row['question'], 'choice': row['selected'],
+                         'answer': row['answer'], 'reason': row['feedback'],
+                         'example': row.get('example', '')},
              'text': f"Vamos paso a paso. {row['question']}\nElegiste: {row['selected']}.\nLa respuesta correcta es: {row['answer']}.\nPor qué: {row['feedback']}\n{row.get('example', '')}"}
             for n, row in enumerate(answers, 1) if not row['correct']]
 
@@ -27,6 +30,8 @@ def review_cards(answers, actions):
     cards.extend(test_error_cards(answers))
     for row in wrong_actions:
         cards.append({'title': 'Juego · ' + row['stage'],
+                      'details': {'question': row['stage'], 'choice': row['name'],
+                                  'reason': row['explanation']},
                       'text': f"Elegiste: {row['name']}.\n{row['explanation']}\nEstas señales pueden indicar una complicación importante. La valoración profesional permite averiguar la causa; una comida o bebida no permite descartarla. Pedir ayuda a tiempo es la acción que estamos practicando.",
                       'source': 'CDC · Señales de alarma materna',
                       'source_url': 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html'})
