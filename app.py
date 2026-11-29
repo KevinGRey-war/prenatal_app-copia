@@ -1017,34 +1017,65 @@ if st.session_state.fase == "login":
 
 elif st.session_state.fase == "etapa":
 
-    st.markdown("<h1 class='screen-title'>Test educativo de gestación y eventos obstétricos</h1>", unsafe_allow_html=True)
-    st.markdown(f"<p class='screen-caption'>{html.escape(st.session_state.user)}, aquí aprendemos juntas. Cada respuesta tendrá una explicación y un ejemplo para cuidarte. Después, practicarás lo aprendido en el juego.</p>", unsafe_allow_html=True)
-    trimestre = st.selectbox("Elige la etapa de cuidado", list(BANCO.keys()))
-    st.markdown(f"<div class='login-note'>{trimestre}<span>10 preguntas: 7 de esta etapa y 3 sobre eventos obstétricos.</span></div>", unsafe_allow_html=True)
-    with st.expander("Antes del test · Conoce las señales y cómo pedir ayuda", expanded=True):
-        st.write("Estas son las cinco situaciones que luego practicarás en el juego. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
-        for point in learning_guide():
-            st.markdown(f"**{point['title']}.** {point['reason']}")
-        st.write("Para pedir ayuda: cuenta qué sientes y desde cuándo, di si estás embarazada o hace cuánto diste a luz y comparte tus medicamentos o alergias. Puedes pedir compañía, pero no demores la atención por esperar a alguien o buscar documentos.")
-        st.caption("Las señales no son exclusivas de una etapa y esta guía no incluye todas las posibles alarmas. Ante una señal real, busca atención inmediata. El test te ayuda a aprender; el juego te permite revisar cómo aplicar ese aprendizaje.")
-        st.markdown("[Fuente: señales de alarma materna · CDC](https://www.cdc.gov/hearher/maternal-warning-signs/index.html)")
-        st.markdown("[Cómo comunicar tus preocupaciones · CDC](https://www.cdc.gov/hearher/pregnant-postpartum/index.html) · [Preeclampsia · OMS](https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia)")
-    if st.button("COMENZAR TEST"):
-        reset_attempt()
-        st.session_state.test_completed = False
-        st.session_state.game_completed = False
-        st.session_state.pop("nutrition_session", None)
-        st.session_state.pop("journey_test_score", None)
-        st.session_state.pop("journey_game_score", None)
-        st.session_state.pop("game_review", None)
-        st.session_state.pop("tutor_attempt", None)
-        st.session_state.trimestre = trimestre
-        st.session_state.examen = preparar_examen(exam_pool(BANCO[trimestre], trimestre), 10)
-        st.session_state.fase = "test"
-        st.rerun()
-    if st.button("CAMBIAR NOMBRE"):
-        st.session_state.fase = "login"
-        st.rerun()
+    with st.container(key="test_preparation"):
+        st.markdown("""<style>
+        .st-key-test_preparation {max-width:760px;margin:8px auto;padding:26px 30px 18px;
+            border:1px solid #E6D9E8;border-radius:24px;background:rgba(255,252,255,.94);
+            box-shadow:0 12px 36px #56325710;}
+        .st-key-test_preparation [data-testid="stVerticalBlock"] {gap:12px;}
+        .st-key-test_preparation [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:only-child) {display:none;}
+        .prep-kicker {margin:0 0 7px;color:#885279;font-size:11px;font-weight:750;letter-spacing:1.2px;}
+        .st-key-test_preparation h1.prep-title {margin:0!important;padding:0!important;
+            font-size:30px!important;line-height:1.2!important;color:#472C51!important;}
+        .prep-intro {margin:9px 0 3px;font-size:15px;line-height:1.5;color:#706078;}
+        .st-key-test_preparation [data-testid="stSelectbox"] {margin:0!important;padding:0!important;}
+        .st-key-test_preparation [data-testid="stSelectbox"] label {justify-content:flex-start;text-align:left;}
+        .st-key-test_preparation [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+            min-height:50px!important;height:auto!important;padding:8px 12px!important;border-radius:14px!important;}
+        .prep-meta {margin:0;padding-bottom:6px;color:#75657C;font-size:13px!important;line-height:1.5;}
+        .st-key-test_preparation [data-testid="stExpander"] {border:1px solid #E9DFEC;border-radius:13px;overflow:hidden;}
+        .st-key-test_preparation [data-testid="stExpander"] summary {background:#F6EFF8!important;color:#60436F!important;padding:11px 14px;}
+        .st-key-test_preparation [data-testid="stExpander"] summary p {font-size:14px!important;color:#60436F!important;}
+        .st-key-test_preparation div.stButton > button {min-height:50px!important;padding:12px 18px!important;border-radius:14px!important;margin:0!important;}
+        .st-key-test_preparation .st-key-prep_change_name button {background:transparent!important;color:#78647F!important;
+            border:0!important;box-shadow:none!important;min-height:34px!important;padding:4px!important;font-size:12px!important;}
+        .st-key-test_preparation .st-key-prep_change_name button p {color:#78647F!important;font-size:12px!important;}
+        @media(max-width:768px){
+            .st-key-test_preparation {padding:20px 18px 14px;margin:0;border-radius:20px;}
+            .st-key-test_preparation h1.prep-title {font-size:25px!important;}
+            .prep-intro {font-size:14px;}.prep-meta {font-size:12px!important;}
+        }
+        </style>""", unsafe_allow_html=True)
+        st.markdown(f"""<p class="prep-kicker">PASO 1 DE 3 · TEST EDUCATIVO</p>
+        <h1 class="prep-title">Aprendamos a cuidarte</h1>
+        <p class="prep-intro">{html.escape(st.session_state.user)}, elige una etapa para aprender con voz y ejemplos.</p>""", unsafe_allow_html=True)
+        trimestre = st.selectbox("Elige la etapa de cuidado", list(BANCO.keys()))
+        st.markdown('<p class="prep-meta">10 preguntas · A tu ritmo</p>', unsafe_allow_html=True)
+        if st.button("COMENZAR TEST", use_container_width=True):
+            reset_attempt()
+            st.session_state.test_completed = False
+            st.session_state.game_completed = False
+            st.session_state.pop("nutrition_session", None)
+            st.session_state.pop("journey_test_score", None)
+            st.session_state.pop("journey_game_score", None)
+            st.session_state.pop("game_review", None)
+            st.session_state.pop("tutor_attempt", None)
+            st.session_state.trimestre = trimestre
+            st.session_state.examen = preparar_examen(exam_pool(BANCO[trimestre], trimestre), 10)
+            st.session_state.fase = "test"
+            st.rerun()
+        with st.expander("Guía de apoyo · 5 señales de alarma", expanded=False):
+            st.caption("Tu test incluye 7 preguntas de la etapa elegida y 3 sobre señales de alarma.")
+            st.write("Estas son las cinco situaciones que luego practicarás en el juego. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
+            for point in learning_guide():
+                st.markdown(f"**{point['title']}.** {point['reason']}")
+            st.write("Para pedir ayuda: cuenta qué sientes y desde cuándo, di si estás embarazada o hace cuánto diste a luz y comparte tus medicamentos o alergias. Puedes pedir compañía, pero no demores la atención por esperar a alguien o buscar documentos.")
+            st.caption("Las señales no son exclusivas de una etapa y esta guía no incluye todas las posibles alarmas. Ante una señal real, busca atención inmediata. El test te ayuda a aprender; el juego te permite revisar cómo aplicar ese aprendizaje.")
+            st.markdown("[Fuente: señales de alarma materna · CDC](https://www.cdc.gov/hearher/maternal-warning-signs/index.html)")
+            st.markdown("[Cómo comunicar tus preocupaciones · CDC](https://www.cdc.gov/hearher/pregnant-postpartum/index.html) · [Preeclampsia · OMS](https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia)")
+        if st.button("CAMBIAR NOMBRE", key="prep_change_name", use_container_width=True):
+            st.session_state.fase = "login"
+            st.rerun()
 
 elif st.session_state.fase == "juego":
 
