@@ -1,6 +1,6 @@
 """Personalized educational recap using only recorded answers and choices."""
 from feedback_examples import test_risk
-from learning_metrics import game_accuracy, game_risk, format_percentage
+from learning_metrics import game_accuracy, game_risk, format_percentage, GAME_METRIC_EXPLANATION
 
 
 def test_error_cards(answers):
@@ -49,6 +49,6 @@ def review_cards(answers, actions):
     percentage = game_accuracy(correct, len(actions))
     classification = game_risk(percentage).lower()
     cards.append({'title': 'Tu aprendizaje · Un paso más para cuidarte',
-                  'text': f"En el test lograste {10-len(wrong_answers)} de 10 aciertos: {test_risk(10-len(wrong_answers))}. En el juego acertaste {correct} de {len(actions)} elecciones realizadas: {format_percentage(percentage)} de aciertos, {classification}. Registraste {count} {"decisión" if count == 1 else "decisiones"} por reforzar. Estas categorías miden aprendizaje, no riesgo clínico. Gracias por completar las dos actividades. Pedir ayuda y comunicar tus dudas también es cuidarte. Ya puedes consultar tu puntaje conjunto."})
+                  'text': f"En el test lograste {10-len(wrong_answers)} de 10 aciertos: {test_risk(10-len(wrong_answers))}. En el juego acertaste {correct} de {len(actions)} elecciones realizadas: {format_percentage(percentage)} de aciertos, {classification}. Registraste {count} {"decisión" if count == 1 else "decisiones"} por reforzar.\n\n{GAME_METRIC_EXPLANATION}\n\nEstas categorías miden aprendizaje, no riesgo clínico. Gracias por completar las dos actividades. Pedir ayuda y comunicar tus dudas también es cuidarte. Ya puedes consultar tu puntaje conjunto."})
     return cards
 

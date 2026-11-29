@@ -2,7 +2,7 @@
 import sqlite3
 from contextlib import contextmanager
 import unicodedata
-from learning_metrics import game_accuracy, game_risk, format_percentage
+from learning_metrics import game_accuracy, game_risk, format_percentage, show_game_metric
 
 
 def identity(name):
@@ -100,6 +100,9 @@ def show_learning_ranking(path, name, current_test=None, current_game=None):
         st.caption(f"Este recorrido · Test: {current_test:g}/100 · Juego: {format_percentage(current_game)} de aciertos · {game_risk(current_game).lower()}")
     if own and own['complete']:
         st.caption(f"Tu mejor puntaje combinado en el ranking: {own['puntos']:g}/100")
+    show_game_metric()
+    st.caption('Test: aciertos ÷ 10 × 100. Puntaje conjunto: (porcentaje del test + porcentaje del juego) ÷ 2. '
+               'Cada actividad aporta hasta 50 puntos de los 100 del ranking.')
     completed = [r for r in rows if r['complete']][:10]
     if completed:
         st.dataframe([{'Participante': r['nombre'], 'Test /50': round(r['test']/2, 1),
