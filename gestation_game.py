@@ -84,6 +84,7 @@ STAGES = [
 
 from obstetric_learning import add_obstetric_cases, SOURCE as OBSTETRIC_SOURCE
 from obstetric_practice import SOURCES as PRACTICE_SOURCES
+from learning_metrics import GAME_METRIC_GUIDE
 add_obstetric_cases(STAGES)
 for stage, label in zip(STAGES, ('Mamá · Inicio del embarazo', 'Mamá · El embarazo avanza',
                                 'Mamá · Crecemos juntos', 'Mamá · Preparándonos para el encuentro',
@@ -120,10 +121,10 @@ def show_game(database_path=None, participant=None, *, stage_name):
     [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:only-child){display:none!important}
     @media(min-width:769px){.block-container{padding-top:12px!important;padding-bottom:0!important;max-width:1500px!important}}
     </style>''', unsafe_allow_html=True)
-    if (st.session_state.get('game_content_version') != 'obstetric-selected-stage-v1'
+    if (st.session_state.get('game_content_version') != 'obstetric-selected-stage-v2'
             or st.session_state.get('game_stage_name') != stage_name):
         st.session_state.nutrition_session = uuid.uuid4().hex
-        st.session_state.game_content_version = 'obstetric-selected-stage-v1'
+        st.session_state.game_content_version = 'obstetric-selected-stage-v2'
         st.session_state.game_stage_name = stage_name
         st.session_state.game_completed = False
         st.session_state.pop('journey_game_score', None)
@@ -133,6 +134,7 @@ def show_game(database_path=None, participant=None, *, stage_name):
     # A stable component key preserves playback and the board across reruns.
     game = components.declare_component("gestation_nutrition", path=str(ROOT))
     result = game(stages=stages, session=st.session_state.nutrition_session, sources=SOURCES,
+         metric_guide=GAME_METRIC_GUIDE,
          artwork=artwork_payload(),
          key="gestation_nutrition_" + st.session_state.nutrition_session, default=None)
     if result is not None and database_path and participant:

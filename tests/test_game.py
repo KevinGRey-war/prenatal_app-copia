@@ -35,14 +35,14 @@ class GameTests(unittest.TestCase):
         self.assertEqual([s['name'] for s in STAGES], ["Primer trimestre", "Segundo trimestre", "Tercer trimestre", "Preparación para el parto", "Posparto"])
         for stage in STAGES:
             self.assertTrue(stage['emergency']['situation'])
+            self.assertTrue(stage['prompt'].startswith('¿') and stage['prompt'].endswith('?'))
             self.assertEqual(len(stage['foods']), 9)
             self.assertEqual(sum(f['good'] for f in stage['foods']), 5)
             self.assertTrue(all(f['kind'] == 'obstetric' for f in stage['foods']))
             self.assertTrue(all(f['explanation'] and f['detail'] for f in stage['foods']))
             self.assertTrue(all(f['why'] and f['practice'] for f in stage['foods']))
             self.assertEqual(len({f['explanation'] for f in stage['foods']}), 9)
-            self.assertFalse(next(f for f in stage['foods'] if f['icon'] == 'fruit')['good'])
-            self.assertFalse(next(f for f in stage['foods'] if f['icon'] == 'tea')['good'])
+            self.assertTrue(all(f['recap'] for f in stage['foods'] if not f['good']))
         html = __import__('pathlib').Path('gestation_game/index.html').read_text(encoding='utf-8')
         self.assertNotIn('emergencyChoices', html)
         self.assertIn('eventSituation', html)
@@ -58,11 +58,10 @@ class GameTests(unittest.TestCase):
         self.assertEqual(len({a['why'] for a in actions}), 45)
         self.assertEqual(len({a['practice'] for a in actions}), 45)
         self.assertEqual(len({a['recap'] for a in actions if not a['good']}), 20)
-        # Stored histories identify cards by index. Keep their skill and polarity.
+        # Good actions retain their skills; every choice has explicit polarity.
         for stage in STAGES:
-            self.assertEqual([a['icon'] for a in stage['foods']],
-                             ['care', 'support', 'message', 'calendar', 'record',
-                              'clock', 'ignore', 'fruit', 'tea'])
+            self.assertEqual([a['icon'] for a in stage['foods'][:5]],
+                             ['care', 'support', 'message', 'calendar', 'record'])
             self.assertEqual([a['good'] for a in stage['foods']], [True]*5 + [False]*4)
             self.assertTrue(all(a['source_url'].startswith('https://') for a in stage['foods']))
 

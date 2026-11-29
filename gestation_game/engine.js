@@ -1,12 +1,13 @@
 /* Pure state transitions shared by the browser and Node regression tests. */
 (function(root){
   const fresh=()=>({stage:0,chosen:[],history:[],done:false,started:false});
-  function risk(errors){return errors>=11?'Riesgo educativo alto':errors>=5?'Riesgo educativo leve':'Sin riesgo educativo';}
+  function accuracy(good,total){return total?Math.round(10000*good/total)/100:null;}
+  function risk(percentage){return percentage===null?'Por evaluar':percentage<70?'Riesgo educativo alto':percentage<90?'Riesgo educativo leve':'Sin riesgo educativo';}
   function stats(state,stages){
     const entries=state.history,good=entries.filter(e=>e.good).length;
     const stageGood=entries.filter(e=>e.stage===state.stage&&e.good).length;
     const target=stages[state.stage].foods.filter(f=>f.good).length;
-    return {good,errors:entries.length-good,stageGood,target,ready:stageGood===target,
+    return {good,errors:entries.length-good,attempts:entries.length,accuracy:accuracy(good,entries.length),stageGood,target,ready:stageGood===target,
       total:stages.reduce((sum,s)=>sum+s.foods.filter(f=>f.good).length,0)};
   }
   function choose(state,stages,index){
@@ -33,6 +34,6 @@
       return state;
     }catch(_){return fresh();}
   }
-  const api={fresh,risk,stats,choose,next,restore};
+  const api={fresh,accuracy,risk,stats,choose,next,restore};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.GameEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

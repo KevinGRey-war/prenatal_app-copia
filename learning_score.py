@@ -2,6 +2,7 @@
 import sqlite3
 from contextlib import contextmanager
 import unicodedata
+from learning_metrics import game_accuracy, game_risk, format_percentage
 
 
 def identity(name):
@@ -61,7 +62,7 @@ def validated_game_score(payload, stages):
         counts[stage] += correct
     if any(counts[i] != sum(f['good'] for f in s['foods']) for i, s in enumerate(stages)):
         return None
-    return round(100 * good / len(history), 2) if history else None
+    return game_accuracy(good, len(history))
 
 
 def ranking(path):
@@ -96,7 +97,7 @@ def show_learning_ranking(path, name, current_test=None, current_game=None):
     own = next((r for r in rows if r['person'] == identity(name)), None)
     if current_test is not None and current_game is not None:
         st.metric('Puntaje conjunto de este recorrido', f"{(current_test + current_game)/2:.1f}/100")
-        st.caption(f"Este recorrido · Test: {current_test:g}/100 · Juego: {current_game:g}/100")
+        st.caption(f"Este recorrido · Test: {current_test:g}/100 · Juego: {format_percentage(current_game)} de aciertos · {game_risk(current_game).lower()}")
     if own and own['complete']:
         st.caption(f"Tu mejor puntaje combinado en el ranking: {own['puntos']:g}/100")
     completed = [r for r in rows if r['complete']][:10]

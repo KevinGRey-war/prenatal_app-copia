@@ -45,4 +45,4 @@
 @media(min-width:769px) and (max-width:1000px){.stage-heading button{font-size:10px;padding:5px}.stage-heading h2{font-size:16px}.stage-heading>div{gap:7px}.scorebar>span{font-size:10px;padding:4px 7px}.scene-layout{grid-template-columns:minmax(210px,.7fr) minmax(0,1.5fr);gap:10px}.food:nth-child(n){padding:6px;gap:6px}.food .emoji,.food .emoji svg{width:38px;height:38px}.food b{font-size:12px}.event-banner .small{font-size:10px}}
 @media(max-width:768px){.pantry-title span{display:block;margin-top:4px}.feedback{padding:16px;line-height:1.65}.foods{gap:10px}.food b{line-height:1.4}.scene{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.food:nth-child(n){transition:none}}
-@media(min-width:769px){.character{scale:1}.scene{padding-top:6px}#board{grid-template-rows:34px 38px 86px minmax(200px,1fr) auto 40px}}
+@media(min-width:769px){.character{scale:1}.scene{padding-top:6px}#board{grid-template-rows:34px 38px 86px minmax(180px,1fr) auto 40px}.feedback{height:max-content}}

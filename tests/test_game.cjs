@@ -23,7 +23,9 @@ assert.equal(state.done,true);
 assert.equal(E.stats(state,stages).good,25);
 assert.equal(E.stats(state,stages).errors,20);
 assert.equal(E.choose(state,stages,0),state,'Finished games cannot score');
-for(const [n,label]of [[0,'Sin'],[4,'Sin'],[5,'leve'],[10,'leve'],[11,'alto'],[20,'alto']])assert(E.risk(n).includes(label));
+assert.equal(E.risk(null),'Por evaluar');
+for(const [percentage,label]of [[0,'alto'],[60,'alto'],[69.99,'alto'],[70,'leve'],[89.99,'leve'],[90,'Sin'],[100,'Sin']])assert(E.risk(percentage).includes(label));
+assert.equal(E.stats(E.fresh(),stages).accuracy,null);
 assert.deepEqual(E.restore('{bad json',stages),E.fresh());
 assert.deepEqual(E.restore(JSON.stringify({history:[{stage:4,index:0}],started:true}),stages),E.fresh());
 let perfect={...E.fresh(),started:true};
@@ -34,6 +36,7 @@ for(const stage of stages){
   assert.equal(E.next(practice,selected),practice,'Selected stage cannot be skipped');
   stage.foods.forEach((f,i)=>{if(f.good)practice=E.choose(practice,selected,i);});
   assert.equal(E.stats(practice,selected).good,5);
+  assert.equal(E.stats(practice,selected).accuracy,100);
   practice=E.next(practice,selected);
   assert.equal(practice.done,true,'Every selected stage finishes without visiting another stage');
   assert.equal(practice.stage,0);

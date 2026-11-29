@@ -21,14 +21,14 @@
         <div class="growth"><span id="progressLabel"></span><progress id="growth" max="5" value="0"></progress></div>
         <p class="small" id="recipientHint"></p>
       </section>
-      <section class="pantry"><div class="pantry-title"><h3>¿Qué harías tú?</h3><span>Toca una tarjeta o arrástrala hacia mamá</span></div><div id="foods" class="foods"></div></section>
+      <section class="pantry"><div class="pantry-title"><h3 id="decisionQuestion">¿Qué harías tú?</h3><span>Toca una tarjeta o arrástrala hacia mamá</span></div><div id="foods" class="foods"></div></section>
     </div>
     <div id="feedback" class="feedback" role="status" aria-live="polite">Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?</div>
     <div class="actions"><p id="hint"></p><button id="next" class="primary" disabled>SIGUIENTE ETAPA →</button></div>
-    <details class="reference"><summary>¿Qué significan los errores?</summary><p>Se evalúan elecciones del juego, no la salud de la madre ni del bebé: de 0 a 4 errores, sin riesgo educativo; de 5 a 10, riesgo educativo leve; 11 o más, riesgo educativo alto. El progreso representa aprendizaje, no crecimiento biológico.</p></details>
+    <details class="reference"><summary>¿Cómo se calcula mi resultado?</summary><p id="metricGuide"></p></details>
   </section>
   <section id="summary" class="welcome" hidden><div id="completionArt" class="final-embrace" role="img" aria-label="Tu etapa de cuidado"></div><h2 id="completionTitle">¡Completaste tu práctica!</h2><p>¡Felicitaciones por completar tu aprendizaje y practicar decisiones de cuidado! Pedir ayuda también es una buena práctica. Esta escena celebra tu recorrido: las complicaciones no son culpa de la madre ni dependen de los puntos.</p><p id="finalScore"></p><p id="finalRisk"></p><h3>Tu repaso para cuidar mejor</h3><div id="review"></div><button id="restart" class="primary">VOLVER A EXPLORAR</button></section>
   <section id="pausePanel" class="overlay" hidden><div><span>☁</span><h2>Un momento para respirar</h2><p>Tu progreso está guardado en esta sesión.</p><button id="resume" class="primary">CONTINUAR EL JUEGO</button></div></section>
   <dialog id="lesson"><h2 id="lessonTitle"></h2><p id="lessonText"></p><button id="closeLesson" class="primary">ENTENDIDO</button></dialog>
-  <footer><details><summary>Fuentes de aprendizaje</summary><div id="sources"></div><p>Material educativo. Para decisiones sobre tu embarazo o la alimentación de tu bebé, consulta al equipo de salud.</p></details></footer>
+  <footer><details><summary>Fuentes de aprendizaje</summary><div id="sources"></div><p>Material educativo. Para decisiones sobre tu embarazo o posparto, consulta a tu equipo de salud.</p></details></footer>
 </main><script src="music.js"></script><script src="engine.js"></script><script src="icons.js"></script><script src="game.js"></script></body></html>

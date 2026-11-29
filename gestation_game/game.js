@@ -1,5 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), E=GameEngine;
+const percent=value=>value===null?'—':value.toLocaleString('es-EC',{maximumFractionDigits:2})+' %';
 let stages=[],state=E.fresh(),session='',paused=false,emotionTimer,lastHeight=0,voiceGeneration=0;
 let artworkReady=false,lastPublished='',voiceBusy=false,lastFeedback='';
 const artworkUrls=[];
@@ -61,11 +62,14 @@ function render(){
   if(!state.started){resize();return;}
   const s=stages[state.stage],stats=E.stats(state,stages);
   const artIndex=s.art_index??state.stage;
-  $('correct').textContent=stats.good;$('errors').textContent=stats.errors;$('risk').textContent=E.risk(stats.errors);
+  $('correct').textContent=`${stats.good}/${stats.attempts} · ${percent(stats.accuracy)}`;
+  $('correct').parentElement.title='Aciertos entre elecciones realizadas';
+  $('errors').textContent=stats.errors;$('risk').textContent=E.risk(stats.accuracy);
+  $('risk').title='Resultado provisional: se actualiza con cada elección. Mide aprendizaje, no riesgo clínico.';
   $('timeline').replaceChildren(...stages.map((stage,i)=>{const li=document.createElement('li');li.className=i===state.stage?'active':i<state.stage?'complete':'';
     const icon=document.createElement('b');icon.textContent=i<state.stage?'✓':stage.icon;li.append(icon,document.createTextNode(stage.name));if(i===state.stage)li.setAttribute('aria-current','step');return li;}));
   $('timeline').style.gridTemplateColumns=`repeat(${stages.length},minmax(0,1fr))`;
-  $('weeks').textContent=s.weeks;$('stageTitle').textContent=s.name;$('focus').textContent=s.focus;
+  $('weeks').textContent=s.weeks;$('stageTitle').textContent=s.name;$('focus').textContent=s.prompt||s.focus;
   $('illustration').innerHTML=art(artIndex);$('illustration').setAttribute('aria-label',s.short+'; ilustración educativa');
   $('illustration').style.transform=`scale(${.88+.12*stats.stageGood/stats.target})`;
   $('figureLabel').textContent=s.short;$('growth').max=stats.target;$('growth').value=stats.stageGood;
@@ -73,6 +77,7 @@ function render(){
   $('recipientHint').textContent='Practica lo que tú puedes hacer para cuidarte. Los puntos representan aprendizaje.';
   $('eventTitle').textContent=s.emergency.title;
   $('eventSituation').textContent=s.emergency.situation;
+  $('decisionQuestion').textContent=s.prompt||'¿Qué harías tú?';
   const order=s.foods.map((_,i)=>i).sort((a,b)=>((a*7+artIndex*3)%9)-((b*7+artIndex*3)%9));
   $('foods').replaceChildren(...order.map(i=>{const f=s.foods[i],used=state.chosen.includes(`${state.stage}:${i}`),button=document.createElement('button');
     button.type='button';button.className='food'+(used?' chosen '+(f.good?'good':'bad'):'');button.disabled=used||voiceBusy;button.draggable=!used&&!voiceBusy;
@@ -107,10 +112,10 @@ function renderSummary(stats){
   const last=stages[stages.length-1];
   $('completionArt').innerHTML=art(last.art_index??stages.length-1);$('completionArt').setAttribute('aria-label',last.short);
   $('completionTitle').textContent='¡Completaste tu práctica!';
-  $('finalScore').textContent=`${stats.good} elecciones adecuadas · ${stats.errors} ${stats.errors===1?'error':'errores'} · ${stages.length===1?last.name:stages.length+' etapas recorridas'}`;
-  $('finalRisk').textContent=E.risk(stats.errors)+'. Esta categoría mide aprendizaje, no riesgo clínico.';
+  $('finalScore').textContent=`${stats.good} aciertos de ${stats.attempts} elecciones · ${percent(stats.accuracy)} · ${stats.errors} ${stats.errors===1?'error':'errores'} · ${stages.length===1?last.name:stages.length+' etapas recorridas'}`;
+  $('finalRisk').textContent=E.risk(stats.accuracy)+'. Esta categoría mide aprendizaje, no riesgo clínico.';
   const mistakes=state.history.filter(h=>!h.good);$('review').replaceChildren();
-  if(!mistakes.length){const p=document.createElement('p');p.textContent='¡Sin errores! Practicaste acciones de cuidado y búsqueda oportuna de ayuda. Los alimentos no sustituyen la atención de una emergencia.';$('review').append(p);}
+  if(!mistakes.length){const p=document.createElement('p');p.textContent='¡Sin errores! Reconociste decisiones que ayudan a buscar atención oportuna en esta etapa.';$('review').append(p);}
   for(const h of mistakes){const f=stages[h.stage].foods[h.index],d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');
     s.textContent=stages[h.stage].name+' · '+f.name;p.textContent=f.explanation;d.append(s,p);d.open=true;$('review').append(d);}
   const recap=document.createElement('details'),heading=document.createElement('summary');heading.textContent=stages.length===1?'Repasar '+last.name.toLowerCase():'Repasar las etapas';recap.append(heading);
@@ -120,7 +125,7 @@ $('start').onclick=async()=>{state.started=true;save();render();await Music.star
 $('music').onclick=async()=>{await Music.toggle();musicLabel();};
 $('pause').onclick=()=>{paused=true;$('board').inert=true;$('pausePanel').hidden=false;Music.stop();stopVoice();$('resume').focus();};
 $('resume').onclick=async()=>{paused=false;$('board').inert=false;$('pausePanel').hidden=true;await Music.start();musicLabel();$('pause').focus();if(voiceBusy&&lastFeedback)speak(lastFeedback);};
-$('learn').onclick=()=>{const s=stages[state.stage];$('lessonTitle').textContent=s.name;$('lessonText').textContent=s.lesson+' En el juego, 0 a 4 errores: sin riesgo educativo; 5 a 10: leve; 11 o más: alto. Estas categorías miden aprendizaje, no la salud de mamá o del bebé.';$('lesson').showModal();stopVoice();};
+$('learn').onclick=()=>{const s=stages[state.stage];$('lessonTitle').textContent=s.name;$('lessonText').textContent=s.lesson+' '+$('metricGuide').textContent;$('lesson').showModal();stopVoice();};
 $('closeLesson').onclick=()=>{$('lesson').close();if(voiceBusy&&lastFeedback)speak(lastFeedback);};
 $('next').onclick=()=>{if(paused||voiceBusy)return;const previous=state;state=E.next(state,stages);if(previous===state)return;stopVoice();save();
   $('feedback').className='feedback';$('feedback').textContent='Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?';render();
@@ -141,6 +146,7 @@ window.addEventListener('message',event=>{
   if(event.source!==window.parent||event.data?.type!=='streamlit:render')return;
   const args=event.data.args;if(!Array.isArray(args.stages)||!args.session)return;
   loadArtwork(args.artwork);
+  $('metricGuide').textContent=args.metric_guide||'';
   stages=args.stages;if(session!==args.session){session=args.session;let saved=null;try{saved=sessionStorage.getItem('vida-game-'+session);}catch(_){}state=saved?E.restore(saved,stages):E.fresh();}
   $('sources').replaceChildren(...(args.sources||[]).map(([title,url])=>{const a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}));
   render();musicLabel();publishFinal();

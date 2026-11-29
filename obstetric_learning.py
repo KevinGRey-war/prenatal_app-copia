@@ -46,6 +46,7 @@ def add_obstetric_cases(stages):
         stage['learning_answer'] = taught[2]
         stage['emergency'] = dict(title=practice['title'], situation=practice['situation'])
         stage['focus'] = practice['title']
+        stage['prompt'] = practice['prompt']
         stage['lesson'] = practice['lesson'] + ' En una situación real, pide ayuda primero; no esperes a completar las tarjetas del juego.'
         stage['foods'] = [dict(
             **choice,

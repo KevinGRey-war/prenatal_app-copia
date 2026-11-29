@@ -62,6 +62,13 @@ st.button('Continuar', disabled=not ready)
         cards = review_cards(self.answers, self.actions)
         self.assertIn('Sin errores', cards[1]['title'])
         self.assertEqual(len(cards), 3)
-        for count, risk in [(4, 'sin riesgo educativo'), (5, 'riesgo educativo leve'), (10, 'riesgo educativo leve'), (11, 'riesgo educativo alto')]:
-            actions = [dict(good=False, stage='Etapa', name='Esperar', explanation='Busca ayuda.') for _ in range(count)]
-            self.assertIn(f'{count} decisiones por reforzar: {risk}', review_cards(self.answers, actions)[-1]['text'])
+        for correct, errors, percentage, risk in [(5, 0, '100', 'sin riesgo educativo'),
+                                                 (5, 1, '83,33', 'riesgo educativo leve'),
+                                                 (5, 2, '71,43', 'riesgo educativo leve'),
+                                                 (5, 3, '62,5', 'riesgo educativo alto'),
+                                                 (5, 4, '55,56', 'riesgo educativo alto')]:
+            actions = [dict(good=True, stage='Etapa', name='Pedir ayuda', explanation='Atención inmediata.')] * correct
+            actions += [dict(good=False, stage='Etapa', name='Esperar', explanation='Busca ayuda.')] * errors
+            closing = review_cards(self.answers, actions)[-1]['text']
+            self.assertIn(f'{correct} de {correct + errors} elecciones realizadas', closing)
+            self.assertIn(f'{percentage} % de aciertos, {risk}', closing)

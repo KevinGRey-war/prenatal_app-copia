@@ -10,13 +10,27 @@ Las correcciones se refieren a la elección, no al valor ni a la capacidad de la
 
 El test enseña los conceptos y el juego los aplica a cinco casos nuevos: sangrado antes de la cita a las 9 semanas, cefalea y destellos a las 24 semanas pese a un control normal, reducción de movimientos a las 32 semanas, dificultad respiratoria en reposo cerca del parto y sangrado con debilidad cuatro días después del nacimiento.
 
-Las 45 tarjetas tienen fundamentos y ejemplos propios del caso. Términos como triaje, edad gestacional, cefalea, disnea, loquios y hemoglobina se explican en contexto. La retroalimentación muestra «Fundamento clínico» y «En este caso»; el cierre reformula los errores con una idea clave y la acción indicada. Las fuentes acompañan cada caso. Se mantienen las cinco elecciones adecuadas y cuatro inadecuadas por etapa, sus índices, la voz y los puntajes.
+Las 45 tarjetas tienen fundamentos y ejemplos propios del caso. Cada escenario plantea una pregunta de aplicación y decisiones concretas para la paciente. Se evitan distractores alimentarios ajenos al problema: se practican, por ejemplo, pedir ayuda sin esperar documentos, no confiar solo en un control previo ni en un monitor casero, y solicitar apoyo para el cuidado del bebé. La comida dulce se conserva únicamente como ejemplo de una falsa comprobación de movimientos. Los dibujos corresponden a la acción; no determinan si es correcta.
+
+Términos como triaje, edad gestacional, cefalea, disnea, loquios y hemoglobina se explican en contexto. La retroalimentación muestra «Fundamento clínico» y «En este caso»; el cierre reformula los errores con una idea clave y la acción indicada. Las fuentes acompañan cada caso. Se mantienen las cinco elecciones adecuadas y cuatro inadecuadas por etapa y la espera hasta terminar la voz.
 
 ## Flujo por etapa
 
 Nombre → elección de etapa → test de esa etapa → repaso del test → juego de la misma etapa → repaso final → ranking conjunto. La partida muestra nueve tarjetas del caso elegido y la ilustración correspondiente; al completar las cinco elecciones adecuadas y terminar la voz, permite finalizar directamente. No obliga a recorrer las otras cuatro etapas.
 
-El servidor valida y puntúa solo las tarjetas de la etapa seleccionada. Cambiar de etapa o empezar otro test inicia una partida nueva, sin mezclar los errores del recorrido anterior. El puntaje mantiene la proporción de aciertos entre elecciones realizadas y el ranking combina 50 % test y 50 % juego. Con cuatro elecciones incorrectas disponibles en una partida, los intervalos históricos de riesgo educativo leve (5–10 errores) y alto (11 o más) no son alcanzables; no se han modificado sus umbrales.
+El servidor valida y puntúa solo las tarjetas de la etapa seleccionada. Cambiar de etapa o empezar otro test inicia una partida nueva, sin mezclar los errores del recorrido anterior. El puntaje mantiene la proporción de aciertos entre elecciones realizadas y el ranking combina 50 % test y 50 % juego.
+
+## Métrica del juego confirmada el 29 de noviembre de 2026
+
+El usuario confirmó sustituir los umbrales por cantidad de errores en el juego por porcentajes, para la partida de una sola etapa. Fórmula: aciertos ÷ elecciones realizadas × 100. Las tarjetas no elegidas no cuentan como errores; una tarjeta no puede puntuar dos veces.
+
+| Aciertos | Clasificación educativa |
+| --- | --- |
+| Menos del 70 % | Riesgo educativo alto |
+| Desde el 70 % y menos del 90 % | Riesgo educativo leve |
+| Desde el 90 % hasta el 100 % | Sin riesgo educativo |
+
+Antes de elegir una tarjeta se muestra «Por evaluar». Durante la partida el resultado es provisional; al completar las cinco decisiones adecuadas se calcula el resultado definitivo. Con cero, uno, dos, tres o cuatro errores, los porcentajes finales son 100 %, 83,33 %, 71,43 %, 62,5 % y 55,56 %, respectivamente. La clasificación y el porcentaje coinciden en el tablero, la explicación final y el ranking. Estas categorías no representan riesgo clínico. El test conserva su escala de diez respuestas: 0–6 alto, 7–8 leve y 9–10 sin riesgo educativo.
 
 ## Base del contenido revisado
 
