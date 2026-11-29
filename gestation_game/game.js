@@ -66,7 +66,7 @@ function render(){
   $('illustration').style.transform=`scale(${.88+.12*stats.stageGood/stats.target})`;
   $('figureLabel').textContent=s.short;$('growth').max=stats.target;$('growth').value=stats.stageGood;
   $('progressLabel').textContent=`Aprendizaje de la etapa: ${stats.stageGood} de ${stats.target} elecciones adecuadas`;
-  $('recipientHint').textContent='Arrastra o toca las acciones para acompañar a mamá. Los puntos representan aprendizaje.';
+  $('recipientHint').textContent='Practica lo que tú puedes hacer para cuidarte. Los puntos representan aprendizaje.';
   $('eventTitle').textContent=s.emergency.title;
   $('eventSituation').textContent=s.emergency.situation;
   const order=s.foods.map((_,i)=>i).sort((a,b)=>((a*7+state.stage*3)%9)-((b*7+state.stage*3)%9));
@@ -93,10 +93,10 @@ function choose(index){
     const p=document.createElement('p'),b=document.createElement('b');b.textContent=label;p.append(b,document.createTextNode(text));teaching.append(p);
   }
   $('feedback').append(teaching);
-  $('reaction').textContent=f.good?'¡Muy bien! ★':'¡Vamos a aprender!';
+  $('reaction').textContent=f.good?'¡Muy bien! ★':'Repasemos juntas';
   clearTimeout(emotionTimer);$('dropzone').classList.remove('error','success');$('dropzone').classList.add(f.good?'success':'error');
   emotionTimer=setTimeout(()=>$('dropzone').classList.remove('error','success'),1800);
-  Music.effect(f.good);speak((f.good?'Correcto. ':'Esta elección no es adecuada. ')+f.explanation);resize();
+  Music.effect(f.good);speak((f.good?'Correcto. Esta acción ayuda a cuidarte. ':'Esta vez conviene elegir otra acción. Vamos a repasarlo juntas. ')+f.explanation);resize();
 
 }
 function renderSummary(stats){
@@ -116,7 +116,7 @@ $('resume').onclick=async()=>{paused=false;$('board').inert=false;$('pausePanel'
 $('learn').onclick=()=>{const s=stages[state.stage];$('lessonTitle').textContent=s.name;$('lessonText').textContent=s.lesson+' En el juego, 0 a 4 errores: sin riesgo educativo; 5 a 10: leve; 11 o más: alto. Estas categorías miden aprendizaje, no la salud de mamá o del bebé.';$('lesson').showModal();stopVoice();};
 $('closeLesson').onclick=()=>{$('lesson').close();if(voiceBusy&&lastFeedback)speak(lastFeedback);};
 $('next').onclick=()=>{if(paused||voiceBusy)return;const previous=state;state=E.next(state,stages);if(previous===state)return;stopVoice();save();
-  $('feedback').className='feedback';$('feedback').textContent='Elige una acción para acompañar a mamá y aprender a actuar ante este evento.';render();
+  $('feedback').className='feedback';$('feedback').textContent='Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?';render();
   if(state.done){const stats=E.stats(state,stages);Music.stop();musicLabel();
     publishFinal();
   }

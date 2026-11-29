@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from additional_questions import ADDITIONAL
 from obstetric_questions import EVENTS
 from feedback_examples import example_for, final_parts, test_risk
+from patient_education import answer_feedback
 
 
 def texts():
@@ -31,6 +32,7 @@ def texts():
             example = example_for(q)
             result.add(q["bien"])
             for answer in q["opts"]:
+                result.add(answer_feedback(q, answer))
                 correct = answer == q["corr"]
                 if not correct:
                     result.add(f"Elegiste «{answer}». La respuesta correcta es «{q['corr']}». {q['mal']} {example}")
@@ -49,11 +51,17 @@ def main():
     target = ROOT / "voice_assets"
     target.mkdir(exist_ok=True)
     items = [{"id": hashlib.sha256(text.encode()).hexdigest(), "text": text} for text in texts()]
+    metadata_path = target / 'manifest.json'
+    metadata = json.loads(metadata_path.read_text(encoding='utf-8')) if metadata_path.exists() else {}
+    # Reuse existing recordings; regenerate only new patient-facing wording.
+    items = [item for item in items if item['id'] not in metadata or not (target / (item['id'] + '.mp3')).is_file()]
+    if not items:
+        print('All requested Spanish audio clips are already available')
+        return
     manifest = work / "texts.json"
     manifest.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8-sig")
     subprocess.run(["powershell.exe", "-NoProfile", "-File", str(ROOT / "scripts" / "synthesize_voice.ps1"),
                     "-Manifest", str(manifest), "-OutputDirectory", str(work)], check=True)
-    metadata = {}
     for item in items:
         with wave.open(str(work / (item["id"] + ".wav")), "rb") as wav:
             assert wav.getnchannels() == 1 and wav.getsampwidth() == 2
@@ -66,7 +74,7 @@ def main():
             assert not data.startswith(b"ID3")
             (target / (item["id"] + ".mp3")).write_bytes(data)
             metadata[item["id"]] = {"seconds": round(wav.getnframes() / wav.getframerate(), 2), "bytes": len(data)}
-    (target / "manifest.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Generated {len(items)} Spanish audio clips; {sum(m['bytes'] for m in metadata.values()) / 1e6:.1f} MB")
 
 

@@ -3,16 +3,16 @@
 <body><main id="game">
   <header><div><div class="brand"><img src="logo.svg" width="56" height="56" alt="Mamá y bebé · Cuidar una vida"><p class="eyebrow">VIDA NUEVA<br>CUIDADO MATERNO INFANTIL</p></div><h1>Cuidar una vida</h1></div>
     <div class="tools"><button id="music" class="soft" aria-pressed="false">♫ Música</button><button id="pause" class="soft" disabled>Ⅱ Pausa</button></div></header>
-  <div id="intro" class="welcome"><img class="welcome-icon logo" src="logo.svg" width="100" height="100" alt="Cuidado y crecimiento"><h2>Del embrión al primer abrazo</h2>
-    <p>Acompaña a mamá durante cinco etapas. Toca o arrastra acciones de cuidado y descubre cómo actuar ante eventos obstétricos.</p>
-    <div class="instructions"><span>① Mira la etapa y el destinatario</span><span>② Pulsa o arrastra una opción</span><span>③ Aprende y avanza</span></div>
+  <div id="intro" class="welcome"><img class="welcome-icon logo" src="logo.svg" width="100" height="100" alt="Cuidado y crecimiento"><h2>Ahora practica lo aprendido</h2>
+    <p>En el test aprendiste a reconocer señales de alarma. Ahora imagina qué harías si te ocurriera: elige acciones para cuidarte y pedir ayuda durante el embarazo y el posparto.</p>
+    <div class="instructions"><span>① Lee lo que está pasando</span><span>② Elige qué harías tú</span><span>③ Escucha, revisa y continúa</span></div>
     <p class="small">Las animaciones son simbólicas y celebran el aprendizaje. El juego no diagnostica ni predice la salud de mamá o del bebé.</p>
     <button id="start" class="primary">COMENZAR MI RECORRIDO →</button>
   </div>
   <section id="board" hidden>
     <ol id="timeline" aria-label="Etapas del recorrido"></ol>
     <div class="scorebar"><span>⭐ Aciertos <b id="correct">0</b></span><span>💡 Errores <b id="errors">0</b></span><span id="risk"></span></div>
-    <div class="stage-heading"><div><p class="eyebrow" id="weeks"></p><h2 id="stageTitle"></h2><p id="focus"></p></div><button class="soft" id="learn">✦ Aprender sobre esta etapa</button></div>
+    <div class="stage-heading"><div><p class="eyebrow" id="weeks"></p><h2 id="stageTitle"></h2><p id="focus"></p></div><button class="soft" id="learn">✦ Recordar lo aprendido</button></div>
     <section class="event-banner" aria-labelledby="eventTitle"><p class="eyebrow">EVENTO DE ESTA ETAPA</p><h3 id="eventTitle"></h3><p id="eventSituation"></p><p class="small">Ante una señal de alarma real, busca atención inmediata. Las señales no son exclusivas de una etapa. No esperes a completar una lista de acciones para pedir ayuda.</p></section>
     <div class="scene-layout">
       <section class="scene" id="dropzone" aria-label="Zona de aprendizaje; también puedes pulsar las tarjetas">
@@ -21,9 +21,9 @@
         <div class="growth"><span id="progressLabel"></span><progress id="growth" max="5" value="0"></progress></div>
         <p class="small" id="recipientHint"></p>
       </section>
-      <section class="pantry"><div class="pantry-title"><h3>¿Qué elegirías?</h3><span>Toca una tarjeta o arrástrala hacia mamá</span></div><div id="foods" class="foods"></div></section>
+      <section class="pantry"><div class="pantry-title"><h3>¿Qué harías tú?</h3><span>Toca una tarjeta o arrástrala hacia mamá</span></div><div id="foods" class="foods"></div></section>
     </div>
-    <div id="feedback" class="feedback" role="status" aria-live="polite">Elige una acción para acompañar a mamá y aprender a actuar ante este evento.</div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite">Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?</div>
     <div class="actions"><p id="hint"></p><button id="next" class="primary" disabled>SIGUIENTE ETAPA →</button></div>
     <details class="reference"><summary>¿Qué significan los errores?</summary><p>Se evalúan elecciones del juego, no la salud de la madre ni del bebé: de 0 a 4 errores, sin riesgo educativo; de 5 a 10, riesgo educativo leve; 11 o más, riesgo educativo alto. El progreso representa aprendizaje, no crecimiento biológico.</p></details>
   </section>

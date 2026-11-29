@@ -1,4 +1,4 @@
-"""Five-stage nutrition learning game; the original survey is kept separate."""
+"""Five-stage patient practice game applying the quiz's obstetric learning."""
 from pathlib import Path
 import base64
 import uuid
@@ -92,6 +92,7 @@ for stage, label in zip(STAGES, ('Mamá · Inicio del embarazo', 'Mamá · El em
 SOURCES = [
     OBSTETRIC_SOURCE,
     ("CDC · Comunicar tus preocupaciones", "https://www.cdc.gov/hearher/pregnant-postpartum/index.html"),
+    ("OMS · Preeclampsia", "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia"),
     ("OMS · Alimentación del lactante", "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"),
     ("CDC · Alimentos seguros en el embarazo", "https://www.cdc.gov/food-safety/foods/pregnant-women.html"),
     ("CDC · Ácido fólico", "https://www.cdc.gov/folic-acid/about/intake-and-sources.html"),

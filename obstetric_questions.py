@@ -13,12 +13,12 @@ COMMON = [
     question('Al pedir atención por una señal de alarma, ¿qué información debes comunicar?',
              'Síntomas, cuándo empezaron y si estás embarazada o en posparto',
              'Únicamente tu nombre', 'Solo el resultado de este test',
-             'Describe los síntomas y su inicio, e informa sobre tu embarazo o parto reciente.',
+             'Lo que sientes importa. Contar los síntomas, cuándo comenzaron y tu embarazo o parto reciente ayuda al equipo a valorar qué atención necesitas. Puedes explicarlo con tus propias palabras.',
              'Puedes decir: estoy embarazada y desde esta mañana tengo estos síntomas.'),
     question('¿Qué papel tiene una persona de confianza ante una señal de alarma?',
              'Acompañar y apoyar sin retrasar la atención',
              'Reemplazar la valoración médica', 'Decidir que debes esperar varios días',
-             'El acompañamiento puede ayudarte a comunicar tus preocupaciones. No sustituye la atención médica.',
+             'No tienes que afrontar las dudas sola. Una persona de confianza puede ayudarte a comunicar tus preocupaciones y buscar atención; su apoyo acompaña la valoración médica, sin reemplazarla ni retrasarla.',
              'Pide compañía mientras buscas ayuda; no esperes si esa persona no está disponible.'),
 ]
 

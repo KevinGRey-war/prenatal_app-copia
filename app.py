@@ -684,6 +684,7 @@ from feedback_examples import example_for
 from additional_questions import ADDITIONAL
 from obstetric_questions import exam_pool, EVENTS
 from survey_feedback import reset_attempt, show_survey_review
+from patient_education import answer_feedback, teaching_reason, learning_guide
 from learning_score import show_learning_ranking
 from responsive_ui import apply_responsive_layout
 
@@ -1016,15 +1017,18 @@ if st.session_state.fase == "login":
 
 elif st.session_state.fase == "etapa":
 
-    st.markdown("<h1 class='screen-title'>Test de gestación y eventos obstétricos</h1>", unsafe_allow_html=True)
-    st.markdown(f"<p class='screen-caption'>{html.escape(st.session_state.user)}, comienza con el test. Elige la etapa que deseas repasar.</p>", unsafe_allow_html=True)
+    st.markdown("<h1 class='screen-title'>Test educativo de gestación y eventos obstétricos</h1>", unsafe_allow_html=True)
+    st.markdown(f"<p class='screen-caption'>{html.escape(st.session_state.user)}, aquí aprendemos juntas. Cada respuesta tendrá una explicación y un ejemplo para cuidarte. Después, practicarás lo aprendido en el juego.</p>", unsafe_allow_html=True)
     trimestre = st.selectbox("Elige la etapa de cuidado", list(BANCO.keys()))
     st.markdown(f"<div class='login-note'>{trimestre}<span>10 preguntas: 7 de esta etapa y 3 sobre eventos obstétricos.</span></div>", unsafe_allow_html=True)
     with st.expander("Antes del test · Conoce las señales y cómo pedir ayuda", expanded=True):
-        st.write(EVENTS[trimestre][0]["q"].replace(" ¿Qué corresponde hacer?", ""))
-        st.write(EVENTS[trimestre][0]["bien"])
-        st.caption("Estas señales no son exclusivas de la etapa mostrada. El test evalúa aprendizaje; el juego posterior te permite practicar acciones de cuidado.")
+        st.write("Estas son las cinco situaciones que luego practicarás en el juego. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
+        for point in learning_guide():
+            st.markdown(f"**{point['title']}.** {point['reason']}")
+        st.write("Para pedir ayuda: cuenta qué sientes y desde cuándo, di si estás embarazada o hace cuánto diste a luz y comparte tus medicamentos o alergias. Puedes pedir compañía, pero no demores la atención por esperar a alguien o buscar documentos.")
+        st.caption("Las señales no son exclusivas de una etapa y esta guía no incluye todas las posibles alarmas. Ante una señal real, busca atención inmediata. El test te ayuda a aprender; el juego te permite revisar cómo aplicar ese aprendizaje.")
         st.markdown("[Fuente: señales de alarma materna · CDC](https://www.cdc.gov/hearher/maternal-warning-signs/index.html)")
+        st.markdown("[Cómo comunicar tus preocupaciones · CDC](https://www.cdc.gov/hearher/pregnant-postpartum/index.html) · [Preeclampsia · OMS](https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia)")
     if st.button("COMENZAR TEST"):
         reset_attempt()
         st.session_state.test_completed = False
@@ -1045,7 +1049,7 @@ elif st.session_state.fase == "etapa":
 elif st.session_state.fase == "juego":
 
     from gestation_game import show_game
-    st.caption("Paso 2 de 3 · Aplica lo aprendido en el test")
+    st.caption("Paso 2 de 3 · Ahora practica: elige qué harías para cuidarte y pedir ayuda")
     game_score = show_game(RANKING_DB_PATH, st.session_state.user)
     if game_score is not None:
         st.session_state.game_completed = True
@@ -1225,18 +1229,12 @@ elif st.session_state.fase == "test":
 
                     st.session_state.pts += 10
 
-                    st.session_state.fb = actual["bien"]
-
-                else:
-
-                    st.session_state.fb = (
-                        f"Elegiste «{respuesta}». La respuesta correcta es «{actual['corr']}». {actual['mal']} {example_for(actual)}"
-                    )
+                st.session_state.fb = answer_feedback(actual, respuesta)
 
                 st.session_state.answers.append({
                     "question": actual["q"], "selected": respuesta,
                     "answer": actual["corr"], "correct": correcto,
-                    "feedback": actual["bien"] if correcto else actual["mal"],
+                    "feedback": teaching_reason(actual),
                     "example": example_for(actual),
                 })
                 st.session_state.resp = True
@@ -1322,7 +1320,7 @@ elif st.session_state.fase == "final":
 
     review_ready = show_survey_review(st.session_state.trimestre)
 
-    st.caption("Paso 1 completado · Revisa tus respuestas y continúa con el juego para obtener tu puntaje conjunto.")
+    st.caption("Paso 1 completado · Ya aprendiste las ideas principales. En el juego revisarás cómo aplicarlas para cuidarte; al final verás tu puntaje conjunto.")
     if st.button("CONTINUAR AL JUEGO", disabled=not review_ready, use_container_width=True):
         st.session_state.fase = "juego"
         st.rerun()

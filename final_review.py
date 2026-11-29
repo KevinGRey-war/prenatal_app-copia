@@ -7,7 +7,7 @@ def test_error_cards(answers):
              'details': {'question': row['question'], 'choice': row['selected'],
                          'answer': row['answer'], 'reason': row['feedback'],
                          'example': row.get('example', '')},
-             'text': f"Vamos paso a paso. {row['question']}\nElegiste: {row['selected']}.\nLa respuesta correcta es: {row['answer']}.\nPor qué: {row['feedback']}\n{row.get('example', '')}"}
+             'text': f"Vamos a repasarlo juntas, paso a paso. {row['question']}\nElegiste: {row['selected']}.\nLa respuesta correcta es: {row['answer']}.\nTe explico por qué: {row['feedback']}\n{row.get('example', '')}"}
             for n, row in enumerate(answers, 1) if not row['correct']]
 
 
@@ -17,7 +17,7 @@ def survey_cards(answers):
     errors = test_error_cards(answers)
     if not errors:
         return [{'title': '¡Muy bien! No hay errores que repasar', 'text': 'Completaste el test sin errores. Ahora podrás aplicar lo aprendido en el juego.'}]
-    return [{'title': 'Hola, soy Nia · Tu asistente de IA', 'text': 'Soy la asistente de inteligencia artificial de esta aplicación. Repasemos solo las respuestas que podemos mejorar, una por una. Te explicaré el porqué con ejemplos. Equivocarse también nos ayuda a aprender.'}] + errors
+    return [{'title': 'Hola, soy Nia · Tu asistente de IA', 'text': 'Soy Nia, la asistente de inteligencia artificial de esta aplicación. El test está para enseñarte. Repasemos juntas las respuestas que podemos reforzar, una por una, con explicaciones y ejemplos para tu vida diaria. Después practicarás lo aprendido en el juego.'}] + errors
 
 
 def review_cards(answers, actions):
@@ -26,13 +26,15 @@ def review_cards(answers, actions):
     wrong_answers = [(n, row) for n, row in enumerate(answers, 1) if not row['correct']]
     wrong_actions = [row for row in actions if not row['good']]
     cards = [{'title': 'Hola, soy Nia · Tu asistente de IA',
-              'text': 'Hola, soy Nia, la asistente de inteligencia artificial de esta aplicación prenatal. Ya completaste el test y el juego. Vamos a repasar con calma las respuestas y decisiones que podemos reforzar. Equivocarse forma parte de aprender. Te explicaré qué puedes hacer y por qué, con ejemplos. Mi orientación es educativa y no sustituye al personal de salud.'}]
+              'text': 'Hola, soy Nia, la asistente de inteligencia artificial de esta aplicación prenatal. En el test aprendiste y en el juego practicaste cómo cuidarte. Ahora repasaremos con calma solo las respuestas y decisiones que necesitan refuerzo. Equivocarte aquí es una oportunidad para aprender. Te explicaré qué puedes hacer y por qué, con ejemplos. Esta orientación educativa acompaña la atención de tu equipo de salud.'}]
     cards.extend(test_error_cards(answers))
     for row in wrong_actions:
         cards.append({'title': 'Juego · ' + row['stage'],
-                      'details': {'question': row['stage'], 'choice': row['name'],
-                                  'reason': row['explanation']},
-                      'text': f"Elegiste: {row['name']}.\n{row['explanation']}\nEstas señales pueden indicar una complicación importante. La valoración profesional permite averiguar la causa; una comida o bebida no permite descartarla. Pedir ayuda a tiempo es la acción que estamos practicando.",
+                      'details': {'question': row.get('situation', row['stage']), 'choice': row['name'],
+                                  'answer': row.get('recommended_action', ''),
+                                  'reason': row.get('why', row['explanation']),
+                                  'example': row.get('practice', '')},
+                      'text': f"Elegiste: {row['name']}.\nVamos a revisarlo juntas. {row['explanation']}\nNo necesitas saber un diagnóstico para pedir ayuda. Tus síntomas y tus dudas merecen atención.",
                       'source': 'CDC · Señales de alarma materna',
                       'source_url': 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html'})
     if not wrong_answers and not wrong_actions:
