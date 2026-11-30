@@ -82,7 +82,7 @@ function render(){
   $('foods').replaceChildren(...order.map(i=>{const f=s.foods[i],used=state.chosen.includes(`${state.stage}:${i}`),button=document.createElement('button');
     button.type='button';button.className='food'+(used?' chosen '+(f.good?'good':'bad'):'');button.disabled=used||voiceBusy;button.draggable=!used&&!voiceBusy;
     button.setAttribute('aria-label',`${f.name}. ${f.detail}. Para ${f.recipient}${used?'. Ya elegida':''}`);
-    const icon=document.createElement('span');icon.className='emoji';icon.innerHTML=careIcon(f.icon);button.append(icon);
+    const icon=document.createElement('span');icon.className='emoji';icon.innerHTML=choiceArt(artIndex,i)||careIcon(f.icon);button.append(icon);
     for(const [tag,cls,text] of [['b','',f.name],['small','',f.detail],['span','recipient','Para '+f.recipient]]){const el=document.createElement(tag);el.className=cls;el.textContent=text;button.append(el);}
     if(used){const mark=document.createElement('span');mark.className='check';mark.textContent=f.good?'✓':'✕';button.append(mark);}
     button.onclick=()=>choose(i);button.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='copy';};return button;}));

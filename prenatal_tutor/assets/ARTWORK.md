@@ -1,5 +1,15 @@
 # Nia: continuidad con el juego materno
 
+## Nia hablando, versión 2 · 29 de noviembre de 2026
+
+`nia-speaking-v2.png` es la nueva ilustración aprobada, generada con ImageGen integrado. Se conserva completa y sin modificaciones raster. El prompt final está en `nia-speaking-v2.prompt.txt`. Los bocetos de boca y gestos sirven de referencia; la narración mantiene su texto y las reglas de avance.
+
+El SVG presenta el cuerpo completo en escritorio y encuadra de cintura hacia arriba en móvil. Separa el brazo con una máscara y dibuja tres aperturas expresivas sobre la boca cerrada. `speech_motion.js` detecta actividad y silencios del audio con Web Audio; para la voz del navegador utiliza eventos de palabras y, si no existen, tiempos aproximados por palabra. Las frases se separan en pausas naturales. Los labios y el brazo descansan en silencios, pausa, interrupción, error y fin de voz. No es sincronización fonética exacta. Se conserva el modo de movimiento reducido.
+
+Las ilustraciones no requieren un servicio externo durante su uso. El repaso continúa mostrando una sola respuesta a la vez y no habilita el avance hasta terminar toda la narración.
+
+## Versión anterior conservada
+
 `nia-maternal-v1.png` es una ilustración RGBA creada con la herramienta integrada de generación de imágenes. Referencia visual: `gestation_game/assets/maternal-stages-v3.png`. El original generado se conserva fuera del repositorio. La copia del proyecto contiene el recurso completo; no depende de servicios externos para mostrarlo.
 
 La ilustración mantiene el cabello ondulado castaño, los tonos de piel cálidos, el vestido morado y el acabado pintado del personaje del juego. Nia continúa identificada como asistente de IA. No representa a una profesional clínica ni cambia las recomendaciones educativas.

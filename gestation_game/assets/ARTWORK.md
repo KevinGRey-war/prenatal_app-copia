@@ -1,5 +1,11 @@
 # Illustration provenance
 
+## Illustrated obstetric choices · 29 November 2026
+
+`choices-stage-1-v1.png` through `choices-stage-5-v1.png` contain 45 painted scenes (nine per stage), approved for implementation after the design-only review. Each original ImageGen transparent PNG is copied unchanged. Full final prompts are saved in the matching `.prompt.txt` files. The references were the approved Nia/maternal storybook boards. No human authorship is claimed.
+
+Each 1536 × 1024 atlas has three columns and three rows. `choice_art.js` selects the canonical action cell with an SVG viewport, using the original stage index even when the game displays only the stage selected in the test. The same action labels, order-shuffling, correctness, voice gating and scores remain in use. Visual cropping and small hover/selection motions are CSS/SVG only. Cards retain readable text and accessible button labels; color and illustration alone never determine an answer. Reduced-motion preferences disable decorative motion.
+
 Created with the built-in ImageGen tool, not the fallback CLI. These are generated illustrations, not claimed to be drawn by a human. The original transparent PNGs are copied into this repository without raster edits. CSS and SVG viewports select atlas cells. They are symbolic educational illustrations, not anatomical measurements.
 
 ## characters-v2.png — final generation prompt

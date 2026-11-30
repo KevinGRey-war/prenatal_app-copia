@@ -8,28 +8,29 @@
   <div class="orbit orbit-book" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 12Q10 6 5 10v22q8-5 15 0 7-5 15 0V10q-7-4-15 2Z" fill="#fffaf7" stroke="#a17db4" stroke-width="2"/><path d="M20 12v20M10 16l6 1M24 17l6-1M10 22l6 1M24 23l6-1" fill="none" stroke="#c0a0cb" stroke-width="2"/></svg></div>
   <div class="orbit orbit-heart" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 33C-8 17 10 0 20 13 30 0 48 17 20 33Z" fill="#efb9ca" stroke="#c17f9c" stroke-width="2"/><path d="M7 22h7l3-6 5 12 3-6h8" fill="none" stroke="#fff8fb" stroke-width="2" stroke-linejoin="round"/></svg></div>
   <button id="avatar" aria-label="Nia, asistente de inteligencia artificial. Reintentar voz si está bloqueada">
-  <svg class="maternal-scene" viewBox="180 35 780 1460" role="img" aria-label="Nia, guía de IA ilustrada con el mismo estilo de la mamá del juego: cabello ondulado, vestido morado y gesto de acompañamiento">
+  <svg class="maternal-scene" viewBox="160 0 820 1536" role="img" aria-label="Nia, guía de IA ilustrada con el mismo estilo de la mamá del juego: cabello ondulado, vestido morado y gesto de acompañamiento">
    <defs>
-    <image id="nia-art" href="assets/nia-maternal-v1.png" width="1024" height="1536"/>
-    <clipPath id="presenting-arm"><path d="M582 473L638 452L660 479L735 398L793 344L922 344L929 435L797 467L709 566L660 590L609 568L583 520Z"/></clipPath>
+    <image id="nia-art" href="assets/nia-speaking-v2.png" width="1024" height="1536"/>
+    <path id="arm-outline" d="M578 504Q603 479 646 465L670 514Q741 496 799 455Q826 435 846 425Q864 407 877 408L878 419L863 439Q910 425 941 430L949 441Q924 472 887 485L817 501Q722 565 655 595Q612 585 578 504Z"/>
+    <clipPath id="presenting-arm"><use href="#arm-outline"/></clipPath>
     <mask id="body-without-arm" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536">
      <rect width="1024" height="1536" fill="white"/>
-     <path d="M589 487L645 468L660 479L735 398L793 344L922 344L929 435L797 467L709 566L660 590L609 568L583 520Z" fill="black"/>
+     <use href="#arm-outline" fill="black"/>
     </mask>
-    <linearGradient id="eyelid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9a366"/><stop offset="1" stop-color="#f2b77e"/></linearGradient>
+    <linearGradient id="eyelid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d99964"/><stop offset="1" stop-color="#e9ac78"/></linearGradient>
    </defs>
    <ellipse cx="480" cy="1460" rx="210" ry="16" fill="#69456012"/>
    <g class="maternal-body">
     <g class="maternal-arm"><use href="#nia-art" clip-path="url(#presenting-arm)"/></g>
     <use href="#nia-art" mask="url(#body-without-arm)"/>
     <g class="maternal-blink" aria-hidden="true">
-     <path d="M433 195Q454 175 479 192L483 211Q457 220 434 208Z M518 198Q538 179 556 200L555 217Q532 224 518 212Z" fill="url(#eyelid)"/>
-     <path d="M437 203Q457 214 479 203M521 208Q538 218 554 208" fill="none" stroke="#68432d" stroke-width="3" stroke-linecap="round"/>
+     <path d="M395 151Q418 136 441 152L440 170Q418 180 396 165Z M466 152Q491 135 510 152L510 166Q489 179 466 169Z" fill="url(#eyelid)"/>
+     <path d="M399 162Q419 173 439 161M469 161Q491 173 508 160" fill="none" stroke="#68432d" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="maternal-mouth" aria-hidden="true">
-     <path d="M463 254Q493 270 526 255Q515 280 492 279Q474 276 463 254Z" fill="#74352f"/>
-     <path d="M470 259Q494 269 519 260L512 268Q493 275 477 266Z" fill="#fff3dc"/>
-     <path d="M482 276Q495 269 508 275" fill="none" stroke="#df8179" stroke-width="4" stroke-linecap="round"/>
+     <g class="viseme viseme-open"><path d="M426 216Q453 226 478 216Q472 239 452 238Q434 237 426 216Z" fill="#71382e" stroke="#a55a43" stroke-width="1.5"/><path d="M431 220Q453 226 473 220L469 225Q452 231 435 224Z" fill="#fff1dc"/><path d="M442 234Q454 229 464 234" fill="none" stroke="#d77d72" stroke-width="3"/></g>
+     <g class="viseme viseme-wide"><path d="M426 216Q453 222 478 216Q470 232 453 231Q436 231 426 216Z" fill="#71382e"/><path d="M432 220Q453 225 472 220L467 226H439Z" fill="#fff1dc"/></g>
+     <g class="viseme viseme-round"><ellipse cx="453" cy="223" rx="13" ry="13" fill="#71382e" stroke="#be7559" stroke-width="3"/><path d="M446 231Q453 226 461 231" fill="none" stroke="#d77d72" stroke-width="3"/></g>
     </g>
    </g>
   </svg>
@@ -52,4 +53,4 @@
   <a id="source" hidden target="_blank" rel="noopener noreferrer"></a>
   <footer><progress id="progress" value="0" max="1"></progress><div id="status" role="status">La explicación comenzará automáticamente.</div><button id="retry" hidden type="button">Activar la explicación de voz</button></footer>
  </main>
-</section><script src="tutor.js"></script></html>
+</section><script src="speech_motion.js"></script><script src="tutor.js"></script></html>

@@ -1,0 +1,10 @@
+Use case: illustration-story. PRODUCTION TRANSPARENT SPRITE ATLAS for a maternal educational game. The reference board supplies the approved drawing style ONLY: softly hand-painted dimensional storybook miniatures, natural wavy brown-haired woman with warm medium skin and plum dress, warm ivory objects, lilac details, rich soft shading. Create exactly NINE DISTINCT vignette sprites in a precise THREE COLUMNS by THREE ROWS equal-cell grid, landscape 3:2 canvas. No labels, no captions, no card backgrounds, no grid lines, no floral border, no headline, no UI, no shadows spanning cells, no checkerboard. TRUE TRANSPARENT ALPHA. Each vignette fits fully inside the central 78% of its own rectangular cell with transparent margins on all sides. All nine aligned to the same cell centers. A sprite must not enter a neighboring cell. Clear strong silhouettes, simple meaningful details readable at small size. Neither correct/incorrect colors nor ticks/crosses: all are neutral possible player decisions. No gore, no doses, no diagnostic claims, no recognizable logos. Any people are adult and in gentle non-dramatic poses. Match the approved hand-painted rendering, never flat vector or generic emoji. Exactly these nine images in row-major order:
+1. mother contacting healthcare by telephone, seated.
+2. companion safely holding a swaddled newborn beside mother.
+3. mother describing symptoms, clock and clean folded pad in speech bubble, NO blood.
+4. calendar showing 4 beside newborn blanket.
+5. mother sharing discharge documents with baby symbol.
+6. followup appointment calendar and clock.
+7. mother thoughtfully reading postpartum instructions.
+8. unbranded iron supplement bottle with Fe and unused phone.
+9. mother organizing baby clothes and blankets with phone set aside.
