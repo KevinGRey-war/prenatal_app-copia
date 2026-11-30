@@ -1,0 +1,26 @@
+/* Anchors are in the original 1024 × 1536 artwork coordinate system.
+   Each elbow moves inside its shoulder group. No pose image swapping. */
+#avatar .maternal-scene{overflow:visible}
+.nia-body{transform-origin:505px 1400px;transform:rotate(var(--body-lean,0deg));transition:transform 1.25s cubic-bezier(.22,.61,.36,1)}
+.nia-left-shoulder{transform-origin:350px 493px;transform:rotate(var(--left-shoulder,-10deg))}
+.nia-right-shoulder{transform-origin:653px 493px;transform:rotate(var(--right-shoulder,10deg))}
+.nia-left-elbow{transform-origin:323px 557px;transform:rotate(var(--left-elbow,-64deg))}
+.nia-right-elbow{transform-origin:687px 557px;transform:rotate(var(--right-elbow,64deg))}
+.nia-left-shoulder,.nia-right-shoulder{transition:transform 1.05s cubic-bezier(.22,.61,.36,1)}
+.nia-left-elbow,.nia-right-elbow{transition:transform .92s cubic-bezier(.22,.61,.36,1)}
+.nia-head{transform-origin:507px 294px;transform:rotate(var(--head-turn,0deg));transition:transform 1.15s cubic-bezier(.22,.61,.36,1)}
+.nia-breathe{transform-origin:505px 1490px;animation:nia-respiration 5.7s ease-in-out infinite}
+.nia-blink{opacity:0;pointer-events:none;animation:nia-blink 8.7s linear infinite}
+.maternal-mouth{transform-origin:506px 221px;transform:scaleY(var(--mouth-open,.4));transition:transform 65ms linear}
+@keyframes nia-respiration{0%,100%{transform:scaleY(1)}48%{transform:scaleY(1.0025)}}
+@keyframes nia-blink{0%,35%,38%,75%,78%,100%{opacity:0}36%,37%,76%,77%{opacity:1}}
+/* Keep the full gesture silhouette visible; the mobile crop stays waist-up. */
+.orbit-heart{top:31%;right:10px}.orbit-book{top:59%;left:11px}
+@media(max-width:700px){#avatar{overflow:visible}#avatar .maternal-scene{width:195px;margin-left:-27px;height:322px}}
+@media(prefers-reduced-motion:reduce){
+ .nia-breathe,.nia-blink{animation:none!important}.nia-blink{opacity:0}
+ .nia-body,.nia-head,.nia-left-shoulder,.nia-right-shoulder,.nia-left-elbow,.nia-right-elbow{transition:none!important}
+ .nia-body,.nia-head{transform:none!important}.maternal-mouth{opacity:0!important}
+ .nia-left-shoulder{transform:rotate(-10deg)}.nia-right-shoulder{transform:rotate(10deg)}
+ .nia-left-elbow{transform:rotate(-64deg)}.nia-right-elbow{transform:rotate(64deg)}
+}

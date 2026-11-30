@@ -1,12 +1,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false;
-const motion=NiaMotion.create($('avatar'));
+const gestures=NiaGestures.create($('avatar'));
+const motion=NiaMotion.create($('avatar'),window,gestures);
 let pauseTimer=0;
 function post(type,extra={}){parent.postMessage({isStreamlitMessage:true,type,...extra},'*');}
 function resize(){post('streamlit:setFrameHeight',{height:Math.ceil(document.querySelector('.panel').getBoundingClientRect().height)+4});}
 new ResizeObserver(resize).observe(document.querySelector('.panel'));
-function stop(){generation++;clearTimeout(pauseTimer);motion.stop();if(active instanceof Audio){active.onplaying=active.onpause=active.onwaiting=active.onended=active.onerror=null;active.pause();active.src='';}if('speechSynthesis'in window)speechSynthesis.cancel();active=null;busy=false;}
+function stop(){generation++;clearTimeout(pauseTimer);motion.stop();gestures.stop();if(active instanceof Audio){active.onplaying=active.onpause=active.onwaiting=active.onended=active.onerror=null;active.pause();active.src='';}if('speechSynthesis'in window)speechSynthesis.cancel();active=null;busy=false;}
 function blocked(){stop();$('retry').hidden=false;$('status').textContent='La voz no pudo continuar. Activa la explicación de voz para reintentar. El avance permanece bloqueado.';resize();}
 function play(){
   if(busy||complete||!cards.length)return;
@@ -32,7 +33,7 @@ function play(){
   $('progress').max=cards.length;$('progress').value=index;
   $('status').textContent=`Escucha el repaso ${index+1} de ${cards.length}. Podrás continuar cuando termine.`;
   const ended=()=>{if(own!==generation)return;busy=false;motion.stop();index++;$('progress').value=index;
-    if(index===cards.length){complete=true;$('status').textContent='Retroalimentación terminada. Ya puedes continuar.';post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});resize();}else play();};
+    if(index===cards.length){complete=true;gestures.finish();$('status').textContent='Retroalimentación terminada. Ya puedes continuar.';post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});resize();}else play();};
   function spoken(){
     if(!('speechSynthesis'in window)){blocked();return;}
     const parts=NiaMotion.phrases(card.text);
@@ -41,7 +42,7 @@ function play(){
       const phrase=parts[part++];let offset=0;
       active=new SpeechSynthesisUtterance(phrase);active.lang='es-ES';active.rate=.96;
       const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(voice)active.voice=voice;
-      active.onstart=()=>{if(own===generation)motion.speech(phrase);};
+      active.onstart=()=>{if(own===generation){gestures.setIntent(NiaGestures.intentFor(phrase,card));motion.speech(phrase);}};
       active.onboundary=event=>{if(own===generation){if(Number.isFinite(event.charIndex))offset=event.charIndex;motion.boundary(event);}};
       active.onresume=()=>{if(own===generation)motion.speech(phrase,offset);};
       active.onpause=()=>{if(own===generation)motion.pause();};
@@ -57,7 +58,7 @@ function play(){
       audio.onplaying=audio.onpause=audio.onwaiting=audio.onended=audio.onerror=null;
       audio.pause();motion.stop();spoken();
     };
-    audio.onplaying=()=>{if(own===generation)motion.playing();};
+    audio.onplaying=()=>{if(own===generation){gestures.setIntent(NiaGestures.intentFor(card.text,card));motion.playing();}};
     audio.onpause=audio.onwaiting=()=>{if(own===generation)motion.pause();};
     audio.onended=ended;audio.onerror=fallback;
     motion.connectAudio(audio).then(ready=>{
@@ -74,5 +75,5 @@ window.addEventListener('message',event=>{if(event.source!==parent||event.data?.
   document.querySelector('.panel').classList.toggle('compact',Boolean(args.compact));
   stop();token=args.token;cards=args.cards;index=0;complete=false;play();
 });
-window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',()=>{stop();gestures.dispose();});
 post('streamlit:componentReady',{apiVersion:1});resize();

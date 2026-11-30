@@ -1,5 +1,15 @@
 # Nia: continuidad con el juego materno
 
+## Gestos naturales, versión 3 · 30 de noviembre de 2026
+
+El usuario aprobó implementar los bocetos de gestos y pausas. La nueva base transparente `nia-natural-v3.png` se generó con ImageGen integrado usando Nia v2 y la lámina aprobada como referencias. El PNG original se copia sin editar sus píxeles; el prompt final se conserva en `nia-natural-v3.prompt.txt`.
+
+`nia_rig.svg` es la fuente del dibujo articulado, incluido directamente en `index.html`. Separa los dos hombros, los codos y la cabeza mediante máscaras y recortes SVG. No alterna entre fotografías ni funde poses con brazos superpuestos. `natural_motion.css` interpola las articulaciones con aceleración y frenado suaves, añade respiración sutil y parpadeo, y conserva una postura estable con movimiento reducido.
+
+`gesture_motion.js` elige reposo, bienvenida, explicación, pasos/ejemplos, comparación, acompañamiento, pausa y cierre según el texto narrado. Las consonantes con labios cerrados y las pausas muy breves no reinician los brazos; los silencios prolongados y los eventos de pausa/error sí los llevan al descanso. Los labios siguen el control de voz de v2 y el texto educativo permanece igual. El controlador de gestos no completa actividades ni modifica puntos, riesgo o ranking. La sincronización fonética sigue siendo aproximada.
+
+Verificación: pruebas de intención de gestos, silencios, consonantes, movimiento reducido, liberación de eventos y bloqueo del avance; revisión visual de las posturas y del encuadre en escritorio y móvil. Las vistas de inspección se guardan solo en `.test-data/`, fuera del flujo de pacientes.
+
 ## Nia hablando, versión 2 · 29 de noviembre de 2026
 
 `nia-speaking-v2.png` es la nueva ilustración aprobada, generada con ImageGen integrado. Se conserva completa y sin modificaciones raster. El prompt final está en `nia-speaking-v2.prompt.txt`. Los bocetos de boca y gestos sirven de referencia; la narración mantiene su texto y las reglas de avance.

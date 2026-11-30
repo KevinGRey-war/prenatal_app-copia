@@ -19,7 +19,7 @@ motion.speech('Hola amiga');motion.boundary({name:'word',charIndex:0});step(90);
 assert.equal(avatar.dataset.speaking,'true');step(800);
 assert.equal(avatar.dataset.mouth,'closed','No word boundary must leave a silent resting mouth');
 motion.boundary({name:'word',charIndex:5});step(50);assert.equal(avatar.dataset.speaking,'true');
-motion.pause();assert.equal(avatar.dataset.mouth,'closed');assert.equal(avatar.style.values['--gesture'],'0deg');assert.equal(frames.size,0);
+motion.pause();assert.equal(avatar.dataset.mouth,'closed');assert.equal(frames.size,0);
 motion.speech('Hola');step(1200);assert.equal(avatar.dataset.mouth,'closed','Fallback does not speak indefinitely');motion.stop();
 (async()=>{
   const audio={paused:false,ended:false};assert.equal(await motion.connectAudio(audio),true);
