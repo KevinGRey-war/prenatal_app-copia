@@ -1,11 +1,15 @@
-/* Anchors are in the original 1024 × 1536 artwork coordinate system.
-   Each elbow moves inside its shoulder group. No pose image swapping. */
+/* The empty joint groups drive a continuous surface in original image coordinates. */
 #avatar .maternal-scene{overflow:visible}
+.nia-surface{display:block;width:1024px;height:1536px;visibility:hidden}
+#avatar[data-surface="ready"] .nia-surface{visibility:visible}
+#avatar[data-surface="ready"] .nia-original{visibility:hidden}
+/* Retain the intact illustration if hardware acceleration is unavailable. */
+#avatar:not([data-surface="ready"]) .nia-head{transform:none!important}
 .nia-body{transform-origin:505px 1400px;transform:rotate(var(--body-lean,0deg));transition:transform 1.25s cubic-bezier(.22,.61,.36,1)}
-.nia-left-shoulder{transform-origin:350px 493px;transform:rotate(var(--left-shoulder,-10deg))}
-.nia-right-shoulder{transform-origin:653px 493px;transform:rotate(var(--right-shoulder,10deg))}
-.nia-left-elbow{transform-origin:323px 557px;transform:rotate(var(--left-elbow,-64deg))}
-.nia-right-elbow{transform-origin:687px 557px;transform:rotate(var(--right-elbow,64deg))}
+.nia-left-shoulder{transform-origin:350px 493px;transform:rotate(var(--left-shoulder,-6deg))}
+.nia-right-shoulder{transform-origin:653px 493px;transform:rotate(var(--right-shoulder,6deg))}
+.nia-left-elbow{transform-origin:323px 557px;transform:rotate(var(--left-elbow,-30deg))}
+.nia-right-elbow{transform-origin:687px 557px;transform:rotate(var(--right-elbow,30deg))}
 .nia-left-shoulder,.nia-right-shoulder{transition:transform 1.05s cubic-bezier(.22,.61,.36,1)}
 .nia-left-elbow,.nia-right-elbow{transition:transform .92s cubic-bezier(.22,.61,.36,1)}
 .nia-head{transform-origin:507px 294px;transform:rotate(var(--head-turn,0deg));transition:transform 1.15s cubic-bezier(.22,.61,.36,1)}
@@ -21,6 +25,6 @@
  .nia-breathe,.nia-blink{animation:none!important}.nia-blink{opacity:0}
  .nia-body,.nia-head,.nia-left-shoulder,.nia-right-shoulder,.nia-left-elbow,.nia-right-elbow{transition:none!important}
  .nia-body,.nia-head{transform:none!important}.maternal-mouth{opacity:0!important}
- .nia-left-shoulder{transform:rotate(-10deg)}.nia-right-shoulder{transform:rotate(10deg)}
- .nia-left-elbow{transform:rotate(-64deg)}.nia-right-elbow{transform:rotate(64deg)}
+ .nia-left-shoulder{transform:rotate(-6deg)}.nia-right-shoulder{transform:rotate(6deg)}
+ .nia-left-elbow{transform:rotate(-30deg)}.nia-right-elbow{transform:rotate(30deg)}
 }

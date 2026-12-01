@@ -11,40 +11,17 @@
   <button id="avatar" aria-label="Nia, asistente de inteligencia artificial. Reintentar voz si está bloqueada">
 <svg xmlns="http://www.w3.org/2000/svg" class="maternal-scene" viewBox="45 0 930 1536" role="img" aria-label="Nia, asistente de IA: guía ilustrada con gestos de explicación y pausas naturales">
  <defs>
-  <image id="nia-art" href="assets/nia-natural-v3.png" width="1024" height="1536"/>
-  <path id="left-skin" d="M315 479Q350 483 387 507L358 575Q348 600 324 598Q262 589 210 552Q181 556 148 548Q104 537 86 516L88 501L142 508Q119 490 136 475Q174 483 207 508L232 518L304 529Z"/>
-  <path id="right-skin" d="M618 506Q650 486 688 474L705 529Q746 530 786 514Q824 484 878 473L886 479L880 493L855 507Q901 494 931 501L937 512Q901 545 866 549L811 549Q749 587 686 600Q664 604 648 580Z"/>
-  <path id="head-shape" d="M255 0H698V294H580L568 279H455L448 297H411Q392 367 332 403L268 417Z"/>
-  <clipPath id="left-upper"><path d="M306 475H398V551Q362 605 326 597L300 564Z"/></clipPath>
-  <clipPath id="left-forearm"><path d="M73 465H221L300 519Q341 516 351 548Q358 578 330 596L207 571H73Z"/></clipPath>
-  <clipPath id="right-upper"><path d="M610 471H696L713 552Q724 582 689 600Q655 609 642 574Z"/></clipPath>
-  <clipPath id="right-forearm"><path d="M659 546Q666 522 710 524L790 510L810 462H948V564L809 577L685 604Q658 595 659 546Z"/></clipPath>
-  <clipPath id="left-arm-clip"><use href="#left-skin"/></clipPath>
-  <clipPath id="right-arm-clip"><use href="#right-skin"/></clipPath>
-  <clipPath id="head-clip"><use href="#head-shape"/></clipPath>
-  <mask id="nia-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536">
-   <rect width="1024" height="1536" fill="white"/>
-   <path d="M0 458H309L315 479Q350 483 389 506L385 630H0Z" fill="black"/>
-   <path d="M699 458H1024V630H622V506Q650 486 688 474Z" fill="black"/>
-   <!-- Keep an underlap of hair and neck so a small nod never opens a seam. -->
-   <ellipse cx="506" cy="160" rx="95" ry="108" fill="black"/>
-  </mask>
   <linearGradient id="nia-lid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#db9d6a"/><stop offset="1" stop-color="#edb585"/></linearGradient>
  </defs>
  <ellipse cx="505" cy="1498" rx="155" ry="13" fill="#6945600d"/>
- <g class="nia-breathe">
-  <g class="nia-body">
-   <use href="#nia-art" mask="url(#nia-body-mask)"/>
-   <g class="nia-left-shoulder">
-    <g clip-path="url(#left-arm-clip)"><use href="#nia-art" clip-path="url(#left-upper)"/></g>
-    <g class="nia-left-elbow"><g clip-path="url(#left-arm-clip)"><use href="#nia-art" clip-path="url(#left-forearm)"/></g></g>
-   </g>
-   <g class="nia-right-shoulder">
-    <g clip-path="url(#right-arm-clip)"><use href="#nia-art" clip-path="url(#right-upper)"/></g>
-    <g class="nia-right-elbow"><g clip-path="url(#right-arm-clip)"><use href="#nia-art" clip-path="url(#right-forearm)"/></g></g>
-   </g>
-   <g class="nia-head">
-    <use href="#nia-art" clip-path="url(#head-clip)"/>
+ <g class="nia-breathe"><g class="nia-body">
+  <image class="nia-original" href="assets/nia-natural-v3.png" width="1024" height="1536"/>
+  <foreignObject x="0" y="0" width="1024" height="1536" aria-hidden="true">
+   <canvas xmlns="http://www.w3.org/1999/xhtml" class="nia-surface" width="1024" height="1536"></canvas>
+  </foreignObject>
+  <g class="nia-left-shoulder"/><g class="nia-right-shoulder"/>
+  <g class="nia-left-elbow"/><g class="nia-right-elbow"/>
+  <g class="nia-head">
     <g class="nia-blink" aria-hidden="true">
      <path d="M447 151Q471 135 491 151L492 170Q470 179 448 167Z M518 152Q541 137 563 151L563 168Q542 179 519 169Z" fill="url(#nia-lid)"/>
      <path d="M451 162Q472 173 490 162M521 162Q540 173 561 161" fill="none" stroke="#68432d" stroke-width="2.7" stroke-linecap="round"/>
@@ -54,10 +31,10 @@
      <g class="viseme viseme-wide"><path d="M480 217Q505 223 531 217Q523 233 505 232Q490 232 480 217Z" fill="#71382e"/><path d="M486 221Q506 226 525 221L520 227H491Z" fill="#fff1dc"/></g>
      <g class="viseme viseme-round"><ellipse cx="506" cy="224" rx="12" ry="12" fill="#71382e" stroke="#be7559" stroke-width="3"/><path d="M499 232Q506 228 513 232" fill="none" stroke="#d77d72" stroke-width="3"/></g>
     </g>
-   </g>
   </g>
- </g>
+ </g></g>
 </svg>
+
 
 
 
@@ -82,4 +59,4 @@
   <a id="source" hidden target="_blank" rel="noopener noreferrer"></a>
   <footer><progress id="progress" value="0" max="1"></progress><div id="status" role="status">La explicación comenzará automáticamente.</div><button id="retry" hidden type="button">Activar la explicación de voz</button></footer>
  </main>
-</section><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="tutor.js"></script></html>
+</section><script src="surface_motion.js"></script><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="tutor.js"></script></html>

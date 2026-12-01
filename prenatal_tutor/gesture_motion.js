@@ -3,14 +3,14 @@
 (function(root){
   'use strict';
   const POSES={
-    idle:    [-10,10,-64,64, 0,0],
-    welcome: [-10,-4,-58,-18, -1.8,-.35],
-    explain: [-5,5,18,-12, 1.1,.3],
-    steps:   [-8,1,-42,-30, -1.2,-.15],
-    compare: [-3,6,8,25, 1.7,.35],
-    support: [-8,5,-38,-112, -2,-.45],
-    pause:   [-10,10,-59,59, .7,0],
-    close:   [-9,8,-38,52, -1,-.1],
+    idle:    [-6,6,-30,30, 0,0],
+    welcome: [-5,-3,-26,-12, -1.8,-.35],
+    explain: [-3,3,5,-7, 1.1,.3],
+    steps:   [-5,1,-20,-24, -1.2,-.15],
+    compare: [-3,4,3,15, 1.7,.35],
+    support: [-5,3,-22,-45, -2,-.45],
+    pause:   [-6,6,-27,27, .7,0],
+    close:   [-5,5,-20,24, -1,-.1],
   };
   const KEYS=['left-shoulder','right-shoulder','left-elbow','right-elbow','head-turn','body-lean'];
   function intentFor(text,card={}){

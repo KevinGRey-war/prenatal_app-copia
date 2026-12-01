@@ -4,11 +4,11 @@
 
 El usuario aprobó implementar los bocetos de gestos y pausas. La nueva base transparente `nia-natural-v3.png` se generó con ImageGen integrado usando Nia v2 y la lámina aprobada como referencias. El PNG original se copia sin editar sus píxeles; el prompt final se conserva en `nia-natural-v3.prompt.txt`.
 
-`nia_rig.svg` es la fuente del dibujo articulado, incluido directamente en `index.html`. Separa los dos hombros, los codos y la cabeza mediante máscaras y recortes SVG. No alterna entre fotografías ni funde poses con brazos superpuestos. `natural_motion.css` interpola las articulaciones con aceleración y frenado suaves, añade respiración sutil y parpadeo, y conserva una postura estable con movimiento reducido.
+`nia_rig.svg` es la fuente de la escena, incluida directamente en `index.html`. Desde la corrección del 30 de noviembre, `surface_motion.js` anima el PNG completo sobre una malla continua con vértices compartidos. Los brazos se doblan sin recortes independientes y la falda queda fuera de la zona de deformación. Se moderaron los giros para conservar el contorno de los codos. `natural_motion.css` interpola los gestos con aceleración y frenado suaves, añade respiración sutil y parpadeo, y conserva una postura estable con movimiento reducido. Si WebGL no está disponible o se pierde, permanece visible la ilustración completa; la narración y su avance siguen funcionando.
 
 `gesture_motion.js` elige reposo, bienvenida, explicación, pasos/ejemplos, comparación, acompañamiento, pausa y cierre según el texto narrado. Las consonantes con labios cerrados y las pausas muy breves no reinician los brazos; los silencios prolongados y los eventos de pausa/error sí los llevan al descanso. Los labios siguen el control de voz de v2 y el texto educativo permanece igual. El controlador de gestos no completa actividades ni modifica puntos, riesgo o ranking. La sincronización fonética sigue siendo aproximada.
 
-Verificación: pruebas de intención de gestos, silencios, consonantes, movimiento reducido, liberación de eventos y bloqueo del avance; revisión visual de las posturas y del encuadre en escritorio y móvil. Las vistas de inspección se guardan solo en `.test-data/`, fuera del flujo de pacientes.
+Verificación: pruebas de continuidad de la malla, contorno inmóvil de la falda, posiciones intermedias, respaldo gráfico, intención de gestos, silencios, consonantes, movimiento reducido, liberación de eventos y bloqueo del avance. Revisión visual de las ocho posturas, codos ampliados y encuadre en escritorio y móvil; narración real con boca cerrada en pausas y avance habilitado al terminar. Las vistas de inspección se guardan solo en `.test-data/`, fuera del flujo de pacientes.
 
 ## Nia hablando, versión 2 · 29 de noviembre de 2026
 
