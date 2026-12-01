@@ -1,5 +1,13 @@
 # Vida Nueva - Cuidado Prenatal Inteligente
 
+## Probar la aplicación en línea
+
+**[Abrir prenatal_app-copia](https://prenatal-app-copia.streamlit.app/)**
+
+Enlace público para compartir y probar la aplicación desde computadora o celular, sin una cuenta de GitHub o Streamlit. Desplegado el 1 de diciembre de 2026 desde `KevinGRey-war/prenatal_app-copia`, rama `main`, archivo `app.py`, con Python 3.13. El proyecto y el despliegue originales se conservan por separado.
+
+El recorrido actual es nombre → test de la etapa elegida → retroalimentación → juego de esa misma etapa → repaso final → ranking. La publicación de pruebas usa un ranking separado mediante `RANKING_DB_PATH`; sus registros locales pueden perderse si se recrea el servidor. Los cambios confirmados en `main` se actualizan en este despliegue.
+
 Aplicación educativa en Streamlit con preguntas por trimestre, retroalimentación inmediata, ranking local y panel administrativo protegido.
 
 ## Ejecutar localmente
