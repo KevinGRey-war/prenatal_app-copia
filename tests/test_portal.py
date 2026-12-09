@@ -107,6 +107,55 @@ class PortalFlowTests(unittest.TestCase):
         next(b for b in self.app.button if b.label == label).click().run()
         self.assertFalse(self.app.exception)
 
+    def test_logout_initializes_login_and_allows_another_patient(self):
+        self.app.session_state['participant_id'] = 'previous-patient'
+        self.app.session_state['portal_chat'] = [{'role': 'user', 'text': 'Previous conversation'}]
+        self.app.session_state['admin_autenticado'] = True
+        self.app.selectbox[0].select('Posparto').run()
+        self.click('SALIR')
+        self.assertEqual(self.app.session_state['fase'], 'login')
+        self.assertEqual(self.app.session_state['user'], '')
+        self.assertEqual(self.app.session_state['trimestre'], STAGES[0])
+        self.assertEqual(self.app.session_state['examen'], [])
+        self.assertFalse(self.app.session_state['test_completed'])
+        self.assertTrue(self.app.session_state['admin_autenticado'])
+        for key in ('participant_id', 'portal_chat'):
+            with self.assertRaises(KeyError):
+                self.app.session_state[key]
+        # AppTest retains the removed stage selector after the nested logout
+        # rerun. Rebind the returned application state without that stale widget.
+        from streamlit.testing.v1 import AppTest
+        saved = self.app.session_state.filtered_state
+        self.app = AppTest.from_file(str(Path('app.py').resolve()))
+        for key, value in saved.items():
+            self.app.session_state[key] = value
+        self.app.run()
+        self.app.text_input[0].set_value('Otra paciente')
+        self.click('ENTRAR COMO PACIENTE')
+        self.assertEqual(self.app.session_state['user'], 'Otra paciente')
+        self.click('ELEGIR ACTIVIDAD')
+        self.click('COMENZAR TEST')
+        self.assertEqual(self.app.session_state['idx'], 0)
+        self.assertEqual(len(self.app.session_state['examen']), 10)
+
+    def test_partial_session_recovers_and_keeps_existing_values(self):
+        from streamlit.testing.v1 import AppTest
+        for phase in ('login', 'etapa'):
+            app = AppTest.from_file(str(Path('app.py').resolve()))
+            app.session_state['fase'] = phase
+            app.run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.session_state['fase'], 'login')
+            self.assertEqual(app.session_state['user'], '')
+        app = AppTest.from_file(str(Path('app.py').resolve()))
+        for key, value in dict(fase='etapa', user='Ana', trimestre='Posparto', pts=70).items():
+            app.session_state[key] = value
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.session_state['user'], 'Ana')
+        self.assertEqual(app.session_state['trimestre'], 'Posparto')
+        self.assertEqual(app.session_state['pts'], 70)
+
     def test_guides_track_completion_without_inventing_score(self):
         self.app.selectbox[0].select('Posparto').run()
         self.click('EXPLORAR MI ETAPA')

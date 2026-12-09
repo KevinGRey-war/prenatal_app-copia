@@ -906,23 +906,23 @@ def obtener_ranking(limite=10):
 # SESSION
 # =========================================================
 
-if "fase" not in st.session_state:
-
-    st.session_state.update({
-
-        "fase":"login",
-        "user":"",
-        "pts":0,
-        "idx":0,
-        "resp":False,
-        "fb":"",
-        "correcto":False,
-        "respuesta_seleccionada":None,
-        "trimestre":"Primer trimestre",
-        "examen":[],
-        "ranking_guardado":False,
-        "ranking_storage_version":RANKING_STORAGE_VERSION
-    })
+# Logout and restored sessions may contain `fase` without the other fields.
+# Initialize each missing field independently, preserving an active attempt.
+for session_key, default_value in {
+    "fase": "login",
+    "user": "",
+    "pts": 0,
+    "idx": 0,
+    "resp": False,
+    "fb": "",
+    "correcto": False,
+    "respuesta_seleccionada": None,
+    "trimestre": "Primer trimestre",
+    "examen": [],
+    "ranking_guardado": False,
+    "ranking_storage_version": RANKING_STORAGE_VERSION,
+}.items():
+    st.session_state.setdefault(session_key, default_value)
 
 if st.session_state.get("ranking_storage_version") != RANKING_STORAGE_VERSION:
     # Recupera también el resultado de una sesión que falló con la clave antigua.
