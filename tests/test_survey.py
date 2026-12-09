@@ -86,12 +86,13 @@ class SurveyTests(unittest.TestCase):
             os.environ["RANKING_DB_PATH"] = str(Path(directory) / "ranking.sqlite3")
             app = AppTest.from_file(str(Path("app.py").resolve())).run()
             self.assertFalse(app.exception)
-            self.assertEqual([b.label for b in app.button], ["COMENZAR EXPERIENCIA", "🔐 ENTRAR AL PANEL ADMINISTRATIVO"])
+            self.assertEqual([b.label for b in app.button], ["ENTRAR COMO PACIENTE", "ENTRAR COMO PROFESIONAL"])
             app.text_input[0].set_value("Prueba local")
             self.assertEqual(len(app.selectbox), 0)
             app.button[0].click().run()
             self.assertEqual(app.session_state["fase"], "etapa")
             app.selectbox[0].select("Posparto")
+            next(b for b in app.button if b.label == "ELEGIR ACTIVIDAD").click().run()
             next(b for b in app.button if b.label == "COMENZAR TEST").click().run()
             self.assertEqual(app.session_state["fase"], "test")
             # Rebind the session: AppTest 1.57 retains removed widgets after a
@@ -141,7 +142,7 @@ class SurveyTests(unittest.TestCase):
             self.assertEqual(app.session_state["fase"], "juego")
             self.assertFalse(app.exception)
 
-    def test_game_requires_test_and_ranking_requires_game(self):
+    def test_game_is_independent_and_combined_ranking_requires_both(self):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(Path("app.py").resolve())).run()
         app.button[0].click().run()
@@ -152,16 +153,14 @@ class SurveyTests(unittest.TestCase):
         self.assertFalse(any(b.label == "ENTRAR AL JUEGO" for b in app.button))
         app.session_state["fase"] = "juego"
         app.run()
-        self.assertEqual(app.session_state["fase"], "etapa")
-        app.session_state["fase"] = "ranking"
-        app.run()
-        self.assertEqual(app.session_state["fase"], "etapa")
-        app.session_state["test_completed"] = True
-        app.session_state["journey_test_score"] = 70
-        app.session_state["fase"] = "ranking"
-        app.run()
         self.assertEqual(app.session_state["fase"], "juego")
-        self.assertFalse(any("un solo puntaje" in h.value for h in app.subheader))
+        self.assertFalse(app.exception)
+        for test_complete in (False, True):
+            app.session_state["test_completed"] = test_complete
+            app.session_state["fase"] = "ranking"
+            app.run()
+            self.assertEqual(app.session_state["fase"], "progreso")
+            self.assertFalse(any("un solo puntaje" in h.value for h in app.subheader))
 
     def test_game_completion_goes_directly_to_ranking_and_finish_resets(self):
         from streamlit.testing.v1 import AppTest

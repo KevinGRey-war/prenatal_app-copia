@@ -32,9 +32,10 @@ class JourneyTests(unittest.TestCase):
             self.addCleanup(recap_patch.stop)
             app = AppTest.from_file(str(Path('app.py').resolve())).run()
             app.text_input[0].set_value('Ruta completa de prueba')
-            next(b for b in app.button if b.label == 'COMENZAR EXPERIENCIA').click().run()
+            next(b for b in app.button if b.label == 'ENTRAR COMO PACIENTE').click().run()
             self.assertEqual(app.session_state['fase'], 'etapa')
             app.selectbox[0].select(selected_stage)
+            next(b for b in app.button if b.label == 'ELEGIR ACTIVIDAD').click().run()
             next(b for b in app.button if b.label == 'COMENZAR TEST').click().run()
             # AppTest retains removed login widgets across reruns; rebind the same state.
             keys = ['fase','user','examen','trimestre','pts','idx','resp','fb','correcto',

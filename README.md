@@ -6,7 +6,33 @@
 
 Enlace público para compartir y probar la aplicación desde computadora o celular, sin una cuenta de GitHub o Streamlit. Desplegado el 1 de diciembre de 2026 desde `KevinGRey-war/prenatal_app-copia`, rama `main`, archivo `app.py`, con Python 3.13. El proyecto y el despliegue originales se conservan por separado.
 
-El recorrido actual es nombre → test de la etapa elegida → retroalimentación → juego de esa misma etapa → repaso final → ranking. La publicación de pruebas usa un ranking separado mediante `RANKING_DB_PATH`; sus registros locales pueden perderse si se recrea el servidor. Los cambios confirmados en `main` se actualizan en este despliegue.
+El recorrido actual es nombre / acceso profesional → etapa → menú de Puntos clave, Actividades y Asesoría. Las actividades se eligen libremente. La publicación de pruebas usa registros separados mediante `RANKING_DB_PATH`; sin configurar almacenamiento remoto pueden perderse si se recrea el servidor. Los cambios confirmados en `main` se actualizan en este despliegue.
+
+## Menú por etapas · diciembre de 2026
+
+- **Puntos clave:** tres tarjetas ilustradas por etapa, con ejemplos y fuentes OMS/CDC. Se conserva preparación para el parto; posparto se presenta como **Posparto y lactancia**.
+- **Actividades:** test educativo original (10 preguntas), Cuidar una vida (el juego ilustrado de decisiones) y Reconoce la señal (8 escenas para distinguir una alarma de un cuidado cotidiano). Cada actividad usa la etapa elegida.
+- **Retroalimentación:** se conserva la voz automática y Nia al cierre. Solo se repasan errores reales; el avance se habilita al terminar la explicación. Se incluyen 64 nuevas grabaciones españolas. Si el navegador bloquea el audio permite reintentarlo; no simula que terminó.
+- **Asesoría:** conversación de preguntas frecuentes con respuestas editoriales y fuentes, sin diagnósticos ni respuestas clínicas generadas. Incluye los tres contactos de WhatsApp indicados por el responsable del proyecto; abrirlos no envía mensajes.
+- **Profesionales:** acceso protegido, historial por actividad y etapa, iniciadas/completadas, porcentaje, aciertos, errores, respuestas y exportación CSV. Cada sesión de paciente tiene un identificador independiente del nombre. Volver a ingresar genera otro identificador: no es una cuenta clínica ni una identidad verificada.
+
+Se conservan los porcentajes aprobados: menos del 70 % alto; 70 % a menos del 90 % leve; 90–100 % sin riesgo **educativo**. En el test equivalen a 0–6, 7–8 y 9–10 aciertos. Las guías leídas no reciben puntaje. El ranking histórico conserva 50 % test y 50 % Cuidar una vida; Reconoce la señal tiene un resultado independiente y no cambia ese cálculo. Las actividades pueden completarse en cualquier orden; para el resultado del recorrido deben corresponder a la misma etapa. El ranking histórico de mejores resultados sigue agrupando por nombre, a diferencia del nuevo registro detallado por sesión.
+
+### Registro persistente para la revisión
+
+El historial nuevo funciona localmente desde el primer uso. Para conservarlo entre reinicios de Streamlit Cloud:
+
+1. Ejecuta [migrations/portal_participations.sql](migrations/portal_participations.sql) en el proyecto Supabase del centro. La tabla tiene RLS y no permite acceso público ni de usuarios anónimos.
+2. Configura `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` únicamente en los secretos del servidor. No incluyas la clave en GitHub ni en componentes del navegador.
+3. Entra como profesional y utiliza **Contacto y almacenamiento → Reintentar sincronización**. Comprueba el historial tras un reinicio antes de usarlo como evidencia definitiva.
+
+Cada participación tiene un ID y se sincroniza de forma idempotente. Si falla la conexión, queda localmente pendiente; el panel permite reintentar o exportar. Sin esas credenciales no se afirma que exista persistencia remota. Los reportes históricos del test y el ranking anterior siguen usando su almacenamiento existente.
+
+Los contactos iniciales están en [professional_contacts.json](professional_contacts.json). El administrador puede editar la lista; esos cambios locales pueden conservarse de forma duradera mediante `PROFESSIONAL_CONTACTS_JSON` en los secretos. No se guardan las conversaciones de Nia en los reportes.
+
+### Validación de esta ampliación
+
+Ejecuta `python -m unittest discover -s tests -p "test_*.py"` y las pruebas Node de `tests/test_tutor.cjs`, `test_test_music.cjs`, `test_motion.cjs`, `test_gestures.cjs` y `test_surface.cjs`. Las pruebas cubren las tres actividades, navegación libre, etapas, voz bloqueante, errores reales, porcentajes, acceso profesional, exportación, duplicados y reintentos de sincronización simulados. La conexión real a Supabase requiere la configuración anterior.
 
 Aplicación educativa en Streamlit con preguntas por trimestre, retroalimentación inmediata, ranking local y panel administrativo protegido.
 
@@ -34,7 +60,11 @@ Puedes usar `.streamlit/secrets.toml.example` como guía de configuración, reem
 Mientras el secreto del despliegue no exista, el panel utiliza un verificador PBKDF2 de respaldo sin almacenar la contraseña original. Al configurar `ADMIN_PASSWORD`, el secreto de Streamlit reemplaza automáticamente ese acceso de respaldo.
 
 
-## Ampliación de la encuesta en prenatal_app-copia
+## Historial de cambios anteriores
+
+Las secciones siguientes documentan revisiones anteriores. El menú, las métricas y el flujo vigentes se describen arriba; las referencias antiguas a recorridos obligatorios o intervalos por número de errores no se aplican a la versión actual.
+
+### Ampliación de la encuesta en prenatal_app-copia
 
 El inicio solicita únicamente el nombre de la persona. Después se abre un menú con dos tarjetas: Test de conocimientos sobre gestación y Cuidar una vida, paso a paso. La selección de etapa aparece al entrar al test; al volver al menú se conserva el nombre y cada nuevo test reinicia su puntaje y respuestas. Al seleccionar una respuesta y pulsar **VERIFICAR**, se marca la respuesta y se reproduce la corrección automáticamente, sin recuadro de explicación escrito; **CONTINUAR** avanza sin leer la siguiente pregunta; al terminar reproduce el repaso final. Al finalizar, todos los errores quedan desplegados con explicación y ejemplo, junto al repaso hablado completo.
 

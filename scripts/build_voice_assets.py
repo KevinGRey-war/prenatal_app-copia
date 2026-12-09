@@ -41,6 +41,28 @@ def texts():
                 result.update(final_parts([row], 0, test_risk(0)))
     for score in range(11):
         result.update(final_parts([], score, test_risk(score)))
+    # The new recognition game uses the same automatic audio/Nia component.
+    from portal_content import STAGES, recognition_cards
+    result.add('Soy Nia, tu asistente de inteligencia artificial. Vamos a reforzar las decisiones que te hicieron dudar. Este resultado describe aprendizaje, no tu estado de salud.')
+    result.add('Reconociste todas las escenas. Sigue consultando tus dudas y buscando ayuda ante señales de alarma.')
+    for stage in STAGES:
+        for card in recognition_cards(stage):
+            result.add(card['reason'])
+            for title in ('¡Bien identificado!', 'Vamos a aclararlo juntas'):
+                result.add(title+'. '+card['reason'])
+    from final_review import review_cards
+    from gestation_game import STAGES as game_stages
+    for stage in game_stages:
+        good = [dict(stage=stage['name'], **a) for a in stage['foods'] if a['good']]
+        wrong = [dict(stage=stage['name'], **a) for a in stage['foods'] if not a['good']]
+        for count in (0, 1, 3, 4):
+            actions = good + wrong[:count]
+            result.update(c['text'] for c in review_cards([], actions, standalone=True))
+            for score in (0, 7, 10):
+                answers = [dict(correct=i < score, question='', selected='', answer='', feedback='') for i in range(10)]
+                cards = review_cards(answers, actions)
+                result.add(cards[0]['text'])
+                result.add(cards[-1]['text'])
     return sorted(result)
 
 

@@ -929,15 +929,21 @@ if st.session_state.get("ranking_storage_version") != RANKING_STORAGE_VERSION:
     st.session_state.ranking_guardado = False
     st.session_state.ranking_storage_version = RANKING_STORAGE_VERSION
 
-# The learning journey must be completed in order, even after a rerun.
+# Activities can now be entered independently from the stage hub.
 st.session_state.setdefault("test_completed", False)
 st.session_state.setdefault("game_completed", False)
+if not st.session_state.user and st.session_state.fase != "login":
+    st.session_state.fase = "login"
 if st.session_state.fase == "menu":
     st.session_state.fase = "etapa"
-if st.session_state.fase in ("juego", "repaso_juego", "ranking") and not st.session_state.test_completed:
-    st.session_state.fase = "etapa"
-if st.session_state.fase == "ranking" and not st.session_state.game_completed:
-    st.session_state.fase = "juego"
+if st.session_state.fase == "repaso_juego" and not st.session_state.get("game_review"):
+    st.session_state.fase = "actividades"
+if st.session_state.fase == "ranking" and not (st.session_state.test_completed and st.session_state.game_completed):
+    st.session_state.fase = "progreso"
+if st.session_state.fase == "ranking" and (
+        st.session_state.get('test_stage', st.session_state.trimestre) != st.session_state.trimestre
+        or st.session_state.get('completed_game_stage', st.session_state.trimestre) != st.session_state.trimestre):
+    st.session_state.fase = "progreso"
 
 # =========================================================
 # LOGIN
@@ -970,7 +976,7 @@ if st.session_state.fase == "login":
             max_chars=60
         )
 
-        if st.button("COMENZAR EXPERIENCIA", use_container_width=True):
+        if st.button("ENTRAR COMO PACIENTE", use_container_width=True):
 
             # Use the same identity in both modules and in guardar_resultado.
             nombre_limpio = " ".join(nombre.split())[:60]
@@ -997,13 +1003,13 @@ if st.session_state.fase == "login":
 
         st.markdown("""
         <div class='admin-access-copy'>
-            <strong>🔐 Acceso administrativo protegido</strong>
-            <span>La contraseña se verificará en esta misma pestaña antes de mostrar los reportes.</span>
+            <strong>Acceso para profesionales de salud</strong>
+            <span>Consulta las participaciones y los contenidos que necesitan refuerzo. Acceso protegido.</span>
         </div>
         """, unsafe_allow_html=True)
 
         if st.button(
-            "🔐 ENTRAR AL PANEL ADMINISTRATIVO",
+            "ENTRAR COMO PROFESIONAL",
             key="abrir_panel_admin",
             help="Continuar a la pantalla protegida de verificación",
             type="secondary",
@@ -1015,99 +1021,58 @@ if st.session_state.fase == "login":
 # TEST
 # =========================================================
 
-elif st.session_state.fase == "etapa":
-
-    with st.container(key="test_preparation"):
-        st.markdown("""<style>
-        .st-key-test_preparation {max-width:760px;margin:8px auto;padding:26px 30px 18px;
-            border:1px solid #E6D9E8;border-radius:24px;background:rgba(255,252,255,.94);
-            box-shadow:0 12px 36px #56325710;}
-        .st-key-test_preparation [data-testid="stVerticalBlock"] {gap:12px;}
-        .st-key-test_preparation [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:only-child) {display:none;}
-        .prep-kicker {margin:0 0 7px;color:#885279;font-size:11px;font-weight:750;letter-spacing:1.2px;}
-        .st-key-test_preparation h1.prep-title {margin:0!important;padding:0!important;
-            font-size:30px!important;line-height:1.2!important;color:#472C51!important;}
-        .prep-intro {margin:9px 0 3px;font-size:15px;line-height:1.5;color:#706078;}
-        .st-key-test_preparation [data-testid="stSelectbox"] {margin:0!important;padding:0!important;}
-        .st-key-test_preparation [data-testid="stSelectbox"] label {justify-content:flex-start;text-align:left;}
-        .st-key-test_preparation [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-            min-height:50px!important;height:auto!important;padding:8px 12px!important;border-radius:14px!important;}
-        .prep-meta {margin:0;padding-bottom:6px;color:#75657C;font-size:13px!important;line-height:1.5;}
-        .st-key-test_preparation [data-testid="stExpander"] {border:1px solid #E9DFEC;border-radius:13px;overflow:hidden;}
-        .st-key-test_preparation [data-testid="stExpander"] summary {background:#F6EFF8!important;color:#60436F!important;padding:11px 14px;}
-        .st-key-test_preparation [data-testid="stExpander"] summary p {font-size:14px!important;color:#60436F!important;}
-        .st-key-test_preparation div.stButton > button {min-height:50px!important;padding:12px 18px!important;border-radius:14px!important;margin:0!important;}
-        .st-key-test_preparation .st-key-prep_change_name button {background:transparent!important;color:#78647F!important;
-            border:0!important;box-shadow:none!important;min-height:34px!important;padding:4px!important;font-size:12px!important;}
-        .st-key-test_preparation .st-key-prep_change_name button p {color:#78647F!important;font-size:12px!important;}
-        @media(max-width:768px){
-            .st-key-test_preparation {padding:20px 18px 14px;margin:0;border-radius:20px;}
-            .st-key-test_preparation h1.prep-title {font-size:25px!important;}
-            .prep-intro {font-size:14px;}.prep-meta {font-size:12px!important;}
-        }
-        </style>""", unsafe_allow_html=True)
-        st.markdown(f"""<p class="prep-kicker">PASO 1 DE 3 · TEST EDUCATIVO</p>
-        <h1 class="prep-title">Aprendamos a cuidarte</h1>
-        <p class="prep-intro">{html.escape(st.session_state.user)}, elige una etapa para aprender con voz y ejemplos.</p>""", unsafe_allow_html=True)
-        trimestre = st.selectbox("Elige la etapa de cuidado", list(BANCO.keys()))
-        st.markdown('<p class="prep-meta">10 preguntas · A tu ritmo</p>', unsafe_allow_html=True)
-        if st.button("COMENZAR TEST", use_container_width=True):
-            reset_attempt()
-            st.session_state.test_completed = False
-            st.session_state.game_completed = False
-            st.session_state.pop("nutrition_session", None)
-            st.session_state.pop("journey_test_score", None)
-            st.session_state.pop("journey_game_score", None)
-            st.session_state.pop("game_review", None)
-            st.session_state.pop("tutor_attempt", None)
-            st.session_state.trimestre = trimestre
-            st.session_state.examen = preparar_examen(exam_pool(BANCO[trimestre], trimestre), 10)
-            st.session_state.fase = "test"
-            st.rerun()
-        with st.expander("Guía de apoyo · 5 señales de alarma", expanded=False):
-            st.caption("Tu test incluye 7 preguntas de la etapa elegida y 3 sobre señales de alarma.")
-            st.write("Esta guía reúne cinco señales de alarma. Después del test practicarás un caso de la misma etapa que elegiste. No necesitas saber un diagnóstico: lo importante es reconocer el cambio y pedir ayuda a tiempo.")
-            for point in learning_guide():
-                st.markdown(f"**{point['title']}.** {point['reason']}")
-            st.write("Para pedir ayuda: cuenta qué sientes y desde cuándo, di si estás embarazada o hace cuánto diste a luz y comparte tus medicamentos o alergias. Puedes pedir compañía, pero no demores la atención por esperar a alguien o buscar documentos.")
-            st.caption("Las señales no son exclusivas de una etapa y esta guía no incluye todas las posibles alarmas. Ante una señal real, busca atención inmediata. El test te ayuda a aprender; el juego te permite revisar cómo aplicar ese aprendizaje.")
-            st.markdown("[Fuente: señales de alarma materna · CDC](https://www.cdc.gov/hearher/maternal-warning-signs/index.html)")
-            st.markdown("[Cómo comunicar tus preocupaciones · CDC](https://www.cdc.gov/hearher/pregnant-postpartum/index.html) · [Preeclampsia · OMS](https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia)")
-        if st.button("CAMBIAR NOMBRE", key="prep_change_name", use_container_width=True):
-            st.session_state.fase = "login"
-            st.rerun()
+elif st.session_state.fase in ("etapa", "puntos_clave", "actividades", "senales", "asesoria", "progreso"):
+    from patient_portal import render_portal
+    render_portal(RANKING_DB_PATH, BANCO, preparar_examen, exam_pool)
 
 elif st.session_state.fase == "juego":
 
     from gestation_game import show_game
-    st.caption(f"Paso 2 de 3 · Practica lo aprendido en {st.session_state.trimestre.lower()}")
+    st.caption(f"Cuidar una vida · Practica decisiones en {st.session_state.trimestre.lower()}")
     game_score = show_game(RANKING_DB_PATH, st.session_state.user,
                            stage_name=st.session_state.trimestre)
     if game_score is not None:
         st.session_state.game_completed = True
         st.session_state.journey_game_score = game_score
+        st.session_state.completed_game_stage = st.session_state.trimestre
+        from patient_portal import finish_activity
+        rows = [dict(question=r.get('situation', r['stage']), selected=r['name'], answer=r['name'] if r['good'] else r.get('recommended_action', ''),
+                     correct=r['good'], feedback=r.get('why', r['explanation']), example=r.get('practice', ''), topic=r['stage'])
+                for r in st.session_state.game_review]
+        finish_activity(RANKING_DB_PATH, 'game', rows, game_score)
         st.session_state.fase = "repaso_juego"
         st.rerun()
 
 elif st.session_state.fase == "repaso_juego":
     from journey_completion import show_game_review
     ready = show_game_review()
-    if st.button("VER RANKING", disabled=not ready, use_container_width=True):
-        st.session_state.fase = "ranking"
+    matching_test = st.session_state.get('test_stage', st.session_state.trimestre) == st.session_state.trimestre
+    if st.session_state.test_completed and matching_test:
+        if st.button("VER RANKING", disabled=not ready, use_container_width=True):
+            st.session_state.fase = "ranking"
+            st.rerun()
+    if st.button("VOLVER A MIS ACTIVIDADES", disabled=not ready, use_container_width=True):
+        st.session_state.fase = "actividades"
         st.rerun()
 
 elif st.session_state.fase == "ranking":
 
     from journey_completion import show_game_review
     st.markdown("<h1 class='screen-title'>¡Recorrido completado!</h1>", unsafe_allow_html=True)
-    st.caption("Paso 3 de 3 · Tu resultado del test y del juego")
+    st.caption("Tu resultado del test y de Cuidar una vida · Reconoce la señal tiene su seguimiento independiente.")
     show_learning_ranking(RANKING_DB_PATH, st.session_state.user,
                           current_test=st.session_state.journey_test_score,
                           current_game=st.session_state.journey_game_score)
+    if st.button("VOLVER AL MENÚ", use_container_width=True):
+        st.session_state.fase = "etapa"
+        st.rerun()
     if st.button("FINALIZAR Y VOLVER AL INICIO", use_container_width=True):
         reset_attempt()
         for key in ("nutrition_session", "journey_test_score", "journey_game_score", "game_review"):
             st.session_state.pop(key, None)
+        for key in list(st.session_state):
+            if key != "admin_autenticado":
+                del st.session_state[key]
         st.session_state.update(fase="login", user="", test_completed=False, game_completed=False)
         st.rerun()
 
@@ -1342,6 +1307,9 @@ elif st.session_state.fase == "final":
         st.rerun()
     st.session_state.test_completed = True
     st.session_state.journey_test_score = st.session_state.pts
+    st.session_state.test_stage = st.session_state.trimestre
+    from patient_portal import finish_activity
+    finish_activity(RANKING_DB_PATH, 'test', st.session_state.answers, st.session_state.pts)
 
     from learning_attempts import save_test_attempt
     from uuid import uuid4
@@ -1387,7 +1355,14 @@ elif st.session_state.fase == "final":
 
     review_ready = show_survey_review(st.session_state.trimestre)
 
-    st.caption("Paso 1 completado · Ya aprendiste las ideas principales. En el juego revisarás cómo aplicarlas para cuidarte; al final verás tu puntaje conjunto.")
+    st.caption("Ya aprendiste las ideas principales. Puedes practicar con mamá o volver a elegir una actividad.")
     if st.button("CONTINUAR AL JUEGO", disabled=not review_ready, use_container_width=True):
-        st.session_state.fase = "juego"
+        from patient_portal import start_game
+        start_game(RANKING_DB_PATH)
+    if st.session_state.game_completed and st.session_state.get('completed_game_stage') == st.session_state.trimestre:
+        if st.button("VER RANKING", disabled=not review_ready, use_container_width=True):
+            st.session_state.fase = "ranking"
+            st.rerun()
+    if st.button("VOLVER A MIS ACTIVIDADES", disabled=not review_ready, use_container_width=True):
+        st.session_state.fase = "actividades"
         st.rerun()

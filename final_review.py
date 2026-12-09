@@ -21,13 +21,13 @@ def survey_cards(answers):
     return [{'title': 'Hola, soy Nia · Tu asistente de IA', 'text': 'Soy Nia, la asistente de inteligencia artificial de esta aplicación. El test está para enseñarte. Repasemos juntas las respuestas que podemos reforzar, una por una, con explicaciones y ejemplos para tu vida diaria. Después practicarás lo aprendido en el juego.'}] + errors
 
 
-def review_cards(answers, actions):
-    if len(answers) != 10 or not actions:
+def review_cards(answers, actions, *, standalone=False):
+    if (len(answers) != 10 and not (standalone and not answers)) or not actions:
         return []
     wrong_answers = [(n, row) for n, row in enumerate(answers, 1) if not row['correct']]
     wrong_actions = [row for row in actions if not row['good']]
     cards = [{'title': 'Hola, soy Nia · Tu asistente de IA',
-              'text': 'Hola, soy Nia, la asistente de inteligencia artificial de esta aplicación prenatal. En el test aprendiste y en el juego practicaste cómo cuidarte. Ahora repasaremos con calma solo las respuestas y decisiones que necesitan refuerzo. Equivocarte aquí es una oportunidad para aprender. Te explicaré qué puedes hacer y por qué, con ejemplos. Esta orientación educativa acompaña la atención de tu equipo de salud.'}]
+              'text': 'Hola, soy Nia, la asistente de inteligencia artificial de esta aplicación prenatal. Practicaste decisiones para cuidarte. Ahora repasaremos con calma solo las respuestas y decisiones que necesitan refuerzo. Equivocarte aquí es una oportunidad para aprender. Te explicaré qué puedes hacer y por qué, con ejemplos. Esta orientación educativa acompaña la atención de tu equipo de salud.'}]
     cards.extend(test_error_cards(answers))
     for row in wrong_actions:
         reason = row.get('recap') or row.get('why', row['explanation'])
@@ -43,12 +43,13 @@ def review_cards(answers, actions):
                       'source': row.get('source', 'CDC · Señales de alarma materna'),
                       'source_url': row.get('source_url', 'https://www.cdc.gov/hearher/maternal-warning-signs/index.html')})
     if not wrong_answers and not wrong_actions:
-        cards.append({'title': '¡Sin errores en las dos actividades!', 'text': 'No hay respuestas equivocadas que repasar. Gracias por practicar cómo cuidarte y buscar ayuda.'})
+        cards.append({'title': '¡Sin errores en las actividades completadas!', 'text': 'No hay respuestas equivocadas que repasar. Gracias por practicar cómo cuidarte y buscar ayuda.'})
     count = len(wrong_actions)
     correct = len(actions) - count
     percentage = game_accuracy(correct, len(actions))
     classification = game_risk(percentage).lower()
+    test_summary = f"Tu nivel en el test es: {test_risk(10-len(wrong_answers)).lower()}. " if answers else ''
     cards.append({'title': 'Tu aprendizaje · Un paso más para cuidarte',
-                  'text': f"Tu nivel en el test es: {test_risk(10-len(wrong_answers)).lower()}. Tu nivel de riesgo educativo en el juego es: {classification}.\n\nEste resultado describe lo que aprendiste; no evalúa tu salud ni la de tu bebé. Las decisiones que repasamos son una oportunidad para seguir aprendiendo. Gracias por completar las dos actividades. Pedir ayuda y comunicar tus dudas también es cuidarte. Ya puedes consultar tu lugar en el ranking."})
+                  'text': f"{test_summary}Tu nivel de riesgo educativo en el juego es: {classification}.\n\nEste resultado describe lo que aprendiste; no evalúa tu salud ni la de tu bebé. Las decisiones que repasamos son una oportunidad para seguir aprendiendo. Gracias por practicar. Pedir ayuda y comunicar tus dudas también es cuidarte. Ya puedes consultar tus resultados o elegir otra actividad."})
     return cards
 

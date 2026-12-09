@@ -1,0 +1,193 @@
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch, MagicMock
+
+from portal_content import STAGES, LESSONS, recognition_cards, faq_response
+from portal_store import record_event, read_events, flush_pending, valid_contact, save_contact, get_contact, get_contacts, save_contacts
+
+
+class LedgerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = str(Path(self.temp.name)/'attempts.sqlite3')
+        self.cloud = patch('portal_store.cloud_client', return_value=None)
+        self.cloud.start()
+        self.addCleanup(self.cloud.stop)
+        self.event = dict(id='attempt-1', participant='patient-1', name='Ana', stage=STAGES[0], activity='signals', status='started')
+
+    def test_completion_idempotence_and_same_name_separation(self):
+        started = record_event(self.path, self.event)
+        done = record_event(self.path, dict(self.event, status='completed', score=75))
+        record_event(self.path, self.event)  # A rerun cannot downgrade completion.
+        record_event(self.path, dict(self.event, id='attempt-2', participant='patient-2'))
+        rows = read_events(self.path)
+        self.assertEqual(len(rows), 2)
+        saved = next(r for r in rows if r['id'] == self.event['id'])
+        self.assertEqual(saved['score'], 75)
+        self.assertEqual(saved['started_at'], started['started_at'])
+        self.assertEqual(saved['finished_at'], done['finished_at'])
+        with self.assertRaises(ValueError):
+            record_event(self.path, dict(self.event, participant='another'))
+
+    def test_remote_failure_preserves_outbox_and_retry_is_idempotent(self):
+        record_event(self.path, self.event)
+        client = MagicMock()
+        client.table.return_value.upsert.return_value.execute.side_effect = RuntimeError('offline')
+        with patch('portal_store.cloud_client', return_value=client):
+            self.assertFalse(flush_pending(self.path))
+            self.assertEqual(len(read_events(self.path)), 1)
+            client.table.return_value.upsert.return_value.execute.side_effect = None
+            self.assertTrue(flush_pending(self.path))
+            calls = client.table.return_value.upsert.call_count
+            self.assertTrue(flush_pending(self.path))
+            self.assertEqual(client.table.return_value.upsert.call_count, calls)
+        from contextlib import closing
+        with closing(sqlite3.connect(self.path)) as con:
+            self.assertEqual(con.execute('SELECT synced FROM portal_events').fetchone()[0], 1)
+
+    def test_contact_validation_and_round_trip(self):
+        for url in ['javascript:alert(1)', 'data:text/html,x', 'http://unsafe', 'https://user:pass@example.com', 'mailto:a@b.com?body=x']:
+            self.assertFalse(valid_contact(url))
+        for url in ['https://wa.me/593999999999', 'mailto:consulta@example.org', 'tel:+593999999999']:
+            self.assertTrue(valid_contact(url))
+        save_contact(self.path, 'Centro de salud', 'https://example.org/contacto')
+        self.assertEqual(get_contact(self.path)['name'], 'Centro de salud')
+
+    def test_requested_whatsapp_contacts_and_multiple_edits(self):
+        contacts = get_contacts(self.path)
+        self.assertEqual([c['url'] for c in contacts], ['https://wa.me/593968661695', 'https://wa.me/593959097285', 'https://wa.me/593983071509'])
+        save_contacts(self.path, contacts[:2])
+        self.assertEqual(get_contacts(self.path), contacts[:2])
+
+
+class ContentTests(unittest.TestCase):
+    def test_each_stage_has_lessons_and_eight_distinct_scenes(self):
+        for stage in STAGES:
+            self.assertEqual(len(LESSONS[stage]), 3)
+            rows = recognition_cards(stage)
+            self.assertEqual(len(rows), 8)
+            self.assertEqual(len({r['situation'] for r in rows}), 8)
+            self.assertEqual(sum(r['urgent'] for r in rows), 4)
+            self.assertTrue(all(r['source'].startswith('https://') and r['reason'] for r in rows))
+
+    def test_faq_symptoms_take_priority_and_unknown_does_not_invent_answer(self):
+        self.assertTrue(faq_response('Quiero hablar de lactancia, tengo fiebre')['urgent'])
+        self.assertIn('agarre', faq_response('ayuda con lactancia')['text'])
+        self.assertIn('No tengo una respuesta revisada', faq_response('cuéntame el horóscopo')['text'])
+
+    def test_standalone_recap_does_not_invent_quiz_results(self):
+        from final_review import review_cards
+        from gestation_game import game_stages
+        actions = [dict(stage=STAGES[0], **a) for a in game_stages(STAGES[0])[0]['foods'][:5]]
+        cards = review_cards([], actions, standalone=True)
+        self.assertNotIn('Tu nivel en el test', str(cards))
+        self.assertIn('sin riesgo educativo', cards[-1]['text'])
+
+
+class PortalFlowTests(unittest.TestCase):
+    def setUp(self):
+        from streamlit.testing.v1 import AppTest
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = str(Path(self.temp.name)/'flow.sqlite3')
+        env = patch.dict(os.environ, {'RANKING_DB_PATH': self.path, 'SUPABASE_URL': '', 'SUPABASE_SERVICE_ROLE_KEY': ''})
+        env.start()
+        self.addCleanup(env.stop)
+        self.tutor = patch('prenatal_tutor.show_tutor', return_value=True).start()
+        self.addCleanup(patch.stopall)
+        self.app = AppTest.from_file(str(Path('app.py').resolve())).run()
+        self.app.text_input[0].set_value('Paciente de prueba')
+        self.click('ENTRAR COMO PACIENTE')
+
+    def click(self, label):
+        next(b for b in self.app.button if b.label == label).click().run()
+        self.assertFalse(self.app.exception)
+
+    def test_guides_track_completion_without_inventing_score(self):
+        self.app.selectbox[0].select('Posparto').run()
+        self.click('EXPLORAR MI ETAPA')
+        self.assertEqual(self.app.session_state['trimestre'], 'Posparto')
+        self.click('SIGUIENTE IDEA →')
+        self.assertTrue(any('Lactancia' in m.value for m in self.app.markdown))
+        self.click('SIGUIENTE IDEA →')
+        self.click('LISTA PARA PRACTICAR')
+        rows = read_events(self.path)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['status'], 'completed')
+        self.assertIsNone(rows[0]['score'])
+        self.assertNotIn('risk', rows[0])
+        self.assertEqual(self.app.session_state['fase'], 'actividades')
+
+    def test_signal_game_feedback_gate_recap_and_admin_record(self):
+        self.click('ELEGIR ACTIVIDAD')
+        self.click('RECONOCER SEÑALES')
+        for i in range(8):
+            state = self.app.session_state['signal_round']
+            row = state['cards'][i]
+            correct = row['urgent']
+            if i == 0:
+                correct = not correct
+            self.tutor.return_value = False
+            self.click('PEDIR AYUDA AHORA' if correct else 'CUIDADO COTIDIANO')
+            self.assertTrue(next(b for b in self.app.button if b.label == 'CONTINUAR').disabled)
+            self.tutor.return_value = True
+            self.app.run()
+            self.click('CONTINUAR')
+        rows = read_events(self.path)
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row['correct'], row['errors'], row['score']), (7, 1, 87.5))
+        self.assertEqual(row['risk'], 'Riesgo educativo leve')
+        self.assertEqual(len(self.tutor.call_args.args[0]), 2)  # intro + actual error only
+        self.tutor.return_value = False
+        self.app.run()
+        self.assertTrue(next(b for b in self.app.button if b.label == 'VOLVER A MIS ACTIVIDADES').disabled)
+        self.tutor.return_value = True
+        self.app.run()
+        self.click('VOLVER A MIS ACTIVIDADES')
+        self.assertEqual(len(read_events(self.path)), 1)
+
+    def test_game_without_test_records_selected_stage_and_does_not_unlock_ranking(self):
+        from gestation_game import game_stages
+        self.app.selectbox[0].select('Segundo trimestre').run()
+        self.click('ELEGIR ACTIVIDAD')
+        self.click('PRACTICAR DECISIONES')
+        history = [dict(stage=0, index=i) for i, a in enumerate(game_stages('Segundo trimestre')[0]['foods']) if a['good']]
+        with patch('gestation_game.components.declare_component', return_value=lambda **kw: {'history': history}), patch('journey_completion.show_tutor', return_value=True):
+            self.app.run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.session_state['fase'], 'repaso_juego')
+        self.assertFalse(any(b.label == 'VER RANKING' for b in self.app.button))
+        records = read_events(self.path)
+        self.assertEqual(len(records), 1)
+        self.assertEqual((records[0]['activity'], records[0]['score'], records[0]['stage']), ('game', 100, 'Segundo trimestre'))
+
+    def test_professional_report_is_protected_and_shows_new_activities(self):
+        from streamlit.testing.v1 import AppTest
+        script = 'from portal_admin import show_portal_admin\nshow_portal_admin('+repr(self.path)+')'
+        page = AppTest.from_string(script).run()
+        self.assertEqual(len(page.tabs), 0)
+        page.session_state['admin_autenticado'] = True
+        page.run()
+        self.assertFalse(page.exception)
+        self.assertTrue(any('Seguimiento de actividades' == t.label for t in page.tabs))
+
+    def test_starting_quiz_preserves_completed_game_only_for_same_stage(self):
+        self.app.session_state['game_completed'] = True
+        self.app.session_state['completed_game_stage'] = STAGES[0]
+        self.app.session_state['journey_game_score'] = 83.33
+        self.click('ELEGIR ACTIVIDAD')
+        self.click('COMENZAR TEST')
+        self.assertTrue(self.app.session_state['game_completed'])
+        self.assertEqual(self.app.session_state['journey_game_score'], 83.33)
+        # A different stage must not inherit this completion.
+        self.app.session_state['fase'] = 'etapa'
+        self.app.run()
+        self.app.selectbox[0].select(STAGES[1]).run()
+        self.click('ELEGIR ACTIVIDAD')
+        self.click('COMENZAR TEST')
+        self.assertFalse(self.app.session_state['game_completed'])

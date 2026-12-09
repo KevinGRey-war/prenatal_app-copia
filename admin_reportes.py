@@ -446,6 +446,9 @@ with st.sidebar:
         st.rerun()
 
 
+from portal_admin import show_portal_admin
+show_portal_admin(str(RANKING_DB_PATH))
+
 from admin_learning import show_learning_admin
 show_learning_admin(str(RANKING_DB_PATH))
 

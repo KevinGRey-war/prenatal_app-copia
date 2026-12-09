@@ -21,7 +21,7 @@ class ParticipantIdentityTests(unittest.TestCase):
                 expected = ' '.join(supplied[:60].split())[:60]
                 # The field truncates input, then the server normalizes spaces.
                 app.text_input[0].set_value(supplied)
-                next(b for b in app.button if b.label == 'COMENZAR EXPERIENCIA').click().run()
+                next(b for b in app.button if b.label == 'ENTRAR COMO PACIENTE').click().run()
                 self.assertEqual(app.session_state['user'], expected)
                 self.assertFalse(app.exception)
 
