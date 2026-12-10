@@ -17,6 +17,7 @@ from additional_questions import ADDITIONAL
 from obstetric_questions import EVENTS
 from feedback_examples import example_for, final_parts, test_risk
 from patient_education import answer_feedback
+from learning_guides import all_narrations
 
 
 def texts():
@@ -26,6 +27,7 @@ def texts():
     bank.update(ADDITIONAL)
     bank = {name: questions + EVENTS[name] for name, questions in bank.items()}
     result = {f"Pregunta {number}." for number in range(1, 11)}
+    result.update(all_narrations())
     result.add("Incorrecto.")
     for stage in bank.values():
         for q in stage:

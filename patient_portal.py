@@ -6,7 +6,8 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
-from portal_content import STAGES, LABELS, PERIODS, LESSONS, LESSON_MAPS, RISK_GUIDES, FAQS, faq_response, recognition_cards
+from portal_content import STAGES, LABELS, PERIODS, LESSONS, RISK_GUIDES, FAQS, faq_response, recognition_cards
+from learning_guides import guide_cards, warning_cards
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
 from portal_progress import stage_progress
 from portal_art import illustration
@@ -144,6 +145,8 @@ def show_dashboard(path):
                     begin_activity(path, 'learn')
                     st.session_state.lesson_index = 0
                     st.session_state.lesson_seen = set()
+                    st.session_state.guide_visit = uuid.uuid4().hex
+                    st.session_state.pop('guide_section', None)
                 route(target)
     animated = st.toggle('Animaciones del menú', value=st.session_state.get('portal_animations_enabled', True), key='portal_menu_motion',
                          on_change=lambda: st.session_state.update(portal_animations_enabled=st.session_state.portal_menu_motion))
@@ -163,42 +166,74 @@ def show_dashboard(path):
 def show_lessons(path):
     back()
     stage = st.session_state.trimestre
-    heading('Puntos clave para cuidarte', LABELS[stage]+' · Aprende a tu ritmo y reconoce cuándo pedir ayuda')
-    guide_tab, warning_tab = st.tabs(['Guía de mi etapa', 'Señales de alarma'])
-    with guide_tab:
+    event = st.session_state.get('portal_active_learn')
+    if not event or event['stage'] != stage:
+        begin_activity(path, 'learn')
+        st.session_state.lesson_index = 0
+        st.session_state.lesson_seen = set()
+        new_guide_visit()
+    heading('Puntos clave para cuidarte', LABELS[stage]+' · Nia te acompaña, una explicación a la vez')
+    # Tabs keep both panels mounted and would play two narrations at once.
+    section = st.segmented_control('¿Qué quieres aprender?', ['Guía de mi etapa', 'Señales de alarma'],
+                                   default='Guía de mi etapa', required=True, key='guide_section',
+                                   on_change=new_guide_visit, label_visibility='collapsed')
+    if section == 'Guía de mi etapa':
         show_lesson_card(path, stage)
-    with warning_tab:
+    else:
         show_warning_guide(stage)
 
 
+def new_guide_visit():
+    st.session_state.guide_visit = uuid.uuid4().hex
+
+
+def guide_context(section, stage, index=0):
+    visit = st.session_state.setdefault('guide_visit', uuid.uuid4().hex)
+    return f'guide-{section}-{stage}-{index}-{visit}'
+
+
 def show_lesson_card(path, stage):
+    from prenatal_tutor import show_tutor
     index = st.session_state.get('lesson_index', 0)
-    st.session_state.setdefault('lesson_seen', set()).add(index)
-    drawing, title, sub, reason, practice, source = LESSONS[stage][index]
-    st.progress((index+1)/3, text=f'Idea {index+1} de 3')
-    visuals = ''.join(f'<div class="portal-visual-step">{icon(kind)}<span>{html.escape(label)}</span></div>' for kind, label in LESSON_MAPS[stage][index])
-    st.markdown(f'<article class="portal-lesson"><span class="eyebrow">{html.escape(sub)}</span><h2>{html.escape(title)}</h2><div class="portal-visual-map" aria-label="Ideas principales">{visuals}</div><p>{html.escape(reason)}</p><div class="practice"><strong>En tu día a día</strong><br>{html.escape(practice)}</div></article>', unsafe_allow_html=True)
-    st.markdown(f'[Consultar la fuente de esta idea]({source})')
+    seen = st.session_state.setdefault('lesson_seen', set())
+    _, title, sub, _, _, source = LESSONS[stage][index]
+    items = []
+    for i, lesson in enumerate(LESSONS[stage]):
+        state = 'current' if i == index else ('done' if i in seen else '')
+        marker = '✓' if i in seen and i != index else str(i+1)
+        current = ' aria-current="step"' if i == index else ''
+        items.append(f'<li class="{state}"{current}><span>{marker}</span><div><small>MÓDULO {i+1}</small>{html.escape(lesson[1])}</div></li>')
+    st.markdown('<ol class="guide-path" aria-label="Tu recorrido de aprendizaje">'+''.join(items)+'</ol>', unsafe_allow_html=True)
+    st.markdown(f'<div class="guide-module-heading"><div><span class="eyebrow">MÓDULO {index+1} DE 3 · {html.escape(sub)}</span><h2>{html.escape(title)}</h2></div><span class="guide-voice-label">Voz automática · 3 pasos</span></div>', unsafe_allow_html=True)
+    ready = show_tutor(guide_cards(stage, index), guide_context('lesson', stage, index), guided=True)
+    if ready:
+        seen.add(index)
+    st.caption(f'{len(seen)} de 3 módulos escuchados · [Fuente de este módulo]({source})')
     left, right = st.columns(2)
     if left.button('← ANTERIOR', disabled=index == 0, use_container_width=True):
         st.session_state.lesson_index -= 1
+        new_guide_visit()
         st.rerun()
     if index < 2:
-        if right.button('SIGUIENTE IDEA →', use_container_width=True):
+        if right.button('SIGUIENTE MÓDULO →', disabled=not ready, use_container_width=True) and ready:
             st.session_state.lesson_index += 1
+            new_guide_visit()
             st.rerun()
     else:
-        if right.button('LISTA PARA PRACTICAR', use_container_width=True):
-            if len(st.session_state.lesson_seen) == 3:
+        if right.button('LISTA PARA PRACTICAR', disabled=not ready or len(seen) != 3, use_container_width=True):
+            if ready and len(seen) == 3:
                 finish_activity(path, 'learn')
-            route('actividades')
+                route('actividades')
+    if not ready:
+        st.caption('Escucha los tres pasos para continuar. Puedes consultar las señales de alarma o volver al menú en cualquier momento.')
     st.caption('Las señales de alarma no son exclusivas de una etapa. La guía es educativa y no sustituye tu atención.')
 
 
 def show_warning_guide(stage):
+    from prenatal_tutor import show_tutor
     guide = RISK_GUIDES[stage]
-    st.markdown('<div class="portal-callout"><strong>Si te está pasando ahora, busca atención inmediata.</strong><br>No esperes a terminar esta guía, el test o el juego.</div>', unsafe_allow_html=True)
-    st.markdown(f'<article class="portal-risk-guide"><div class="risk-guide-header">{icon("care")}<div><span class="eyebrow">SEÑAL DE ALARMA · NO ES UN DIAGNÓSTICO</span><h2>{html.escape(guide["title"])}</h2></div></div><div class="risk-guide-grid"><section><h3>Qué puedes notar</h3><p>{html.escape(guide["signal"])}</p></section><section><h3>Por qué importa</h3><p>{html.escape(guide["reason"])}</p></section></div><div class="risk-guide-action"><strong>{html.escape(guide["action"])}</strong><p>{html.escape(guide["avoid"])}</p></div><div class="practice"><strong>Puedes explicarlo así</strong><p>«{html.escape(guide["example"])}»</p></div></article>', unsafe_allow_html=True)
+    st.markdown(f'<div class="guide-alert"><span>{icon("care")}</span><div><h2>{html.escape(guide["title"])}</h2><p>{html.escape(guide["signal"])}</p><strong>{html.escape(guide["action"])}</strong><p>No esperes a terminar esta guía, el test o el juego.</p></div></div>', unsafe_allow_html=True)
+    show_tutor(warning_cards(stage), guide_context('warning', stage), guided=True)
     with st.expander('Otras señales que también necesitan atención inmediata'):
         st.write('Fiebre de 38 °C o más; desmayo; dolor intenso de cabeza o cambios de visión; dificultad para respirar o dolor en el pecho; sangrado abundante; o que el bebé se mueva menos de lo habitual.')
         st.write('Las señales no son exclusivas de un trimestre. Pueden aparecer durante el embarazo y después del parto, incluso en el primer año. Ante una duda sobre un cambio nuevo, consulta a tu equipo.')

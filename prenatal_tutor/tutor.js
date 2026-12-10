@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false;
+let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false,guided=false;
 const gestures=NiaGestures.create($('avatar'));
 const motion=NiaMotion.create($('avatar'),window,gestures);
 let pauseTimer=0;
@@ -31,9 +31,9 @@ function play(){
   $('source').textContent=card.source||'';
   $('source').href=card.source_url||'';
   $('progress').max=cards.length;$('progress').value=index;
-  $('status').textContent=`Escucha el repaso ${index+1} de ${cards.length}. Podrás continuar cuando termine.`;
+  $('status').textContent=guided?`Nia te explica · Paso ${index+1} de ${cards.length}. El siguiente paso aparecerá automáticamente.`:`Escucha el repaso ${index+1} de ${cards.length}. Podrás continuar cuando termine.`;
   const ended=()=>{if(own!==generation)return;busy=false;motion.stop();index++;$('progress').value=index;
-    if(index===cards.length){complete=true;gestures.finish();$('status').textContent='Retroalimentación terminada. Ya puedes continuar.';post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});resize();}else play();};
+    if(index===cards.length){complete=true;gestures.finish();$('status').textContent=guided?'Explicación terminada. Ya puedes continuar con tu aprendizaje.':'Retroalimentación terminada. Ya puedes continuar.';post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});resize();}else play();};
   function spoken(){
     if(!('speechSynthesis'in window)){blocked();return;}
     const parts=NiaMotion.phrases(card.text);
@@ -73,6 +73,9 @@ $('retry').onclick=()=>{if(!busy)play();};
 window.addEventListener('message',event=>{if(event.source!==parent||event.data?.type!=='streamlit:render')return;
   const args=event.data.args;if(!args.token||!Array.isArray(args.cards)||!args.cards.length||args.token===token)return;
   document.querySelector('.panel').classList.toggle('compact',Boolean(args.compact));
+  guided=Boolean(args.guided);
+  document.querySelector('.panel').classList.toggle('guided',guided);
+  $('mode-label').textContent=guided?'APRENDE CON NIA':'TU REPASO PERSONALIZADO';
   stop();token=args.token;cards=args.cards;index=0;complete=false;play();
 });
 window.addEventListener('pagehide',()=>{stop();gestures.dispose();});

@@ -33,5 +33,16 @@ assert(!nodes.avatar.classList.values.has('talking'));assert.equal(completed().l
 const flush=()=>{for(const [id,fn] of [...timers]){timers.delete(id);fn();}};
 flush();assert.equal(utterances.at(-1).text,'aprendemos juntas.');utterances.at(-1).onend();
 assert.equal(completed().length,1);flush();utterances.at(-1).onend();assert.equal(completed().length,2);
+listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'guide',guided:true,cards:[{title:'Comprende',text:'Explicación.'},{title:'Aplica',text:'Acción.'},{title:'Ejemplo',text:'Situación.'}]}}});
+assert(nodes.panel.classList.values.has('guided'));assert.equal(nodes['mode-label'].textContent,'APRENDE CON NIA');
+assert.equal(nodes.title.textContent,'Comprende');assert.match(nodes.status.textContent,/Paso 1 de 3/);
+utterances.at(-1).onend();assert.equal(nodes.title.textContent,'Aplica');
+const staleGuide=utterances.at(-1);
+listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'warning',guided:true,cards:[{title:'Alarma',text:'Pide ayuda.'}]}}});
+staleGuide.onend();assert.equal(completed().length,2);assert.equal(nodes.title.textContent,'Alarma');
+utterances.at(-1).onend();assert.equal(completed().length,3);assert.equal(completed().at(-1).value.token,'warning');
+assert.match(nodes.status.textContent,/Explicación terminada/);
+listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'review-again',cards:[{title:'Repaso',text:'Repasemos.'}]}}});
+assert(!nodes.panel.classList.values.has('guided'));assert.equal(nodes['mode-label'].textContent,'TU REPASO PERSONALIZADO');
 listeners.pagehide();first.onend();assert.equal(timers.size,0);assert(!nodes.avatar.classList.values.has('talking'));
 console.log('Tutor: sequential narration, silent clause pauses, stale callbacks, error retry and completion gating passed');

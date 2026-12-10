@@ -36,6 +36,34 @@
 .st-key-patient_portal [data-testid="stChatMessage"]{background:#f6f0fb;border:1px solid #e5d7ef;border-radius:18px}
 @media(max-width:768px){.st-key-patient_portal{padding:18px 14px;border-radius:22px}.portal-top{gap:12px}.portal-top svg{width:58px;height:58px}.portal-sub{font-size:14px}.portal-tile{min-height:0;padding:18px}.portal-tile svg{float:left;width:58px;height:58px;margin-right:15px}.portal-tile h2{margin-top:0!important;font-size:22px!important}.portal-tile p{min-height:48px}.portal-lesson{padding:20px 16px}.signal-scene{padding:22px 15px}.signal-scene h2{font-size:21px!important}}
 @media(prefers-reduced-motion:reduce){.st-key-patient_portal *{animation:none!important;transition:none!important}}
+
+/* One spoken module at a time, in the same lilac/berry language as the app. */
+.st-key-patient_portal ol.guide-path{list-style:none;display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0;padding:0!important}
+.guide-path li{display:flex;align-items:center;gap:10px;background:#fff9fc;border:1px solid #e5d6e7;border-radius:15px;padding:12px 14px;color:#776579;font-size:13px;line-height:1.35}
+.guide-path li>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;border:1px solid #d6c4dc;background:#f7eff9;font-weight:700}
+.guide-path small{display:block;font-size:9px;letter-spacing:1px;margin-bottom:3px}
+.guide-path .current{background:#f0e3f5;border-color:#a66abb;color:#4e285f;font-weight:650}
+.guide-path .current>span{color:white;background:#87509e;border-color:#87509e}
+.guide-path .done{color:#476b5d;background:#f0f7f2;border-color:#bed6ca}
+.guide-module-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 2px}
+.guide-module-heading .eyebrow{font-size:10px;letter-spacing:1px;color:#81548f;font-weight:700}
+.st-key-patient_portal .guide-module-heading h2{margin:5px 0 0!important;padding:0!important;font-size:25px!important}
+.guide-voice-label{white-space:nowrap;font-size:11px;color:#755287;background:#f0e5f6;padding:7px 10px;border-radius:20px}
+.guide-alert{display:flex;gap:14px;border:1px solid #e2abc4;border-left:4px solid #ab3975;border-radius:18px;background:#fff5f8;padding:18px 20px}
+.guide-alert>span{flex:0 0 48px}.guide-alert svg{width:48px;height:48px}
+.st-key-patient_portal .guide-alert h2{font-size:21px!important;margin:0 0 5px!important;padding:0!important}
+.guide-alert p{margin:5px 0 0!important}.guide-alert strong{display:block;color:#8b275d;margin-top:8px}
+.st-key-patient_portal button[kind^="segmented_control"]{min-height:44px;background:#f6eef9!important;color:#624173!important;border:1px solid #d3b9df!important;padding:9px 15px}
+.st-key-patient_portal button[kind^="segmented_control"] p{color:inherit!important}
+.st-key-patient_portal button[kind="segmented_controlActive"]{background:#835099!important;color:#fff!important;border-color:#835099!important}
+.st-key-patient_portal button[kind^="segmented_control"]:focus-visible{outline:3px solid #b977bf;outline-offset:2px}
+@media(max-width:650px){
+ .st-key-patient_portal ol.guide-path{gap:6px}.guide-path li{flex-direction:column;align-items:flex-start;padding:9px 8px;gap:7px;font-size:11px}.guide-path small{font-size:8px;letter-spacing:.4px}
+ .guide-path li>span{width:25px;height:25px;flex-basis:25px;font-size:12px}
+ .guide-module-heading{align-items:flex-start;flex-direction:column;gap:8px}.st-key-patient_portal .guide-module-heading h2{font-size:23px!important}
+ .guide-voice-label{font-size:10px;padding:4px 9px}.guide-module-heading .eyebrow{font-size:9px}
+ .guide-alert{padding:14px 12px;gap:10px}.guide-alert>span{flex-basis:35px}.guide-alert svg{width:35px;height:35px}
+}
 @media(max-width:768px){.st-key-patient_portal .portal-tile{height:auto;min-height:150px}.st-key-patient_portal .portal-tile h2{min-height:0}.st-key-patient_portal .portal-tile p{clear:both;padding-top:12px!important}.st-key-patient_portal{margin-top:0}}
 .st-key-patient_portal .st-key-portal_back div.stButton>button:first-child,.st-key-patient_portal .st-key-portal_exit div.stButton>button:first-child{background:#fff!important;border-color:#d8c4e3!important;box-shadow:none!important;color:#634277!important}
 .st-key-patient_portal [data-testid="stFormSubmitButton"] button{min-height:46px;border-radius:13px;background:#8050a7!important;color:#fff!important;border:1px solid #8050a7!important}

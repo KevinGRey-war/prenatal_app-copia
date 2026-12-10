@@ -9,7 +9,7 @@ import streamlit.components.v1 as components
 from voice_feedback import clip_path
 
 
-def show_tutor(cards, context, compact=False, overlay=False):
+def show_tutor(cards, context, compact=False, overlay=False, guided=False):
     if not cards:
         return False
     attempt = st.session_state.setdefault('tutor_attempt', uuid.uuid4().hex)
@@ -36,7 +36,7 @@ def show_tutor(cards, context, compact=False, overlay=False):
         with st.container(key='animated_review_overlay'):
             result = component(cards=payload, token=token, compact=False, key='tutor_' + token, default=None)
     else:
-        result = component(cards=payload, token=token, compact=compact, key='tutor_' + token, default=None)
+        result = component(cards=payload, token=token, compact=compact, guided=guided, key='tutor_' + token, default=None)
     ready = isinstance(result, dict) and result.get('token') == token and result.get('completed') == len(cards)
     if overlay and ready:
         st.session_state[completed_key] = True

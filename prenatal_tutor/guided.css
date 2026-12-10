@@ -1,0 +1,29 @@
+/* The guide shares Nia's artwork and speech rig with the closing review.
+   All overrides are scoped so the quiz, game and closing scene are unchanged. */
+.panel.guided{grid-template-columns:220px minmax(0,1fr);border:1px solid #dfcce4;border-radius:24px;box-shadow:0 8px 28px #67346b0c}
+.guided .portrait{min-height:380px;padding:20px 18px 15px}
+.guided .brand{font-size:24px;gap:6px}.guided .brand-mark{width:29px;height:29px}
+.guided .ai-tag{font-size:8px;padding:6px;letter-spacing:.5px}
+.guided .portrait-caption{font-size:12px;margin:15px 0 0}.guided .portrait-caption strong{font-size:16px;letter-spacing:0}
+.guided #avatar{height:246px;overflow:hidden;margin:0}
+.guided #avatar .maternal-scene{height:322px;width:218px;max-width:none;margin-left:-18px}
+.guided .portrait-note{font-size:10px;padding:5px 8px;margin-top:4px}
+.guided .orbit{width:35px;height:35px;padding:5px}.guided .orbit-book{top:61%;left:10px}.guided .orbit-heart{top:32%;right:10px}
+.guided .lesson{padding:26px 30px 23px;min-height:380px}
+.guided h2{font-size:25px;letter-spacing:-.5px;margin:17px 0 13px}
+.guided .lesson-rule{margin-bottom:15px}.guided .quote{display:none}
+.guided .message{background:#f6eff9;border:0;border-left:3px solid #ad7cb9;border-radius:4px 16px 16px 4px;padding:18px 20px;margin-bottom:16px}
+.guided #text{font-size:16px;line-height:1.75;color:#403047}
+.guided #status{font-size:12px;color:#6e577a}
+.guided footer{padding-top:12px}.guided #source{margin-bottom:10px}
+@media(max-width:700px){
+ .panel.guided{grid-template-columns:1fr;border-radius:20px}
+ .guided .portrait{min-height:142px;max-height:142px;grid-template-columns:minmax(0,1fr) 120px;padding:16px 18px 0}
+ .guided .brand{font-size:22px;flex-wrap:wrap;gap:6px}.guided .ai-tag{margin-left:0}
+ .guided .portrait-caption{font-size:12px;margin:7px 0 16px}.guided .portrait-caption strong{font-size:15px}
+ .guided #avatar{height:142px;overflow:hidden;align-self:start;width:120px;margin-top:-10px}
+ .guided #avatar .maternal-scene{width:157px;height:254px;margin-left:-21px}
+ .guided .portrait-note{display:none}.guided .lesson{min-height:310px;padding:20px 18px}
+ .guided h2{font-size:22px;margin:14px 0 12px}.guided .message{padding:14px 15px;margin-bottom:12px}
+ .guided #text{font-size:15px;line-height:1.65}.guided .eyebrow{font-size:9px;letter-spacing:1px}
+}

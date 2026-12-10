@@ -160,9 +160,9 @@ class PortalFlowTests(unittest.TestCase):
         self.app.selectbox[0].select('Posparto').run()
         self.click('EXPLORAR MI ETAPA')
         self.assertEqual(self.app.session_state['trimestre'], 'Posparto')
-        self.click('SIGUIENTE IDEA →')
+        self.click('SIGUIENTE MÓDULO →')
         self.assertTrue(any('Lactancia' in m.value for m in self.app.markdown))
-        self.click('SIGUIENTE IDEA →')
+        self.click('SIGUIENTE MÓDULO →')
         self.click('LISTA PARA PRACTICAR')
         rows = read_events(self.path)
         self.assertEqual(len(rows), 1)
@@ -172,17 +172,52 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(self.app.session_state['fase'], 'actividades')
 
     def test_warning_guide_tracks_the_selected_stage_without_assigning_a_score(self):
+        self.tutor.return_value = False
         self.app.selectbox[0].select('Posparto').run()
         self.click('EXPLORAR MI ETAPA')
-        self.assertEqual([t.label for t in self.app.tabs], ['Guía de mi etapa', 'Señales de alarma'])
+        self.assertEqual(len(self.app.tabs), 0)
+        self.tutor.reset_mock()
+        self.app.button_group[0].set_value('Señales de alarma').run()
+        self.assertFalse(self.app.exception)
+        # Only the selected panel is mounted: no overlapping narration.
+        self.assertEqual(self.tutor.call_count, 1)
+        self.assertTrue(self.tutor.call_args.kwargs['guided'])
+        self.assertIn('guide-warning-Posparto', self.tutor.call_args.args[1])
+        self.assertEqual(self.app.session_state['lesson_seen'], set())
         content = ' '.join(m.value for m in self.app.markdown)
         self.assertIn('Sangrado después del nacimiento', content)
-        self.assertIn('empapando una toalla higiénica en una hora', content)
+        self.assertIn('una toalla higiénica en una hora', content)
         self.assertIn('No esperes a terminar', content)
         events = read_events(self.path)
         self.assertEqual(events[0]['stage'], 'Posparto')
         self.assertEqual(events[0]['status'], 'started')
         self.assertNotIn('score', events[0])
+
+    def test_guided_module_requires_voice_end_and_reentry_has_fresh_context(self):
+        self.tutor.return_value = False
+        self.click('EXPLORAR MI ETAPA')
+        self.assertEqual(self.app.session_state['lesson_seen'], set())
+        next_button = next(b for b in self.app.button if b.label == 'SIGUIENTE MÓDULO →')
+        self.assertTrue(next_button.disabled)
+        self.assertEqual(read_events(self.path)[0]['status'], 'started')
+        context = self.tutor.call_args.args[1]
+        self.tutor.return_value = True
+        self.app.run()
+        self.assertEqual(self.app.session_state['lesson_seen'], {0})
+        self.assertFalse(next(b for b in self.app.button if b.label == 'SIGUIENTE MÓDULO →').disabled)
+        self.tutor.return_value = False
+        self.click('SIGUIENTE MÓDULO →')
+        # A callback claiming to click a disabled button cannot skip narration.
+        self.assertEqual(self.app.session_state['lesson_index'], 0)
+        self.tutor.return_value = True
+        self.app.run()
+        self.click('SIGUIENTE MÓDULO →')
+        self.click('← ANTERIOR')
+        self.assertNotEqual(context, self.tutor.call_args.args[1])
+        self.click('← Volver al menú')
+        self.assertEqual(read_events(self.path)[0]['status'], 'started')
+        self.click('EXPLORAR MI ETAPA')
+        self.assertNotEqual(context, self.tutor.call_args.args[1])
 
     def test_menu_motion_preference_survives_visiting_another_screen(self):
         self.app.toggle[0].set_value(False).run()
