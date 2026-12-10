@@ -10,6 +10,9 @@ El recorrido actual es nombre / acceso profesional → etapa → menú de Puntos
 
 ## Menú por etapas · diciembre de 2026
 
+- **Revisión del audio (9 de diciembre):** menú con las ilustraciones aprobadas de mamá y Nia, movimiento suave y control de pausa, colores del inicio y del juego. Las imágenes cambian con la etapa; se respetan las preferencias de movimiento reducido.
+- **Guías visuales:** 15 mapas breves (tres por etapa) y una pestaña de señales de alarma que distingue qué observar, por qué importa, qué hacer y cómo comunicarlo. Fuentes CDC/OMS revisadas. No se presenta el puntaje educativo como riesgo clínico.
+- **Seguimiento mejorado:** progreso por etapa y actividad, sin contar repeticiones como actividades distintas. El profesional ve el último intento completado de cada actividad, errores reales, correcciones y ejemplos, con exportación del plan de refuerzo. El historial completo se conserva.
 - **Puntos clave:** tres tarjetas ilustradas por etapa, con ejemplos y fuentes OMS/CDC. Se conserva preparación para el parto; posparto se presenta como **Posparto y lactancia**.
 - **Actividades:** test educativo original (10 preguntas), Cuidar una vida (el juego ilustrado de decisiones) y Reconoce la señal (8 escenas para distinguir una alarma de un cuidado cotidiano). Cada actividad usa la etapa elegida.
 - **Retroalimentación:** se conserva la voz automática y Nia al cierre. Solo se repasan errores reales; el avance se habilita al terminar la explicación. Se incluyen 64 nuevas grabaciones españolas. Si el navegador bloquea el audio permite reintentarlo; no simula que terminó.
@@ -28,11 +31,15 @@ El historial nuevo funciona localmente desde el primer uso. Para conservarlo ent
 
 Cada participación tiene un ID y se sincroniza de forma idempotente. Si falla la conexión, queda localmente pendiente; el panel permite reintentar o exportar. Sin esas credenciales no se afirma que exista persistencia remota. Los reportes históricos del test y el ranking anterior siguen usando su almacenamiento existente.
 
+Si una actividad termina mientras se está enviando su registro de inicio, la finalización permanece pendiente hasta sincronizar su contenido actualizado. Una subida anterior nunca marca como enviado un resultado que aún no llegó al servidor.
+
 Los contactos iniciales están en [professional_contacts.json](professional_contacts.json). El administrador puede editar la lista; esos cambios locales pueden conservarse de forma duradera mediante `PROFESSIONAL_CONTACTS_JSON` en los secretos. No se guardan las conversaciones de Nia en los reportes.
 
 ### Validación de esta ampliación
 
 Ejecuta `python -m unittest discover -s tests -p "test_*.py"` y las pruebas Node de `tests/test_tutor.cjs`, `test_test_music.cjs`, `test_motion.cjs`, `test_gestures.cjs` y `test_surface.cjs`. Las pruebas cubren las tres actividades, navegación libre, etapas, voz bloqueante, errores reales, porcentajes, acceso profesional, exportación, duplicados y reintentos de sincronización simulados. La conexión real a Supabase requiere la configuración anterior.
+
+La revisión del 9 de diciembre contrasta el audio `necesidades.ogg` con el menú por etapa, las tres actividades, orientación y contactos, y el seguimiento profesional. Se conservan los umbrales porcentuales confirmados posteriormente por el usuario; las cifras de errores sugeridas en el audio no sustituyen esa decisión. Se verificaron menú y guías a 390 px y en escritorio, sin desbordamiento horizontal ni texto recortado en las tarjetas.
 
 Aplicación educativa en Streamlit con preguntas por trimestre, retroalimentación inmediata, ranking local y panel administrativo protegido.
 

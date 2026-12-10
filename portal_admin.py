@@ -5,6 +5,7 @@ import streamlit as st
 from portal_store import read_events, flush_pending, get_contacts, save_contacts, ACTIVITIES
 from portal_content import LABELS
 from admin_learning import local_date
+from portal_progress import latest_completed, reinforcement_rows
 
 
 def safe_cell(value):
@@ -37,6 +38,30 @@ def show_portal_admin(path):
             c1.metric('Participantes', len({r['participant'] for r in selected}))
             c2.metric('Actividades terminadas', len(done))
             c3.metric('Iniciadas sin terminar', len(selected)-len(done))
+            latest = [r for r in latest_completed(selected) if r['activity'] != 'learn']
+            st.markdown('#### Qué reforzar en la próxima orientación')
+            st.caption('Último intento completado de cada actividad, por paciente y etapa. Las repeticiones anteriores permanecen en el historial. No se suman porcentajes de actividades diferentes.')
+            if latest:
+                summary = [dict(Participante=r['name'], Código=r['participant'], Etapa=LABELS[r['stage']],
+                                Actividad=ACTIVITIES[r['activity']], Aciertos=r.get('correct'),
+                                Respuestas=r.get('total'), Errores=r.get('errors'), Porcentaje=r.get('score'),
+                                Nivel=r.get('risk', 'No evaluado'), Final=local_date(r['finished_at'])) for r in latest]
+                st.dataframe(summary, hide_index=True, use_container_width=True)
+                missed = reinforcement_rows(selected)
+                needs = [dict(Participante=r['name'], Código=r['participant'], Etapa=LABELS[r['stage']],
+                              Actividad=ACTIVITIES[r['activity']], **{'Situación por reforzar': r['question'],
+                              'Respuesta elegida': r['selected'], 'Respuesta adecuada': r['answer'],
+                              'Fundamento': r['feedback'], 'Ejemplo para orientar': r['example']}) for r in missed]
+                if needs:
+                    st.dataframe(needs, hide_index=True, use_container_width=True)
+                    st.download_button('DESCARGAR PLAN DE REFUERZO (.CSV)',
+                                       pd.DataFrame(needs).map(safe_cell).to_csv(index=False).encode('utf-8-sig'),
+                                       file_name='refuerzo_prenatal.csv', mime='text/csv')
+                else:
+                    st.success('Los últimos intentos completados no tienen errores registrados. Puedes reforzar las señales de alarma y resolver dudas.')
+            else:
+                st.info('Completar una guía no genera un nivel de riesgo. El resumen aparecerá cuando se termine una actividad evaluada.')
+            st.markdown('#### Historial de participaciones')
             records = [dict(Participante=r['name'], Código=r['participant'][:10], Etapa=LABELS[r['stage']],
                             Actividad=ACTIVITIES[r['activity']], Fecha=local_date(r['started_at']),
                             Estado='Completada' if r['status'] == 'completed' else 'Iniciada',
@@ -50,7 +75,7 @@ def show_portal_admin(path):
                 item = lookup[key]
                 details = [dict(Tema=a.get('topic', item['stage']), Situación=a['question'],
                                 Elección=a['selected'], Resultado='Acierto' if a['correct'] else 'Por reforzar',
-                                Respuesta=a['answer'], Explicación=a['feedback']) for a in item.get('answers', [])]
+                                Respuesta=a['answer'], Explicación=a['feedback'], Ejemplo=a.get('example', '')) for a in item.get('answers', [])]
                 only_errors = st.checkbox('Mostrar solo lo que necesita refuerzo', value=True, key='portal_only_errors')
                 visible = [r for r in details if not only_errors or r['Resultado'] == 'Por reforzar']
                 if visible:
@@ -65,7 +90,7 @@ def show_portal_admin(path):
                                 Aciertos=r.get('correct'), Errores=r.get('errors'), Porcentaje=r.get('score'), Nivel=r.get('risk', 'No evaluado'))
                     for a in r.get('answers') or [{}]:
                         export_rows.append(base | {'Pregunta': a.get('question', ''), 'Elegida': a.get('selected', ''),
-                            'Respuesta adecuada': a.get('answer', ''), 'Correcta': a.get('correct', ''), 'Explicación': a.get('feedback', '')})
+                            'Respuesta adecuada': a.get('answer', ''), 'Correcta': a.get('correct', ''), 'Explicación': a.get('feedback', ''), 'Ejemplo': a.get('example', '')})
                 frame = pd.DataFrame(export_rows).map(safe_cell)
                 st.download_button('EXPORTAR PARTICIPACIONES Y RESPUESTAS (.CSV)', frame.to_csv(index=False).encode('utf-8-sig'),
                                    file_name='participaciones_prenatal.csv', mime='text/csv')

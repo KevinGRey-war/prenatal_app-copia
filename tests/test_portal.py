@@ -171,6 +171,60 @@ class PortalFlowTests(unittest.TestCase):
         self.assertNotIn('risk', rows[0])
         self.assertEqual(self.app.session_state['fase'], 'actividades')
 
+    def test_warning_guide_tracks_the_selected_stage_without_assigning_a_score(self):
+        self.app.selectbox[0].select('Posparto').run()
+        self.click('EXPLORAR MI ETAPA')
+        self.assertEqual([t.label for t in self.app.tabs], ['Guía de mi etapa', 'Señales de alarma'])
+        content = ' '.join(m.value for m in self.app.markdown)
+        self.assertIn('Sangrado después del nacimiento', content)
+        self.assertIn('empapando una toalla higiénica en una hora', content)
+        self.assertIn('No esperes a terminar', content)
+        events = read_events(self.path)
+        self.assertEqual(events[0]['stage'], 'Posparto')
+        self.assertEqual(events[0]['status'], 'started')
+        self.assertNotIn('score', events[0])
+
+    def test_menu_motion_preference_survives_visiting_another_screen(self):
+        self.app.toggle[0].set_value(False).run()
+        self.assertFalse(self.app.session_state['portal_animations_enabled'])
+        self.click('EXPLORAR MI ETAPA')
+        self.click('← Volver al menú')
+        self.assertFalse(self.app.toggle[0].value)
+
+    def test_progress_page_keeps_stage_selection_and_patient_results_separate(self):
+        # Seed the session's records as the actual completion handler does.
+        event = dict(id='record-1', participant='patient', name='Paciente de prueba', stage=STAGES[0],
+                     activity='signals', status='completed', score=87.5, risk='Riesgo educativo leve',
+                     answers=[], started_at='2026-12-09T12:00:00+00:00', finished_at='2026-12-09T12:05:00+00:00')
+        self.app.session_state['participant_id'] = 'patient'
+        self.app.session_state['portal_events'] = {'record-1': event}
+        self.click('MI PROGRESO Y RESULTADOS')
+        self.assertFalse(self.app.exception)
+        self.assertIn('Riesgo educativo leve', ' '.join(m.value for m in self.app.markdown))
+        self.app.selectbox[0].select('Posparto').run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.session_state['trimestre'], STAGES[0])
+        displayed = [m.value for m in self.app.markdown if '<div class="portal-progress-row">' in m.value]
+        self.assertEqual(len(displayed), 4)
+        self.assertTrue(all('Aún no iniciada' in m for m in displayed))
+
+    def test_professional_summary_includes_real_errors_and_examples(self):
+        from streamlit.testing.v1 import AppTest
+        record_event(self.path, dict(id='review-record', participant='patient-review', name='Ana', stage='Posparto',
+                                    activity='signals', status='completed', score=87.5, correct=7, errors=1, total=8,
+                                    risk='Riesgo educativo leve', answers=[dict(question='Situación real de prueba',
+                                    selected='Esperar', answer='Pedir ayuda', correct=False, feedback='Fundamento', example='Cómo pedir ayuda')]))
+        page = AppTest.from_string('from portal_admin import show_portal_admin\nshow_portal_admin('+repr(self.path)+')')
+        page.session_state['admin_autenticado'] = True
+        page.run()
+        self.assertFalse(page.exception)
+        summary = page.dataframe[0].value
+        self.assertEqual(summary.iloc[0]['Porcentaje'], 87.5)
+        self.assertEqual(summary.iloc[0]['Nivel'], 'Riesgo educativo leve')
+        detail = page.dataframe[1].value
+        self.assertEqual(detail.iloc[0]['Situación por reforzar'], 'Situación real de prueba')
+        self.assertEqual(detail.iloc[0]['Ejemplo para orientar'], 'Cómo pedir ayuda')
+
     def test_signal_game_feedback_gate_recap_and_admin_record(self):
         self.click('ELEGIR ACTIVIDAD')
         self.click('RECONOCER SEÑALES')

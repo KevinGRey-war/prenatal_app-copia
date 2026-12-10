@@ -1,11 +1,11 @@
 """Stage-based patient education, FAQ retrieval and recognition challenges.
 
 Editorial content: no diagnoses, prescriptions or generative clinical replies.
-Sources checked 2026-12-08. Existing question banks remain unchanged.
+Sources checked 2026-12-09. Existing question banks remain unchanged.
 """
 import re
 import unicodedata
-from obstetric_learning import CASES, SOURCE
+from obstetric_learning import CASES, SOURCE, SCIENTIFIC_REASONS
 
 CDC = SOURCE[1]
 WHO = 'https://www.who.int/news/item/07-11-2016-pregnant-women-must-be-able-to-access-the-right-care-at-the-right-time-says-who'
@@ -62,6 +62,50 @@ LESSONS = {
          'Si necesitas una alternativa, el equipo puede orientarte sin juzgarte y explicar su preparación segura.', LACTATION),
         ('care', 'Sangrado después del parto', 'Reconoce cuándo pedir ayuda', CASES[4][5],
          'No esperes a recuperar fuerzas con alimentos: comunica el sangrado y busca atención inmediata.', CDC)],
+}
+
+
+# Short visual anchors for each guide. These summarize LESSONS, not new tests.
+LESSON_MAPS = {
+    STAGES[0]: [
+        [('calendar', 'Agenda tu control'), ('record', 'Comparte tus antecedentes'), ('message', 'Lleva tus preguntas')],
+        [('learn', 'Alimentación variada'), ('record', 'Suplementos indicados'), ('help', 'Consulta antes de cambiar')],
+        [('care', 'Atención inmediata'), ('message', 'Explica el sangrado'), ('support', 'Pide acompañamiento')]],
+    STAGES[1]: [
+        [('calendar', 'Asiste a tus controles'), ('record', 'Conserva tus resultados'), ('message', 'Pregunta qué sigue')],
+        [('message', 'Cuenta cómo te sientes'), ('record', 'Anota tus dudas'), ('support', 'Acuerda tus cuidados')],
+        [('care', 'Atención inmediata'), ('message', 'Cuenta el dolor y la visión'), ('support', 'Busca apoyo')]],
+    STAGES[2]: [
+        [('learn', 'Conoce su patrón'), ('message', 'Comunica si cambia'), ('care', 'Menos movimientos: consulta ya')],
+        [('care', 'Lugar de atención'), ('calendar', 'Transporte previsto'), ('support', 'Persona de confianza')],
+        [('care', 'Busca ayuda ahora'), ('calendar', 'Di tu etapa'), ('message', 'Explica qué cambió')]],
+    STAGES[3]: [
+        [('message', 'Expresa tus preferencias'), ('help', 'Pide explicaciones'), ('support', 'Elige acompañamiento')],
+        [('record', 'Organiza tus registros'), ('calendar', 'Prepara el traslado'), ('support', 'Acuerda apoyo en casa')],
+        [('care', 'Ayuda de emergencia'), ('message', 'Cuenta lo que sientes'), ('support', 'Pide apoyo sin esperar')]],
+    STAGES[4]: [
+        [('calendar', 'Controles para ambos'), ('support', 'Ayuda con las tareas'), ('message', 'Comparte tus emociones')],
+        [('learn', 'Lactancia exclusiva: 6 meses'), ('help', 'Apoyo con posición y agarre'), ('message', 'Consulta tus dificultades')],
+        [('care', 'Atención inmediata'), ('message', 'Comunica cuánto sangras'), ('calendar', 'Di cuándo fue el parto')]],
+}
+
+
+RISK_GUIDES = {
+    stage: dict(title=case[0], signal=case[1], reason=SCIENTIFIC_REASONS[case[0]],
+                action=case[2], avoid=avoid, example=example, source=CDC)
+    for stage, case, avoid, example in zip(STAGES, CASES, [
+        'No esperes a la próxima cita ni intentes resolver el sangrado con alimentos o remedios.',
+        'No esperes a que pase al dormir ni a medir tu presión para pedir ayuda.',
+        'No esperes hasta mañana ni uses comida dulce como prueba para retrasar la consulta.',
+        'No continúes tus actividades ni lo atribuyas automáticamente al embarazo.',
+        'No esperes a recuperar fuerzas con alimentos: el sangrado necesita valoración.'
+    ], [
+        'Estoy embarazada. Empecé a sangrar hace un rato; necesito que me valoren.',
+        'Estoy embarazada y tengo un dolor de cabeza muy intenso con visión borrosa.',
+        'Mi bebé se está moviendo menos de lo habitual. Quiero que revisen cómo está.',
+        'Estoy embarazada, me cuesta respirar y tengo dolor en el pecho. Necesito ayuda ahora.',
+        'Di a luz hace unos días y estoy empapando una toalla higiénica en una hora.'
+    ], strict=True)
 }
 
 

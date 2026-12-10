@@ -49,8 +49,13 @@ def flush_pending(path):
             client.table(TABLE).upsert([{'id': key, 'payload': json.loads(payload)}
                                        for key, payload in batch], on_conflict='id').execute()
             with con:
-                con.executemany('UPDATE portal_events SET synced=1 WHERE id=?', [(k,) for k, _ in batch])
-        return True
+                # A completion can arrive while a started record is uploading.
+                # Acknowledge only the uploaded payload. If another uploader already
+                # sent the completion, this older request may have overwritten it;
+                # mark the current version pending again so a retry repairs it.
+                con.executemany('UPDATE portal_events SET synced=CASE WHEN payload=? THEN 1 ELSE 0 END WHERE id=?',
+                                [(payload, key) for key, payload in batch])
+        return con.execute('SELECT 1 FROM portal_events WHERE synced=0 LIMIT 1').fetchone() is None
     except Exception:
         return False
     finally:

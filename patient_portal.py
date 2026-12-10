@@ -6,8 +6,10 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
-from portal_content import STAGES, LABELS, PERIODS, LESSONS, FAQS, faq_response, recognition_cards
+from portal_content import STAGES, LABELS, PERIODS, LESSONS, LESSON_MAPS, RISK_GUIDES, FAQS, faq_response, recognition_cards
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
+from portal_progress import stage_progress
+from portal_art import illustration
 from learning_metrics import game_accuracy, game_risk, show_game_risk
 
 
@@ -118,27 +120,35 @@ def render_portal(path, bank, prepare, pool):
 
 
 def show_dashboard(path):
-    st.markdown('<div class="portal-top">'+icon('help')+'<div><p class="portal-kicker">VIDA NUEVA</p><h1>Aprende. Cuídate. Decide.</h1></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="portal-top">'+illustration('play', STAGES.index(st.session_state.trimestre))+'<div><p class="portal-kicker">VIDA NUEVA · CUIDADO MATERNO INFANTIL</p><h1>Aprende. Cuídate. Decide.</h1></div></div>', unsafe_allow_html=True)
     st.markdown(f'<p class="portal-sub">Hola, {html.escape(st.session_state.user)}. Este espacio es para ti. Elige tu etapa y descubre por dónde quieres empezar.</p>', unsafe_allow_html=True)
     selected = st.selectbox('Tu etapa de cuidado', STAGES,
-                            index=STAGES.index(st.session_state.trimestre), format_func=lambda s: LABELS[s], key='portal_stage')
+                            index=STAGES.index(st.session_state.trimestre), format_func=lambda s: LABELS[s], key='portal_stage',
+                            on_change=lambda: st.session_state.update(trimestre=st.session_state.portal_stage))
     st.session_state.trimestre = selected
     st.markdown(f'<p class="portal-stage">{PERIODS[STAGES.index(selected)]} · Puedes cambiar de etapa cuando lo necesites.</p>', unsafe_allow_html=True)
+    progress = stage_progress(st.session_state.get('portal_events', {}).values(), selected, st.session_state.get('participant_id'))
+    finished = sum(bool(progress[a]['result']) for a in ('test', 'game', 'signals'))
+    guide = 'Guía recorrida' if progress['learn']['result'] else 'Guía disponible'
+    st.markdown(f'<div class="portal-progress-strip"><span>{icon("calendar")} {html.escape(LABELS[selected])}</span><span>{guide}</span><span>{finished} de 3 actividades completadas</span></div>', unsafe_allow_html=True)
     cols = st.columns(3)
     for col, kind, title, desc, button, target in zip(cols,
             ['learn', 'play', 'help'], ['Puntos clave', '¿Quieres jugar?', '¿Necesitas asesoría?'],
-            ['Ideas claras e ilustradas para conocer esta etapa, a tu ritmo.', 'Tres formas de aprender y practicar cómo cuidarte.', 'Conversa con Nia sobre dudas frecuentes o busca apoyo profesional.'],
+            ['Cuidados de tu etapa y señales de alarma: qué observar y cuándo pedir ayuda.', 'Aprende con el test y practica con dos juegos. Tú eliges por dónde empezar.', 'Aclara tus dudas con Nia o contacta por WhatsApp a tu equipo de salud.'],
             ['EXPLORAR MI ETAPA', 'ELEGIR ACTIVIDAD', 'CONSULTAR CON NIA'],
             ['puntos_clave', 'actividades', 'asesoria']):
         with col:
-            st.markdown(f'<div class="portal-tile {kind}">{icon(kind)}<h2>{title}</h2><p>{desc}</p></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="portal-tile {kind}"><div class="portal-artwork">{illustration(kind, STAGES.index(selected))}<span class="portal-spark" aria-hidden="true">✦</span></div><h2>{title}</h2><p>{desc}</p></div>', unsafe_allow_html=True)
             if st.button(button, use_container_width=True):
                 if target == 'puntos_clave':
                     begin_activity(path, 'learn')
                     st.session_state.lesson_index = 0
                     st.session_state.lesson_seen = set()
                 route(target)
-    st.divider()
+    animated = st.toggle('Animaciones del menú', value=st.session_state.get('portal_animations_enabled', True), key='portal_menu_motion',
+                         on_change=lambda: st.session_state.update(portal_animations_enabled=st.session_state.portal_menu_motion))
+    if not animated:
+        st.markdown('<style>.st-key-patient_portal .portal-painted,.st-key-patient_portal .portal-spark{animation:none!important}</style>', unsafe_allow_html=True)
     left, right = st.columns([2, 1])
     if left.button('MI PROGRESO Y RESULTADOS', use_container_width=True):
         route('progreso')
@@ -153,12 +163,21 @@ def show_dashboard(path):
 def show_lessons(path):
     back()
     stage = st.session_state.trimestre
-    heading('Puntos clave', LABELS[stage]+' · Tres ideas para llevar contigo')
+    heading('Puntos clave para cuidarte', LABELS[stage]+' · Aprende a tu ritmo y reconoce cuándo pedir ayuda')
+    guide_tab, warning_tab = st.tabs(['Guía de mi etapa', 'Señales de alarma'])
+    with guide_tab:
+        show_lesson_card(path, stage)
+    with warning_tab:
+        show_warning_guide(stage)
+
+
+def show_lesson_card(path, stage):
     index = st.session_state.get('lesson_index', 0)
     st.session_state.setdefault('lesson_seen', set()).add(index)
     drawing, title, sub, reason, practice, source = LESSONS[stage][index]
     st.progress((index+1)/3, text=f'Idea {index+1} de 3')
-    st.markdown(f'<article class="portal-lesson">{icon(drawing)}<span class="eyebrow">{html.escape(sub)}</span><h2>{html.escape(title)}</h2><p>{html.escape(reason)}</p><div class="practice"><strong>En tu día a día</strong><br>{html.escape(practice)}</div></article>', unsafe_allow_html=True)
+    visuals = ''.join(f'<div class="portal-visual-step">{icon(kind)}<span>{html.escape(label)}</span></div>' for kind, label in LESSON_MAPS[stage][index])
+    st.markdown(f'<article class="portal-lesson"><span class="eyebrow">{html.escape(sub)}</span><h2>{html.escape(title)}</h2><div class="portal-visual-map" aria-label="Ideas principales">{visuals}</div><p>{html.escape(reason)}</p><div class="practice"><strong>En tu día a día</strong><br>{html.escape(practice)}</div></article>', unsafe_allow_html=True)
     st.markdown(f'[Consultar la fuente de esta idea]({source})')
     left, right = st.columns(2)
     if left.button('← ANTERIOR', disabled=index == 0, use_container_width=True):
@@ -176,6 +195,17 @@ def show_lessons(path):
     st.caption('Las señales de alarma no son exclusivas de una etapa. La guía es educativa y no sustituye tu atención.')
 
 
+def show_warning_guide(stage):
+    guide = RISK_GUIDES[stage]
+    st.markdown('<div class="portal-callout"><strong>Si te está pasando ahora, busca atención inmediata.</strong><br>No esperes a terminar esta guía, el test o el juego.</div>', unsafe_allow_html=True)
+    st.markdown(f'<article class="portal-risk-guide"><div class="risk-guide-header">{icon("care")}<div><span class="eyebrow">SEÑAL DE ALARMA · NO ES UN DIAGNÓSTICO</span><h2>{html.escape(guide["title"])}</h2></div></div><div class="risk-guide-grid"><section><h3>Qué puedes notar</h3><p>{html.escape(guide["signal"])}</p></section><section><h3>Por qué importa</h3><p>{html.escape(guide["reason"])}</p></section></div><div class="risk-guide-action"><strong>{html.escape(guide["action"])}</strong><p>{html.escape(guide["avoid"])}</p></div><div class="practice"><strong>Puedes explicarlo así</strong><p>«{html.escape(guide["example"])}»</p></div></article>', unsafe_allow_html=True)
+    with st.expander('Otras señales que también necesitan atención inmediata'):
+        st.write('Fiebre de 38 °C o más; desmayo; dolor intenso de cabeza o cambios de visión; dificultad para respirar o dolor en el pecho; sangrado abundante; o que el bebé se mueva menos de lo habitual.')
+        st.write('Las señales no son exclusivas de un trimestre. Pueden aparecer durante el embarazo y después del parto, incluso en el primer año. Ante una duda sobre un cambio nuevo, consulta a tu equipo.')
+    st.markdown(f'[Fuente: CDC · Señales de alarma materna]({guide["source"]})')
+    st.caption('El riesgo educativo de tus resultados mide aprendizaje. Un buen puntaje no descarta una complicación ni sustituye una valoración médica.')
+
+
 def show_games(path, bank, prepare, pool):
     back()
     heading('Aprende jugando', LABELS[st.session_state.trimestre]+' · Elige tu actividad')
@@ -183,6 +213,7 @@ def show_games(path, bank, prepare, pool):
         ('learn', '1 · Test educativo', 'Aprende con 10 preguntas. Nia te explica cada respuesta y repasa contigo los errores.', 'COMENZAR TEST'),
         ('play', '2 · Cuidar una vida', 'Acompaña a mamá: elige o arrastra decisiones ante una situación de tu etapa.', 'PRACTICAR DECISIONES'),
         ('care', '3 · Reconoce la señal', 'Clasifica 8 escenas: ¿requiere ayuda inmediata o representa un cuidado cotidiano?', 'RECONOCER SEÑALES')]
+    progress = stage_progress(st.session_state.get('portal_events', {}).values(), st.session_state.trimestre, st.session_state.get('participant_id'))
     for i, (drawing, title, desc, label) in enumerate(descriptions):
         with st.container(border=True):
             left, right = st.columns([1, 5])
@@ -190,6 +221,9 @@ def show_games(path, bank, prepare, pool):
             with right:
                 st.subheader(title)
                 st.write(desc)
+                result = progress[('test', 'game', 'signals')[i]]['result']
+                if result:
+                    st.caption('✓ Ya la completaste en esta etapa. Puedes practicar de nuevo.')
                 if st.button(label, use_container_width=True):
                     if i == 0:
                         start_test(path, bank, prepare, pool)
@@ -301,20 +335,31 @@ def show_advice(path):
 def show_progress():
     back()
     heading('Tu aprendizaje, paso a paso', 'Cada actividad suma una oportunidad para cuidarte')
-    events = list(st.session_state.get('portal_events', {}).values())
+    events = [e for e in st.session_state.get('portal_events', {}).values() if e['participant'] == st.session_state.get('participant_id')]
     complete = [r for r in events if r['status'] == 'completed']
-    st.metric('Actividades completadas en esta sesión', len(complete))
+    selected = st.selectbox('Consultar una etapa', STAGES, index=STAGES.index(st.session_state.trimestre), format_func=lambda s: LABELS[s], key='progress_stage')
+    progress = stage_progress(events, selected, st.session_state.get('participant_id'))
+    count = sum(bool(progress[a]['result']) for a in ('test', 'game', 'signals'))
+    st.progress(count/3, text=f'{count} de 3 actividades completadas en {LABELS[selected].lower()}')
+    for activity in ('learn', 'test', 'game', 'signals'):
+        item = progress[activity]
+        result = item['result']
+        state = ('Guía recorrida' if activity == 'learn' else result.get('risk', 'Completada')) if result else ('Iniciada · pendiente de terminar' if item['started'] else 'Aún no iniciada')
+        st.markdown(f'<div class="portal-progress-row"><span>{icon("calendar" if result else "record")}<strong>{ACTIVITIES[activity]}</strong></span><span>{html.escape(state)}</span></div>', unsafe_allow_html=True)
+    st.caption('Se muestra el último resultado completado de cada actividad. Repetir una actividad no cuenta como completar una diferente.')
     if not complete:
         st.info('Empieza por Puntos clave o elige una actividad. Aquí aparecerán tus avances.')
-    for event in reversed(complete):
-        with st.container(border=True):
-            st.write(f"**{ACTIVITIES[event['activity']]} · {LABELS[event['stage']]}**")
-            st.write(event.get('risk', 'Guía recorrida'))
+    if complete:
+        from admin_learning import local_date
+        with st.expander('Mis participaciones de esta sesión'):
+            for event in sorted(complete, key=lambda e: e.get('finished_at', e.get('started_at', '')), reverse=True):
+                st.write(f"**{ACTIVITIES[event['activity']]} · {LABELS[event['stage']]}**")
+                st.caption(local_date(event['finished_at'])+' · '+event.get('risk', 'Guía recorrida'))
     if st.session_state.get('portal_save_warning'):
         st.warning('Hay un resultado pendiente de guardar. El resumen sigue disponible en esta sesión.')
     st.caption('Las categorías expresan aprendizaje, no riesgo clínico. El profesional puede consultar los aciertos y los temas por reforzar.')
     if (st.session_state.get('test_completed') and st.session_state.get('game_completed')
-            and st.session_state.get('test_stage') == st.session_state.trimestre
-            and st.session_state.get('completed_game_stage') == st.session_state.trimestre):
+            and st.session_state.get('test_stage') == selected == st.session_state.trimestre
+            and st.session_state.get('completed_game_stage') == selected):
         if st.button('VER RANKING CONJUNTO', use_container_width=True):
             route('ranking')
