@@ -6,8 +6,8 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
-from portal_content import STAGES, LABELS, PERIODS, LESSONS, RISK_GUIDES, FAQS, faq_response, recognition_cards
-from learning_guides import guide_cards, warning_cards
+from portal_content import STAGES, LABELS, PERIODS, FAQS, faq_response, recognition_cards
+from learning_guides import MODULES, guide_cards, warning_cards, warning_catalog
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
 from portal_progress import stage_progress
 from portal_art import illustration
@@ -135,19 +135,20 @@ def show_dashboard(path):
     cols = st.columns(3)
     for col, kind, title, desc, button, target in zip(cols,
             ['learn', 'play', 'help'], ['Puntos clave', '¿Quieres jugar?', '¿Necesitas asesoría?'],
-            ['Cuidados de tu etapa y señales de alarma: qué observar y cuándo pedir ayuda.', 'Aprende con el test y practica con dos juegos. Tú eliges por dónde empezar.', 'Aclara tus dudas con Nia o contacta por WhatsApp a tu equipo de salud.'],
+            ['5 módulos con cuidados, molestias frecuentes y señales de alarma de tu etapa.', 'Aprende con el test y practica con dos juegos. Tú eliges por dónde empezar.', 'Aclara tus dudas con Nia o contacta por WhatsApp a tu equipo de salud.'],
             ['EXPLORAR MI ETAPA', 'ELEGIR ACTIVIDAD', 'CONSULTAR CON NIA'],
             ['puntos_clave', 'actividades', 'asesoria']):
         with col:
-            st.markdown(f'<div class="portal-tile {kind}"><div class="portal-artwork">{illustration(kind, STAGES.index(selected))}<span class="portal-spark" aria-hidden="true">✦</span></div><h2>{title}</h2><p>{desc}</p></div>', unsafe_allow_html=True)
-            if st.button(button, use_container_width=True):
-                if target == 'puntos_clave':
-                    begin_activity(path, 'learn')
-                    st.session_state.lesson_index = 0
-                    st.session_state.lesson_seen = set()
-                    st.session_state.guide_visit = uuid.uuid4().hex
-                    st.session_state.pop('guide_section', None)
-                route(target)
+            with st.container(key=f'portal_module_{kind}'):
+                st.markdown(f'<div class="portal-tile {kind}"><div class="portal-tile-heading"><div class="portal-artwork">{illustration(kind, STAGES.index(selected))}</div><h2>{title}</h2></div><p>{desc}</p></div>', unsafe_allow_html=True)
+                if st.button(button, use_container_width=True):
+                    if target == 'puntos_clave':
+                        begin_activity(path, 'learn')
+                        st.session_state.lesson_index = 0
+                        st.session_state.lesson_seen = set()
+                        st.session_state.guide_visit = uuid.uuid4().hex
+                        st.session_state.pop('guide_section', None)
+                    route(target)
     animated = st.toggle('Animaciones del menú', value=st.session_state.get('portal_animations_enabled', True), key='portal_menu_motion',
                          on_change=lambda: st.session_state.update(portal_animations_enabled=st.session_state.portal_menu_motion))
     if not animated:
@@ -196,32 +197,35 @@ def show_lesson_card(path, stage):
     from prenatal_tutor import show_tutor
     index = st.session_state.get('lesson_index', 0)
     seen = st.session_state.setdefault('lesson_seen', set())
-    _, title, sub, _, _, source = LESSONS[stage][index]
+    modules = MODULES[stage]
+    count = len(modules)
+    module = modules[index]
+    title, sub, source = module['title'], module['sub'], module['source']
     items = []
-    for i, lesson in enumerate(LESSONS[stage]):
+    for i, lesson in enumerate(modules):
         state = 'current' if i == index else ('done' if i in seen else '')
         marker = '✓' if i in seen and i != index else str(i+1)
         current = ' aria-current="step"' if i == index else ''
-        items.append(f'<li class="{state}"{current}><span>{marker}</span><div><small>MÓDULO {i+1}</small>{html.escape(lesson[1])}</div></li>')
-    st.markdown('<ol class="guide-path" aria-label="Tu recorrido de aprendizaje">'+''.join(items)+'</ol>', unsafe_allow_html=True)
-    st.markdown(f'<div class="guide-module-heading"><div><span class="eyebrow">MÓDULO {index+1} DE 3 · {html.escape(sub)}</span><h2>{html.escape(title)}</h2></div><span class="guide-voice-label">Voz automática · 3 pasos</span></div>', unsafe_allow_html=True)
+        items.append(f'<li class="{state}"{current} aria-label="Módulo {i+1}: {html.escape(lesson["title"])}"><span>{marker}</span><div><small>MÓDULO {i+1}</small>{html.escape(lesson["title"])}</div></li>')
+    st.markdown(f'<ol class="guide-path" style="--module-count:{count}" aria-label="Tu recorrido de aprendizaje">'+''.join(items)+'</ol>', unsafe_allow_html=True)
+    st.markdown(f'<div class="guide-module-heading"><div><span class="eyebrow">MÓDULO {index+1} DE {count} · {html.escape(sub)}</span><h2>{html.escape(title)}</h2></div><span class="guide-voice-label">Voz automática · 3 pasos</span></div>', unsafe_allow_html=True)
     ready = show_tutor(guide_cards(stage, index), guide_context('lesson', stage, index), guided=True)
     if ready:
         seen.add(index)
-    st.caption(f'{len(seen)} de 3 módulos escuchados · [Fuente de este módulo]({source})')
+    st.caption(f'{len(seen)} de {count} módulos escuchados · [Fuente de este módulo]({source})')
     left, right = st.columns(2)
     if left.button('← ANTERIOR', disabled=index == 0, use_container_width=True):
         st.session_state.lesson_index -= 1
         new_guide_visit()
         st.rerun()
-    if index < 2:
+    if index < count - 1:
         if right.button('SIGUIENTE MÓDULO →', disabled=not ready, use_container_width=True) and ready:
             st.session_state.lesson_index += 1
             new_guide_visit()
             st.rerun()
     else:
-        if right.button('LISTA PARA PRACTICAR', disabled=not ready or len(seen) != 3, use_container_width=True):
-            if ready and len(seen) == 3:
+        if right.button('LISTA PARA PRACTICAR', disabled=not ready or len(seen) != count, use_container_width=True):
+            if ready and len(seen) == count:
                 finish_activity(path, 'learn')
                 route('actividades')
     if not ready:
@@ -231,13 +235,15 @@ def show_lesson_card(path, stage):
 
 def show_warning_guide(stage):
     from prenatal_tutor import show_tutor
-    guide = RISK_GUIDES[stage]
+    catalog = warning_catalog(stage)
+    topic = st.selectbox('Elige una situación para aprender qué hacer', list(catalog),
+                         format_func=lambda key: catalog[key]['title'],
+                         key='warning_topic_'+stage, on_change=new_guide_visit)
+    guide = catalog[topic]
     st.markdown(f'<div class="guide-alert"><span>{icon("care")}</span><div><h2>{html.escape(guide["title"])}</h2><p>{html.escape(guide["signal"])}</p><strong>{html.escape(guide["action"])}</strong><p>No esperes a terminar esta guía, el test o el juego.</p></div></div>', unsafe_allow_html=True)
-    show_tutor(warning_cards(stage), guide_context('warning', stage), guided=True)
-    with st.expander('Otras señales que también necesitan atención inmediata'):
-        st.write('Fiebre de 38 °C o más; desmayo; dolor intenso de cabeza o cambios de visión; dificultad para respirar o dolor en el pecho; sangrado abundante; o que el bebé se mueva menos de lo habitual.')
-        st.write('Las señales no son exclusivas de un trimestre. Pueden aparecer durante el embarazo y después del parto, incluso en el primer año. Ante una duda sobre un cambio nuevo, consulta a tu equipo.')
-    st.markdown(f'[Fuente: CDC · Señales de alarma materna]({guide["source"]})')
+    show_tutor(warning_cards(stage, topic), guide_context('warning-'+topic, stage), guided=True)
+    st.caption('Puedes cambiar de situación en cualquier momento. Estas son señales importantes, no una lista de todas las posibles complicaciones. Pueden aparecer durante el embarazo y en el año después del parto.')
+    st.markdown(f'[Consultar la fuente de esta señal]({guide["source"]})')
     st.caption('El riesgo educativo de tus resultados mide aprendizaje. Un buen puntaje no descarta una complicación ni sustituye una valoración médica.')
 
 

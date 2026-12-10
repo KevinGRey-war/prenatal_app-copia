@@ -38,7 +38,7 @@
 @media(prefers-reduced-motion:reduce){.st-key-patient_portal *{animation:none!important;transition:none!important}}
 
 /* One spoken module at a time, in the same lilac/berry language as the app. */
-.st-key-patient_portal ol.guide-path{list-style:none;display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0;padding:0!important}
+.st-key-patient_portal ol.guide-path{list-style:none;display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(var(--module-count,3),minmax(0,1fr));gap:8px;margin:4px 0 0;padding:0!important}
 .guide-path li{display:flex;align-items:center;gap:10px;background:#fff9fc;border:1px solid #e5d6e7;border-radius:15px;padding:12px 14px;color:#776579;font-size:13px;line-height:1.35}
 .guide-path li>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;border:1px solid #d6c4dc;background:#f7eff9;font-weight:700}
 .guide-path small{display:block;font-size:9px;letter-spacing:1px;margin-bottom:3px}
@@ -152,3 +152,31 @@
  .portal-progress-row{align-items:flex-start;flex-direction:column;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.st-key-patient_portal *{animation:none!important;transition:none!important}}
+
+/* Compact independent menu modules. The gap belongs to the container rather
+   than the card margin, so Streamlit's markdown/button wrappers cannot erase it. */
+.st-key-patient_portal [class*="st-key-portal_module_"]{gap:14px!important}
+.st-key-patient_portal [data-testid="stMarkdownContainer"]:has(>.portal-tile){margin-bottom:0!important}
+.st-key-patient_portal .portal-top .portal-painted{width:50px;height:62px}
+.st-key-patient_portal .portal-tile{min-height:186px;height:auto;padding:18px;margin:0;gap:12px;border-radius:19px}
+.portal-tile-heading{display:flex;align-items:center;gap:11px;width:100%;min-height:62px}
+.st-key-patient_portal .portal-tile-heading h2{font-size:21px!important;min-height:0;margin:0!important;line-height:1.22!important}
+.st-key-patient_portal .portal-tile-heading [data-testid="stHeadingWithActionElements"]{min-width:0;flex:1}
+.st-key-patient_portal .portal-artwork{width:56px;height:62px;flex:0 0 56px;align-self:center;float:none;margin:0}
+.st-key-patient_portal .portal-artwork::before{width:58px;height:58px}
+.st-key-patient_portal .portal-artwork .portal-painted{width:56px;height:62px;float:none;margin:0;filter:drop-shadow(0 3px 3px #72395616)}
+.st-key-patient_portal .portal-tile p{margin:0!important;padding:0!important;clear:none;min-height:0;font-size:14px;line-height:1.55}
+.st-key-patient_portal ol.guide-path li{padding:10px 9px;gap:7px;font-size:12px;min-width:0}
+@media(max-width:768px){
+ .st-key-patient_portal .portal-top .portal-painted{width:42px;height:52px}
+ .st-key-patient_portal .portal-tile{display:flex;min-height:0;height:auto;padding:15px 16px;gap:9px}
+ .portal-tile-heading{min-height:48px;gap:10px}
+ .st-key-patient_portal .portal-artwork{width:44px;height:48px;flex-basis:44px}
+ .st-key-patient_portal .portal-artwork .portal-painted{width:44px;height:48px}
+ .st-key-patient_portal .portal-artwork::before{width:45px;height:45px}
+ .st-key-patient_portal .portal-tile-heading h2{font-size:21px!important}
+}
+@media(max-width:650px){
+ .st-key-patient_portal ol.guide-path li{padding:8px;align-items:center;justify-content:center}
+ .st-key-patient_portal ol.guide-path li>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

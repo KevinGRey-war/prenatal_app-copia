@@ -3934,5 +3934,221 @@
   "7a23b5d37168ee62a3867f8b06011d555fad7b635bbb88aa5a92de91ecfeb31a": {
     "seconds": 7.77,
     "bytes": 47020
+  },
+  "6312c2b4d5cf55970d34db8932564e0c530d943afbc4b0471d5dcfa103396e5b": {
+    "seconds": 15.5,
+    "bytes": 93414
+  },
+  "16f668b860172352b0dc3a6c97fb80a5d70c8ac583d938b317a2a4f59a291196": {
+    "seconds": 16.5,
+    "bytes": 99370
+  },
+  "1d9610f2dc4c05b8966dd431f48cc253b0bef025527641700c62d5acbb0f2918": {
+    "seconds": 13.55,
+    "bytes": 81659
+  },
+  "009d299edea2e27f09a6d9ad521bbbbde706aec5e69623dc0bad20246308d868": {
+    "seconds": 15.35,
+    "bytes": 92473
+  },
+  "e2c3f17d9aaf33a9c40b56904f28061eeb8095d1ae62de53bd8b34408c1a6cc6": {
+    "seconds": 12.96,
+    "bytes": 78210
+  },
+  "0a675011743d3d2f99628faabcf60e19f4db8c075f8c5c6ae9711361e66a8b7c": {
+    "seconds": 13.63,
+    "bytes": 82129
+  },
+  "c11caeec22e3c48ac7f0071cb358d89eb3c7253a531be225331e529ca6cdc9cd": {
+    "seconds": 13.22,
+    "bytes": 79778
+  },
+  "3cd1894fa3ddc5ba4367332924aa3481e798aae77aab69f685eb085071381c4f": {
+    "seconds": 15.41,
+    "bytes": 92943
+  },
+  "c280ff628d8e2012ecb21192227009a61dcffcae36e3727bd9ba06c6ac13fea3": {
+    "seconds": 14.17,
+    "bytes": 85420
+  },
+  "f7476b9c339c97ef7b651e545012d04223b55b0c793a0809e7df3ec964cfa3a0": {
+    "seconds": 14.51,
+    "bytes": 87458
+  },
+  "3270d07f201a55c187ef01980a00b57ad28eebf2b9bf5eb5281711e5c59c4049": {
+    "seconds": 5.23,
+    "bytes": 31817
+  },
+  "19d00c9e498345b59ab4001e690bd63d7228396b157a8f76fa122f492c2e6603": {
+    "seconds": 5.1,
+    "bytes": 31033
+  },
+  "88f32c02871d213b514d0f75b36836e86b462e70812cd4205b8bf4c2760d3526": {
+    "seconds": 6.76,
+    "bytes": 40908
+  },
+  "739163cc3b56cf46cec87f60ff9ffbf6481264a2ff9a35f0acb4ae0c7b2451e6": {
+    "seconds": 5.98,
+    "bytes": 36362
+  },
+  "68c73907e49bafaf3379a68688c527fd86112b436af84e7d3ef27dabfc1585b2": {
+    "seconds": 7.01,
+    "bytes": 42475
+  },
+  "dd78285ac565acc441dfb965388b060e6043e9c27a71bdc825f9fbdcc29442dc": {
+    "seconds": 5.97,
+    "bytes": 36205
+  },
+  "ccbc876d02746123ab61216242240303948597f3d88e6f9f70d86e1c1fa16cd3": {
+    "seconds": 6.9,
+    "bytes": 41848
+  },
+  "6af8c56e84c9beac29db9ba9fc3e2d9ab14ec7e951e4f2124af88c68182a4632": {
+    "seconds": 11.52,
+    "bytes": 69590
+  },
+  "cc2939348fb681a136cb758bbc10bb219648213515c430f32acbea13d595db35": {
+    "seconds": 11.51,
+    "bytes": 69433
+  },
+  "312ce57eaf1a670904de78f8b8d91e6d4064684e111b7b18f0d7b8ea26021b7d": {
+    "seconds": 14.06,
+    "bytes": 84793
+  },
+  "78606c3eb30adf2c375530ea5a9d68cfcb6990b376944e6135bb316661635c21": {
+    "seconds": 11.62,
+    "bytes": 70060
+  },
+  "f7d446bbe5058d5cd8872684d122f05bffb7bf8fa0367d4f4dc16f7ee61508bd": {
+    "seconds": 14.09,
+    "bytes": 84950
+  },
+  "5ff42499d91b7cd6025eab0495a3f4198af54bbf01ddcb54e4a26f30f5e1f99d": {
+    "seconds": 15.1,
+    "bytes": 91063
+  },
+  "34d20707d2801d35e720efdc4994186cf5a95d59f923d2d6e7aaa29a806adbfc": {
+    "seconds": 15.91,
+    "bytes": 95765
+  },
+  "5254a01e981a0a41e07222ddc2affc6dd9ded74f03f270dadf194348f205a421": {
+    "seconds": 12.49,
+    "bytes": 75389
+  },
+  "6cbbe2a2f5f20096dac0c7abc5f2b33a47336211a60e708a35cde711729f2a38": {
+    "seconds": 12.5,
+    "bytes": 75389
+  },
+  "7da89808e8e76730319e7fea969aea1816a2a682eaa2d782a7eb7c4a506a67ba": {
+    "seconds": 11.69,
+    "bytes": 70530
+  },
+  "2dda98054ba24dc4ed7654e8ba1a1cb6bf6ffca1d113f79e805e515fa13b1f48": {
+    "seconds": 11.59,
+    "bytes": 69903
+  },
+  "e9193e6609dfe3d897026b8d08f3e013acf554f1a5dca5e9466be804c0b2caac": {
+    "seconds": 12.14,
+    "bytes": 73195
+  },
+  "eafee0ce2722cda3be678b3b7902665114e6815ee6aa5e63f92c804a0c31666b": {
+    "seconds": 11.0,
+    "bytes": 66455
+  },
+  "9f4277886823eeffc0195baa67a8fd70c6df2bae27ce9855389d79be9b72001e": {
+    "seconds": 12.25,
+    "bytes": 73979
+  },
+  "aa2083d48c6079e9aa2a037dc0d603129893e0634bda80ae9fe622afe1354d29": {
+    "seconds": 13.04,
+    "bytes": 78681
+  },
+  "2588d16a00aba8d61a12fed17561776cbfb3d17e60c78960fd73b1f5648eb591": {
+    "seconds": 11.66,
+    "bytes": 70374
+  },
+  "cab2ce635f90d904ac5c08e27bf099713ba3e0a0c95e94771e90ff8b3d8db946": {
+    "seconds": 9.53,
+    "bytes": 57521
+  },
+  "300086c1ad41d23e9471ee092c5a92f1ffa0c8d883fc262ca3e4571f676e44c9": {
+    "seconds": 14.82,
+    "bytes": 89339
+  },
+  "5c67219f76dc18392b3188833c3c35f0240e1634691312182f6fcd3a3859bef7": {
+    "seconds": 12.25,
+    "bytes": 73979
+  },
+  "0f9dd8de6869b00a29e3f1c7b5cf657651b64c4a9ca4a09a12c1c2b680cca56d": {
+    "seconds": 11.95,
+    "bytes": 72098
+  },
+  "4734184daa796fdab473dfb9296025835cc4cf621a3eb7ac53447e855418756d": {
+    "seconds": 13.97,
+    "bytes": 84166
+  },
+  "a8804e21029d6e3c1dc551a26962544bfd21e5ac7fc2b876059c1417fdf6fc01": {
+    "seconds": 12.29,
+    "bytes": 74135
+  },
+  "6864dd674c48daf52d0031737f3a8f2b002a78acc53e5ecc7303332a791a1378": {
+    "seconds": 12.9,
+    "bytes": 77740
+  },
+  "8da9c658172b5fd427f295f0d8569dd4471d6e8b281178ed7b7df645a41aac2d": {
+    "seconds": 12.72,
+    "bytes": 76800
+  },
+  "495186ab000c2da30f15b455dd3c04b43cf9eb38a67e0edf462a21896c13b579": {
+    "seconds": 14.78,
+    "bytes": 89025
+  },
+  "ca815d907d5743d8049b2164c2d2729b7d2478b3004ec65d5d6c41f33cf833c3": {
+    "seconds": 17.83,
+    "bytes": 107363
+  },
+  "3e66681b1f2daf4323e1fd979f6e3578ba699ef50c85b6c947625077fdce8945": {
+    "seconds": 12.98,
+    "bytes": 78210
+  },
+  "1452241948fe873547277e21b78296a5cb5c66a62375069ae0abeb9e64facfe7": {
+    "seconds": 13.77,
+    "bytes": 83069
+  },
+  "d96032c30c08ec008a4d57b4a59e6442dcc66b1173f0fa2432a64d3ba0c587ce": {
+    "seconds": 12.93,
+    "bytes": 77897
+  },
+  "e919d158e4ab822bb383946c25127072784b68a4b9ef252211438feca385b0ed": {
+    "seconds": 15.28,
+    "bytes": 92160
+  },
+  "16e0cc69c73526fee501a6f4e46c20d8b9cffb09e4482a95cf5f1a2b9a1818e7": {
+    "seconds": 14.61,
+    "bytes": 88085
+  },
+  "69ef2707e7816487dfa5cfb5f7ad5d8f40e7dd11885679aadeb6df5f6f20d293": {
+    "seconds": 15.03,
+    "bytes": 90592
+  },
+  "b18dad54231492c8701292e621f6ca31f1e5ccf86598ce09619faa44286b24c4": {
+    "seconds": 13.2,
+    "bytes": 79621
+  },
+  "091c9fc102c2169e365718b4692094bf39dace7868c32a17cfc0e95811805fcd": {
+    "seconds": 13.33,
+    "bytes": 80405
+  },
+  "532b08d390d6318f2b57eb120f055ee918a6a24b2abf001305ed5222e91c5072": {
+    "seconds": 13.21,
+    "bytes": 79621
+  },
+  "cdbe8b82cf051add658b5942eeee20e9dc6212321d9511861c821a49f1d059db": {
+    "seconds": 15.01,
+    "bytes": 90436
+  },
+  "9cfd81b2e7eaafb2ae52ba8d4328adc2238d74fdba8bb885b0c8fae4588b9c5e": {
+    "seconds": 20.15,
+    "bytes": 121312
   }
 }

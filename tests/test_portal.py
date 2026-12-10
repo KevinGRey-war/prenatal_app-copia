@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 from portal_content import STAGES, LESSONS, recognition_cards, faq_response
+from learning_guides import MODULES, warning_catalog
 from portal_store import record_event, read_events, flush_pending, valid_contact, save_contact, get_contact, get_contacts, save_contacts
 
 
@@ -162,7 +163,8 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(self.app.session_state['trimestre'], 'Posparto')
         self.click('SIGUIENTE MÓDULO →')
         self.assertTrue(any('Lactancia' in m.value for m in self.app.markdown))
-        self.click('SIGUIENTE MÓDULO →')
+        for _ in range(len(MODULES['Posparto']) - 2):
+            self.click('SIGUIENTE MÓDULO →')
         self.click('LISTA PARA PRACTICAR')
         rows = read_events(self.path)
         self.assertEqual(len(rows), 1)
@@ -182,7 +184,7 @@ class PortalFlowTests(unittest.TestCase):
         # Only the selected panel is mounted: no overlapping narration.
         self.assertEqual(self.tutor.call_count, 1)
         self.assertTrue(self.tutor.call_args.kwargs['guided'])
-        self.assertIn('guide-warning-Posparto', self.tutor.call_args.args[1])
+        self.assertIn('guide-warning-stage-Posparto', self.tutor.call_args.args[1])
         self.assertEqual(self.app.session_state['lesson_seen'], set())
         content = ' '.join(m.value for m in self.app.markdown)
         self.assertIn('Sangrado después del nacimiento', content)
@@ -192,6 +194,33 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(events[0]['stage'], 'Posparto')
         self.assertEqual(events[0]['status'], 'started')
         self.assertNotIn('score', events[0])
+
+    def test_additional_warning_can_be_opened_without_completing_the_lesson(self):
+        self.tutor.return_value = False
+        self.click('EXPLORAR MI ETAPA')
+        self.app.button_group[0].set_value('Señales de alarma').run()
+        before = self.tutor.call_args.args[1]
+        self.tutor.reset_mock()
+        next(w for w in self.app.selectbox if w.label == 'Elige una situación para aprender qué hacer').select('fever').run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.tutor.call_count, 1)
+        self.assertNotEqual(before, self.tutor.call_args.args[1])
+        self.assertIn('38 °C', ' '.join(m.value for m in self.app.markdown))
+        self.assertIn('Busca atención médica inmediata', ' '.join(m.value for m in self.app.markdown))
+        self.assertEqual(self.app.session_state['lesson_seen'], set())
+        self.assertEqual(read_events(self.path)[0]['status'], 'started')
+
+    def test_all_stages_include_extra_modules_and_appropriate_warnings(self):
+        for stage in STAGES:
+            self.assertGreater(len(MODULES[stage]), len(LESSONS[stage]))
+            for module in MODULES[stage]:
+                self.assertTrue(all(module.get(k) for k in ('reason', 'practice', 'example', 'source')))
+            catalog = warning_catalog(stage)
+            self.assertIn('fever', catalog)
+            self.assertIn('emotional', catalog)
+        self.assertNotIn('fluid', warning_catalog('Posparto'))
+        postpartum = ' '.join(g['example'] for g in warning_catalog('Posparto').values())
+        self.assertNotIn('Estoy embarazada', postpartum)
 
     def test_guided_module_requires_voice_end_and_reentry_has_fresh_context(self):
         self.tutor.return_value = False

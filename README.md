@@ -37,7 +37,7 @@ Los contactos iniciales están en [professional_contacts.json](professional_cont
 
 ### Validación de esta ampliación
 
-**Puntos clave con voz (10 de diciembre):** cada etapa tiene tres módulos. Nia
+**Puntos clave con voz (10 de diciembre):** cada etapa tiene cinco módulos. Nia
 presenta una explicación, una acción y un ejemplo, uno por uno, con grabaciones
 en español. El siguiente módulo se habilita únicamente al finalizar los tres
 audios; abrir una tarjeta no registra el módulo como escuchado. Volver al menú o
@@ -45,6 +45,19 @@ consultar señales de alarma sigue disponible durante la narración. La selecci�
 de sección desmonta la voz anterior para evitar explicaciones simultáneas. Las
 instrucciones urgentes permanecen visibles sin esperar al audio. El recorrido
 educativo no asigna un riesgo clínico ni modifica los puntajes del test o juego.
+
+La ampliación incluye náuseas e hidratación, molestias urinarias, exámenes,
+actividad y descanso, contracciones y pérdida de líquido, preparación del regreso
+a casa, primeras horas tras el nacimiento, bienestar emocional y cuidado del
+recién nacido. Las fuentes de OMS, CDC y NHS están enlazadas en cada módulo.
+El selector de alarmas reúne señales de la etapa y situaciones compartidas,
+incluidas fiebre, desmayo, dolor intenso y necesidad de ayuda emocional urgente.
+No pretende cubrir todas las complicaciones ni sustituir la valoración médica.
+
+El menú conserva las ilustraciones originales, reducidas a 56 px de ancho en
+escritorio y 44 px en móvil. Cada tarjeta y su botón forman un módulo con
+separación propia; se corrige el margen negativo del contenedor de Markdown de
+Streamlit para impedir que se toquen. Verificado a 390 px y en escritorio.
 
 Ejecuta `python -m unittest discover -s tests -p "test_*.py"` y las pruebas Node de `tests/test_tutor.cjs`, `test_test_music.cjs`, `test_motion.cjs`, `test_gestures.cjs` y `test_surface.cjs`. Las pruebas cubren las tres actividades, navegación libre, etapas, voz bloqueante, errores reales, porcentajes, acceso profesional, exportación, duplicados y reintentos de sincronización simulados. La conexión real a Supabase requiere la configuración anterior.
 
