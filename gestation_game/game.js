@@ -56,7 +56,7 @@ function art(stage){
 }
 function render(){
   if(!stages.length)return;
-  $('introText').textContent=stages.length===1?`Tu test fue de ${stages[0].name.toLowerCase()}. Ahora aplica lo aprendido en un caso de esa misma etapa: elige qué harías para cuidarte y pedir ayuda.`:'Aplica lo aprendido: elige acciones para cuidarte y pedir ayuda durante el embarazo y el posparto.';
+  $('introText').textContent=stages.length===1?`Elegiste ${stages[0].name.toLowerCase()}. Practica con un caso de esta etapa: elige qué harías para cuidarte y pedir ayuda.`:'Aplica lo aprendido: elige acciones para cuidarte y pedir ayuda durante el embarazo y el posparto.';
   $('intro').hidden=state.started;$('board').hidden=!state.started||state.done;$('summary').hidden=!state.done;
   $('pause').disabled=!state.started||state.done;
   if(!state.started){resize();return;}

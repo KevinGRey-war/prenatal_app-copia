@@ -107,7 +107,8 @@ def render_portal(path, bank, prepare, pool):
     with st.container(key='patient_portal'):
         phase = st.session_state.fase
         if phase == 'etapa':
-            show_dashboard(path)
+            with st.container(key='patient_dashboard'):
+                show_dashboard(path)
         elif phase == 'puntos_clave':
             show_lessons(path)
         elif phase == 'actividades':
@@ -122,26 +123,27 @@ def render_portal(path, bank, prepare, pool):
 
 def show_dashboard(path):
     st.markdown('<div class="portal-top">'+illustration('play', STAGES.index(st.session_state.trimestre))+'<div><p class="portal-kicker">VIDA NUEVA · CUIDADO MATERNO INFANTIL</p><h1>Aprende. Cuídate. Decide.</h1></div></div>', unsafe_allow_html=True)
-    st.markdown(f'<p class="portal-sub">Hola, {html.escape(st.session_state.user)}. Este espacio es para ti. Elige tu etapa y descubre por dónde quieres empezar.</p>', unsafe_allow_html=True)
+    st.markdown(f'<p class="portal-sub">Hola, {html.escape(st.session_state.user)}. Elige tu etapa y cómo quieres aprender.</p>', unsafe_allow_html=True)
     selected = st.selectbox('Tu etapa de cuidado', STAGES,
                             index=STAGES.index(st.session_state.trimestre), format_func=lambda s: LABELS[s], key='portal_stage',
                             on_change=lambda: st.session_state.update(trimestre=st.session_state.portal_stage))
     st.session_state.trimestre = selected
-    st.markdown(f'<p class="portal-stage">{PERIODS[STAGES.index(selected)]} · Puedes cambiar de etapa cuando lo necesites.</p>', unsafe_allow_html=True)
     progress = stage_progress(st.session_state.get('portal_events', {}).values(), selected, st.session_state.get('participant_id'))
     finished = sum(bool(progress[a]['result']) for a in ('test', 'game', 'signals'))
     guide = 'Guía recorrida' if progress['learn']['result'] else 'Guía disponible'
-    st.markdown(f'<div class="portal-progress-strip"><span>{icon("calendar")} {html.escape(LABELS[selected])}</span><span>{guide}</span><span>{finished} de 3 actividades completadas</span></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="portal-progress-strip"><span>{icon("calendar")} {html.escape(PERIODS[STAGES.index(selected)])}</span><span>{guide}</span><span>{finished}/3 actividades</span></div>', unsafe_allow_html=True)
     cols = st.columns(3)
     for col, kind, title, desc, button, target in zip(cols,
             ['learn', 'play', 'help'], ['Puntos clave', '¿Quieres jugar?', '¿Necesitas asesoría?'],
-            ['5 módulos con cuidados, molestias frecuentes y señales de alarma de tu etapa.', 'Aprende con el test y practica con dos juegos. Tú eliges por dónde empezar.', 'Aclara tus dudas con Nia o contacta por WhatsApp a tu equipo de salud.'],
-            ['EXPLORAR MI ETAPA', 'ELEGIR ACTIVIDAD', 'CONSULTAR CON NIA'],
-            ['puntos_clave', 'actividades', 'asesoria']):
+            ['Cuidados y señales de alarma, en 5 módulos con voz.', 'Practica cómo actuar ante una situación de tu etapa.', 'Resuelve dudas con Nia o consulta a tu equipo de salud.'],
+            ['EXPLORAR MI ETAPA', 'JUGAR AHORA', 'CONSULTAR CON NIA'],
+            ['puntos_clave', 'juego', 'asesoria']):
         with col:
             with st.container(key=f'portal_module_{kind}'):
                 st.markdown(f'<div class="portal-tile {kind}"><div class="portal-tile-heading"><div class="portal-artwork">{illustration(kind, STAGES.index(selected))}</div><h2>{title}</h2></div><p>{desc}</p></div>', unsafe_allow_html=True)
                 if st.button(button, use_container_width=True):
+                    if target == 'juego':
+                        start_game(path)
                     if target == 'puntos_clave':
                         begin_activity(path, 'learn')
                         st.session_state.lesson_index = 0
@@ -149,19 +151,23 @@ def show_dashboard(path):
                         st.session_state.guide_visit = uuid.uuid4().hex
                         st.session_state.pop('guide_section', None)
                     route(target)
-    animated = st.toggle('Animaciones del menú', value=st.session_state.get('portal_animations_enabled', True), key='portal_menu_motion',
-                         on_change=lambda: st.session_state.update(portal_animations_enabled=st.session_state.portal_menu_motion))
-    if not animated:
-        st.markdown('<style>.st-key-patient_portal .portal-painted,.st-key-patient_portal .portal-spark{animation:none!important}</style>', unsafe_allow_html=True)
-    left, right = st.columns([2, 1])
-    if left.button('MI PROGRESO Y RESULTADOS', use_container_width=True):
-        route('progreso')
-    if right.button('SALIR', key='portal_exit', use_container_width=True):
-        for key in list(st.session_state):
-            if key not in ('admin_autenticado',):
-                del st.session_state[key]
-        route('login')
-    st.caption('Aprendizaje para acompañar tu cuidado. Ante una señal de alarma real, busca atención inmediata.')
+            if kind == 'play' and st.button('Ver test y otras actividades', key='portal_other_activities', type='tertiary', use_container_width=True):
+                route('actividades')
+    with st.container(key='portal_dashboard_footer'):
+        motion, progress_button, exit_button = st.columns([1.1, 1.8, .65], vertical_alignment='center')
+        with motion:
+            animated = st.toggle('Animaciones del menú', value=st.session_state.get('portal_animations_enabled', True), key='portal_menu_motion',
+                                 on_change=lambda: st.session_state.update(portal_animations_enabled=st.session_state.portal_menu_motion))
+        if not animated:
+            st.markdown('<style>.st-key-patient_portal .portal-painted,.st-key-patient_portal .portal-spark{animation:none!important}</style>', unsafe_allow_html=True)
+        if progress_button.button('MI PROGRESO Y RESULTADOS', use_container_width=True):
+            route('progreso')
+        if exit_button.button('SALIR', key='portal_exit', use_container_width=True):
+            for key in list(st.session_state):
+                if key not in ('admin_autenticado',):
+                    del st.session_state[key]
+            route('login')
+    st.caption('Ante una señal de alarma real, busca atención inmediata.')
 
 
 def show_lessons(path):

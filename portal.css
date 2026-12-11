@@ -180,3 +180,57 @@
  .st-key-patient_portal ol.guide-path li{padding:8px;align-items:center;justify-content:center}
  .st-key-patient_portal ol.guide-path li>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* A lighter home menu; lessons, activities and their controls keep their layout. */
+.st-key-patient_portal:has(.st-key-patient_dashboard){max-width:960px;padding:20px;border-radius:24px}
+.st-key-patient_dashboard{gap:10px!important}
+.st-key-patient_dashboard [data-testid="stMarkdownContainer"]:has(>.portal-top,>.portal-sub,>.portal-progress-strip){margin-bottom:0!important}
+.st-key-patient_dashboard .portal-top{gap:12px}
+.st-key-patient_dashboard .portal-top .portal-painted{width:40px;height:50px}
+.st-key-patient_dashboard .portal-top h1{font-size:28px!important;letter-spacing:-.6px}
+.st-key-patient_dashboard .portal-kicker{font-size:10px;letter-spacing:1.3px;margin-bottom:4px}
+.st-key-patient_dashboard .portal-sub{font-size:14px;line-height:1.45;margin:0 0 2px}
+.st-key-patient_dashboard [data-testid="stSelectbox"]{margin-bottom:0!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] label{justify-content:flex-start!important;min-height:0;margin-bottom:4px!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] label p{text-align:left!important;font-size:12px!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{height:46px!important;min-height:46px!important;border-radius:13px!important;box-shadow:0 3px 10px #6e365309!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{min-height:42px!important;padding:2px 12px!important;border-radius:12px!important}
+.st-key-patient_dashboard .portal-progress-strip{padding:5px 10px;margin:0;font-size:11px;border-radius:10px;background:#f5edf5;gap:6px 12px}
+.st-key-patient_dashboard .portal-progress-strip svg{width:19px;height:19px}
+.st-key-patient_dashboard .portal-tile{min-height:144px;padding:15px;gap:10px;border-radius:17px}
+.st-key-patient_dashboard .portal-tile-heading{min-height:48px;gap:9px}
+.st-key-patient_dashboard .portal-tile-heading h2{font-size:19px!important;letter-spacing:-.25px}
+.st-key-patient_dashboard .portal-artwork{width:44px;height:48px;flex-basis:44px}
+.st-key-patient_dashboard .portal-artwork .portal-painted{width:44px;height:48px}
+.st-key-patient_dashboard .portal-artwork::before{width:46px;height:46px}
+.st-key-patient_dashboard .portal-tile p{font-size:13px;line-height:1.5}
+.st-key-patient_dashboard div.stButton>button{min-height:44px!important;padding:8px 12px!important;border-radius:11px!important}
+.st-key-patient_dashboard div.stButton>button p{font-size:13px!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:first-child{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#744169!important;padding:4px 6px!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button p{color:#744169!important;text-decoration:underline;text-underline-offset:3px;font-size:12px!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:hover{background:#f3e8f3!important;transform:none}
+.st-key-portal_dashboard_footer{padding-top:12px;margin-top:2px;border-top:1px solid #e7d9e6}
+.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button:first-child{background:#fffafd!important;color:#744169!important;border-color:#d9bfd4!important;box-shadow:none!important}
+.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button p{color:#744169!important}
+.st-key-portal_dashboard_footer [data-testid="stToggle"] label p{font-size:11px!important}
+.st-key-patient_dashboard [data-testid="stCaptionContainer"] p{font-size:11px;line-height:1.4;margin:2px 0 0!important}
+@media(max-width:768px){
+ .st-key-patient_portal:has(.st-key-patient_dashboard){padding:16px 14px;border-radius:20px}
+ .st-key-patient_dashboard .portal-top h1{font-size:24px!important}
+ .st-key-patient_dashboard .portal-kicker{font-size:9px;letter-spacing:1px}
+ .st-key-patient_dashboard .portal-top{gap:9px}
+ .st-key-patient_dashboard .portal-top .portal-painted{width:34px;height:44px}
+ .st-key-patient_dashboard .portal-sub{font-size:13px}
+ .st-key-patient_dashboard .portal-progress-strip{gap:5px 9px;font-size:10px}
+ .st-key-patient_dashboard .portal-progress-strip>span:first-child{width:auto}
+ .st-key-patient_dashboard .portal-tile{min-height:0;padding:12px 14px;gap:7px}
+ .st-key-patient_dashboard .portal-tile-heading{min-height:42px}
+ .st-key-patient_dashboard .portal-tile-heading h2{font-size:19px!important}
+ .st-key-patient_dashboard .portal-artwork,.st-key-patient_dashboard .portal-artwork .portal-painted{width:38px;height:42px}
+ .st-key-patient_dashboard .portal-artwork{flex-basis:38px}
+ .st-key-patient_dashboard .portal-artwork::before{width:40px;height:40px}
+ .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]{flex-direction:row!important;flex-wrap:wrap;gap:8px!important}
+ .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{min-width:0!important;flex:2 1 0!important;width:auto!important}
+ .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:first-child{flex:1 0 100%!important}
+ .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:last-child{flex:1 1 0!important}
+}

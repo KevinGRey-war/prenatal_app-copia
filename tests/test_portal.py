@@ -134,7 +134,7 @@ class PortalFlowTests(unittest.TestCase):
         self.app.text_input[0].set_value('Otra paciente')
         self.click('ENTRAR COMO PACIENTE')
         self.assertEqual(self.app.session_state['user'], 'Otra paciente')
-        self.click('ELEGIR ACTIVIDAD')
+        self.click('Ver test y otras actividades')
         self.click('COMENZAR TEST')
         self.assertEqual(self.app.session_state['idx'], 0)
         self.assertEqual(len(self.app.session_state['examen']), 10)
@@ -290,7 +290,7 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(detail.iloc[0]['Ejemplo para orientar'], 'Cómo pedir ayuda')
 
     def test_signal_game_feedback_gate_recap_and_admin_record(self):
-        self.click('ELEGIR ACTIVIDAD')
+        self.click('Ver test y otras actividades')
         self.click('RECONOCER SEÑALES')
         for i in range(8):
             state = self.app.session_state['signal_round']
@@ -321,8 +321,9 @@ class PortalFlowTests(unittest.TestCase):
     def test_game_without_test_records_selected_stage_and_does_not_unlock_ranking(self):
         from gestation_game import game_stages
         self.app.selectbox[0].select('Segundo trimestre').run()
-        self.click('ELEGIR ACTIVIDAD')
-        self.click('PRACTICAR DECISIONES')
+        self.click('JUGAR AHORA')
+        self.assertEqual(self.app.session_state['fase'], 'juego')
+        self.assertEqual(self.app.session_state['portal_active_game']['stage'], 'Segundo trimestre')
         history = [dict(stage=0, index=i) for i, a in enumerate(game_stages('Segundo trimestre')[0]['foods']) if a['good']]
         with patch('gestation_game.components.declare_component', return_value=lambda **kw: {'history': history}), patch('journey_completion.show_tutor', return_value=True):
             self.app.run()
@@ -347,7 +348,7 @@ class PortalFlowTests(unittest.TestCase):
         self.app.session_state['game_completed'] = True
         self.app.session_state['completed_game_stage'] = STAGES[0]
         self.app.session_state['journey_game_score'] = 83.33
-        self.click('ELEGIR ACTIVIDAD')
+        self.click('Ver test y otras actividades')
         self.click('COMENZAR TEST')
         self.assertTrue(self.app.session_state['game_completed'])
         self.assertEqual(self.app.session_state['journey_game_score'], 83.33)
@@ -355,6 +356,6 @@ class PortalFlowTests(unittest.TestCase):
         self.app.session_state['fase'] = 'etapa'
         self.app.run()
         self.app.selectbox[0].select(STAGES[1]).run()
-        self.click('ELEGIR ACTIVIDAD')
+        self.click('Ver test y otras actividades')
         self.click('COMENZAR TEST')
         self.assertFalse(self.app.session_state['game_completed'])
