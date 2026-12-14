@@ -6,18 +6,81 @@ window.NiaAdvice = (() => {
   const hint = el('nia-hint');
   const panel = document.querySelector('.panel');
 
-  function init(data, send, toggleVoice) {
+  let dictation = null;
+  function cancelVoice() { dictation?.cancel(); }
+  window.addEventListener('pagehide', cancelVoice);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelVoice(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') cancelVoice(); });
+
+  function init(data, send, toggleVoice, silence) {
+    cancelVoice();
+    dictation = null;
     panel.classList.toggle('welcome', Boolean(data));
     el('nia-home').hidden = el('nia-nav').hidden = !data;
     document.querySelector('.nia-scenery').hidden = false;
     el('nia-listen').hidden = false;
-    el('nia-listen').onclick = toggleVoice;
-    el('avatar').onclick = toggleVoice;
+    el('nia-listen').onclick = el('avatar').onclick = () => { cancelVoice(); toggleVoice(); };
     if (!data) return;
 
     const predict = NiaSuggestions.create(data);
     const topics = [...new Set(data.questions.map(q => q.category))];
+    const voice = el('nia-voice'), mic = el('nia-mic'), cancel = el('nia-cancel');
+    const voiceStatus = el('nia-voice-status'), micLabel = el('nia-mic-label');
+    const submit = el('nia-form').querySelector('button[type="submit"]');
+    const title = input.placeholder;
+    const quiet = () => {
+      if (silence) silence();
+      else if (el('nia-listen').dataset.playing === 'true') toggleVoice();
+    };
+    function instructions() {
+      if (!dictation?.supported) return 'Usa el micrófono del teclado y toca la flecha para enviar.';
+      return input.value.trim()
+        ? 'Revisa el dictado antes de enviar. El navegador puede procesar tu voz en línea.'
+        : 'Al terminar, se enviará tu pregunta a Nia. El navegador puede procesar tu voz en línea.';
+    }
+    function preview(text) {
+      input.value = text;
+      input.scrollLeft = input.scrollWidth;
+      render();
+    }
+    function voiceMode(mode, message) {
+      const active = mode !== 'idle';
+      voice.dataset.mode = mode;
+      cancel.hidden = !active;
+      input.readOnly = submit.disabled = browse.disabled = active;
+      suggestions.inert = active;
+      input.placeholder = active ? 'Tu voz aparecerá aquí' : title;
+      mic.disabled = mode === 'finishing' || mode === 'starting';
+      micLabel.textContent = active ? ({
+        starting:'Conectando…', listening:'Terminar', finishing:'Procesando…'
+      })[mode] : dictation?.supported ? 'Preguntar por voz' : 'Dictar con el teclado';
+      voiceStatus.textContent = active ? ({
+        starting:'Permite el acceso al micrófono si se solicita.',
+        listening:'Te escucho. Haz una pausa cuando termines.',
+        finishing:'Estoy leyendo tu pregunta.'
+      })[mode] : message || instructions();
+    }
+    dictation = window.NiaDictation?.create(window, {
+      silence:quiet, preview, listening:voiceMode, submit:() => ask(),
+      idle(text, message) { preview(text); voiceMode('idle', message); }
+    });
+    voice.hidden = false;
+    voiceMode('idle');
+    mic.onclick = () => {
+      if (!dictation?.supported) {
+        quiet();
+        input.focus();
+        voiceStatus.textContent = instructions();
+      } else if (dictation.active) {
+        dictation.stop();
+      } else {
+        render();
+        dictation.start(input.value);
+      }
+    };
+    cancel.onclick = () => { cancelVoice(); mic.focus(); };
     function ask(item) {
+      if (dictation?.active) return;
       const question = input.value.trim();
       if (!question && !item) {
         input.focus();
@@ -26,6 +89,7 @@ window.NiaAdvice = (() => {
       }
       send({action:'ask', question, id:item?.id});
       input.value = '';
+      voiceMode('idle');
       render();
     }
     function option(item) {
@@ -81,10 +145,14 @@ window.NiaAdvice = (() => {
       suggestions.hidden = true;
       library.hidden = false;
     };
-    input.oninput = render;
+    input.onfocus = () => { if (!dictation?.active) quiet(); };
+    input.oninput = () => {
+      voiceStatus.textContent = instructions();
+      render();
+    };
     el('nia-form').onsubmit = event => { event.preventDefault(); ask(); };
-    el('nia-back').onclick = () => send({action:'menu'});
-    el('nia-team').onclick = () => send({action:'contacts'});
+    el('nia-back').onclick = () => { cancelVoice(); send({action:'menu'}); };
+    el('nia-team').onclick = () => { cancelVoice(); send({action:'contacts'}); };
     // Suggestions are real buttons. Enter in the search field submits the
     // user's own words, never a completion they haven't selected.
     input.onkeydown = event => {

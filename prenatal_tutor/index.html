@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="natural_motion.css">
 <link rel="stylesheet" href="guided.css">
-<link rel="stylesheet" href="advice.css">
+<link rel="stylesheet" href="advice.css?v=3">
 <section class="panel">
  <nav id="nia-nav" hidden aria-label="Consulta">
   <button id="nia-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h17"/></svg>Menú</button>
@@ -75,9 +75,19 @@
  </aside>
  <section id="nia-home" hidden aria-labelledby="nia-heading">
   <h1 id="nia-heading">Pregúntale a <span>Nia</span></h1>
-  <p class="nia-caption">Tu asistente prenatal de IA. Escribe tu duda o elige una pregunta.</p>
+  <div id="nia-voice" hidden>
+   <div class="nia-voice-actions">
+    <button id="nia-mic" type="button" aria-describedby="nia-voice-status">
+     <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+     <span class="nia-sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+     <span id="nia-mic-label">Preguntar por voz</span>
+    </button>
+    <button type="button" id="nia-cancel" hidden>Cancelar</button>
+   </div>
+   <p id="nia-voice-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
   <form id="nia-form">
-   <input type="search" id="nia-query" inputmode="text" enterkeyhint="send" maxlength="500" autocomplete="off" aria-label="¿Qué te gustaría saber?" aria-controls="nia-suggestions" placeholder="¿Qué te gustaría saber?">
+   <input type="search" id="nia-query" inputmode="text" enterkeyhint="send" maxlength="500" autocomplete="off" aria-label="¿Qué te gustaría saber?" aria-controls="nia-suggestions" placeholder="Escribe tu pregunta">
    <button type="submit" aria-label="Preguntar a Nia"><span>Preguntar</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4zM10 14 21 3"/></svg></button>
   </form>
   <div class="nia-suggestion-title">
@@ -104,4 +114,4 @@
   <a id="source" hidden target="_blank" rel="noopener noreferrer"></a>
   <footer><progress id="progress" value="0" max="1"></progress><div id="status" role="status">La explicación comenzará automáticamente.</div><button id="retry" hidden type="button">Activar la explicación de voz</button></footer>
  </main>
-</section><script src="surface_motion.js"></script><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="suggestions.js?v=2"></script><script src="advice.js"></script><script src="tutor.js"></script></html>
+</section><script src="surface_motion.js"></script><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="suggestions.js?v=2"></script><script src="dictation.js"></script><script src="advice.js?v=3"></script><script src="tutor.js?v=3"></script></html>

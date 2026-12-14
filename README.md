@@ -6,6 +6,10 @@ La pantalla comienza con Nia de cuerpo entero, el buscador y tres preguntas de l
 
 Cada respuesta se abre sobre la consulta con Nia, su explicación hablada y el ejemplo destacado. La ventana se puede cerrar en cualquier momento. Los contactos del equipo de salud se abren sin esperar a la voz. Las consultas sin coincidencia clara muestran también los enlaces para pedir orientación. WhatsApp solo se abre cuando la paciente elige un contacto y no se envía la consulta automáticamente.
 
+En «Preguntar por voz», el micrófono se activa solo al tocar el botón y dar permiso. Nia deja de hablar mientras escucha. Con el campo vacío, al terminar la frase se envía la transcripción final y se abre la respuesta animada. Si ya había texto o el navegador solo devuelve una transcripción parcial, puedes corregirla y enviarla con la flecha. «Cancelar» restaura el borrador. Al salir o cambiar de pestaña se cancela la escucha.
+
+El dictado usa el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) en español. Puede requerir conexión y procesar la voz en línea. La aplicación recibe el texto y no guarda grabaciones de pacientes. Si el navegador no admite el reconocimiento, toca «Dictar con el teclado» y usa el micrófono de tu teclado si está disponible. Si el navegador bloquea la reproducción automática, toca «Escuchar» en la respuesta.
+
 La consulta conserva hasta seis intercambios en la sesión y los elimina al salir. No genera participaciones, resultados de ranking ni informes clínicos. Al abandonar el apartado se desmonta el reproductor.
 
 `nia_knowledge.py` reúne las respuestas y revisa los avisos de seguridad antes de buscar coincidencias. Añade las nuevas fichas en `nia_lessons.py` y genera su voz con `scripts/build_voice_assets.py`. En `nia_language.py` se mantienen las expresiones equivalentes, los ejemplos de preguntas y las palabras de contexto que pueden variar según el tema. El servidor y el buscador usan las mismas reglas. «¿Desde qué semana se mueve mi bebé?» y «¿Cuándo empiezo a sentir las pataditas?» llevan a la misma explicación. «Mi bebé dejó de moverse» activa el aviso de atención inmediata.

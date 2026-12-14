@@ -105,7 +105,7 @@ window.addEventListener('message',event=>{if(event.source!==parent||event.data?.
   advice=Boolean(args.advice);
   document.querySelector('.panel').classList.toggle('advice',advice);
   document.querySelector('.panel').classList.toggle('guided',guided);
-  if(advice)window.NiaAdvice?.init(args.discovery,sendConsultation,toggleAdviceVoice);
+  if(advice)window.NiaAdvice?.init(args.discovery,sendConsultation,toggleAdviceVoice,silence);
   $('mode-label').textContent=advice?'NIA RESPONDE A TU DUDA':guided?'APRENDE CON NIA':'TU REPASO PERSONALIZADO';
   stop();token=args.token;cards=args.cards;index=0;complete=false;play();
 });

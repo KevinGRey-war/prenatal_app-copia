@@ -62,7 +62,36 @@
   margin:15px auto 6px;font-weight:720;text-align:center
 }
 #nia-heading span {color:var(--berry)}
-.nia-caption {text-align:center;color:#705b74;font-size:15px;margin:0 0 18px}
+#nia-voice {margin:12px auto 13px;text-align:center}
+.nia-voice-actions {display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#nia-mic,#nia-cancel {
+  display:inline-flex;justify-content:center;align-items:center;gap:8px;
+  padding:10px 18px;min-height:46px;border-radius:25px;
+  font-size:15px;line-height:1.25;font-weight:650;touch-action:manipulation
+}
+#nia-mic {color:#fff;background:linear-gradient(115deg,#673575,#95315f);box-shadow:0 4px 10px #6b27591f}
+#nia-mic:hover {background:#682857}
+#nia-mic:focus-visible {outline-color:white;box-shadow:0 0 0 3px #69346e}
+#nia-mic:disabled {opacity:1;cursor:wait}
+#nia-cancel {color:#6d375e;border:1px solid #dec5d9;background:white;padding-inline:13px}
+#nia-cancel[hidden],#nia-voice[hidden] {display:none}
+#nia-voice-status {
+  color:#694d6c;font-size:13px;line-height:1.38;margin:8px auto 0;
+  max-width:54ch;text-wrap:balance;overflow-wrap:anywhere
+}
+#nia-voice[data-mode=listening] #nia-voice-status {color:#752452;font-weight:600}
+#nia-voice[data-mode=listening] #nia-mic {background:#98204f}
+#nia-voice[data-mode=listening] #nia-mic svg,.nia-sound-bars {display:none}
+#nia-voice[data-mode=listening] .nia-sound-bars {display:flex;gap:2px;align-items:center;height:20px}
+.nia-sound-bars i {
+  width:3px;height:9px;border-radius:3px;background:currentColor;
+  animation:nia-dictate .58s ease-in-out infinite alternate
+}
+.nia-sound-bars i:nth-child(even) {height:14px;animation-delay:-.32s}
+.nia-sound-bars i:nth-child(3) {height:19px;animation-delay:-.17s}
+@keyframes nia-dictate {from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+#nia-form button:disabled,#nia-browse:disabled {opacity:.55;cursor:default}
+#nia-query:read-only {color:#593363}
 #nia-form {
   display:flex;gap:6px;align-items:center;border:1.5px solid #ccadce;border-radius:20px;
   background:#fff;padding:6px;box-shadow:0 5px 18px #6820540a;transition:border-color .18s,box-shadow .18s
@@ -117,7 +146,9 @@
   #nia-listen {bottom:8px;right:7px}
   #nia-form button span {display:none}
   #nia-form button {padding:0}
-  .nia-caption {font-size:14px;margin-bottom:15px}
+  #nia-voice {margin:10px auto}
+  #nia-mic,#nia-cancel {font-size:14px;padding-inline:14px}
+  #nia-voice-status {font-size:12.5px}
   .nia-question,#nia-library summary {font-size:14px!important;padding:11px 12px!important}
   #nia-hint {font-size:14px}
   .nia-suggestion-title {margin:7px 0 2px}

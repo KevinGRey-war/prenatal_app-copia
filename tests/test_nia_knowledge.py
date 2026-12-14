@@ -42,6 +42,13 @@ WARNINGS = [
 
 
 class NiaKnowledgeTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node required for browser dictation tests')
+    def test_voice_queries_use_the_same_search_and_safety_rules(self):
+        data = dict(suggestion_data(), featured=['primer-control', 'ecografia', 'nauseas'])
+        result = subprocess.run(['node', 'tests/test_dictation.cjs'], input=json.dumps(data),
+                                text=True, capture_output=True, encoding='utf-8')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     @unittest.skipUnless(shutil.which('node'), 'Node required for live suggestions')
     def test_live_predictions_use_the_catalogue_and_prioritize_warnings(self):
         data = dict(suggestion_data(), featured=['primer-control', 'ecografia', 'nauseas'],
