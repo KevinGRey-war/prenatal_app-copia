@@ -26,3 +26,4 @@ for (const [expected, phrases] of Object.entries(catalogue.examples)) {
   for (const phrase of phrases) assert.equal(ids(phrase)[0], expected, phrase);
 }
 for (const phrase of catalogue.warnings) assert.equal(suggest(phrase).kind, 'urgent', phrase);
+assert.deepEqual(ids('¿Cuándo empiezo a sentir a mi guagua en la barriga?'), ['primeras-patadas']);

@@ -80,7 +80,10 @@
       const ranked = rows.map(r => ({
         q:r.q, score:Math.max(...r.phrases.map(score), score(r.topic) * .55, contexts.has(r.q.id) ? .99 : 0)
       })).filter(r => r.score >= .29).sort((a,b) => b.score - a.score);
-      const relevant = ranked.filter(r => r.score >= ranked[0].score * (ranked[0].score >= 1 ? .85 : .5));
+      // When a complete phrase or a context rule fits, don't offer topics
+      // based on incidental words like "empieza" or "bebé".
+      const cutoff = ranked[0]?.score >= .99 ? .99 : (ranked[0]?.score ?? 0) * .5;
+      const relevant = ranked.filter(r => r.score >= cutoff);
       return {kind:relevant.length ? 'matches' : 'none', items:relevant.slice(0,3).map(r => r.q)};
     }
     return suggest;
