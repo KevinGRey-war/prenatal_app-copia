@@ -145,6 +145,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice(
 window.addEventListener('message',event=>{
   if(event.source!==window.parent||event.data?.type!=='streamlit:render')return;
   const args=event.data.args;if(!Array.isArray(args.stages)||!args.session)return;
+  if(args.palette)$('vida-palette').textContent=args.palette;
   loadArtwork(args.artwork);
   $('metricGuide').textContent=args.metric_guide||'';
   stages=args.stages;if(session!==args.session){session=args.session;let saved=null;try{saved=sessionStorage.getItem('vida-game-'+session);}catch(_){}state=saved?E.restore(saved,stages):E.fresh();}

@@ -1,62 +1,59 @@
 /* The portal extends Vida Nueva; the existing survey and illustrated game keep their styles. */
 .block-container:has(.st-key-patient_portal){padding-top:18px!important;padding-bottom:20px!important}
-.st-key-patient_portal{max-width:1000px;margin:0 auto;padding:24px;border:1px solid #e5d6ec;border-radius:28px;background:rgba(255,252,255,.96);box-shadow:0 16px 50px #5c396018}
-.st-key-patient_portal h1{font-size:clamp(27px,3vw,38px)!important;line-height:1.18!important;color:#302956!important;letter-spacing:-1px;margin:3px 0!important;padding:0!important}
-.portal-kicker{font-size:11px;font-weight:800;letter-spacing:1.9px;color:#825395;margin:0 0 8px}
-.portal-sub{color:#706477;font-size:15px;line-height:1.6;margin:8px 0 18px}
+.st-key-patient_portal{max-width:1000px;margin:0 auto;padding:24px;border:1px solid var(--vn-line);border-radius:28px;background:var(--vn-glass);box-shadow:0 16px 50px var(--vn-shade)}
+.st-key-patient_portal h1{font-size:clamp(27px,3vw,38px)!important;line-height:1.18!important;color:var(--vn-ink)!important;letter-spacing:-1px;margin:3px 0!important;padding:0!important}
+.portal-kicker{font-size:11px;font-weight:800;letter-spacing:1.9px;color:var(--vn-accent);margin:0 0 8px}
+.portal-sub{color:var(--vn-muted);font-size:15px;line-height:1.6;margin:8px 0 18px}
 .portal-top{display:flex;align-items:center;gap:18px}.portal-top svg{width:78px;height:78px;flex-shrink:0}
-.st-key-patient_portal [data-baseweb="select"] > div{min-height:52px!important;border-radius:16px!important;background:#f0edff!important;border-color:#cab1e3!important;color:#4a2962!important}
+.st-key-patient_portal [data-baseweb="select"] > div{min-height:52px!important;border-radius:16px!important;background:var(--vn-soft)!important;border-color:var(--vn-stroke)!important;color:var(--vn-deep)!important}
 .st-key-patient_portal div.stButton>button{min-height:46px!important;border-radius:13px!important;font-size:14px!important;padding:10px 16px!important;white-space:normal!important;transition:transform .15s,box-shadow .15s}
 .st-key-patient_portal div.stButton>button:hover:not(:disabled){transform:translateY(-2px)}
-.st-key-patient_portal div.stButton>button:first-child{background:linear-gradient(120deg,#5341a5,#7344a7)!important;border:1px solid #5341a5!important;box-shadow:0 5px 14px #75409a20!important;color:#fff!important}
-.st-key-patient_portal div.stButton>button:first-child:disabled{background:#e6dcec!important;border-color:#d6c8df!important;color:#76637f!important;box-shadow:none!important}
-.st-key-patient_portal .st-key-portal_exit button:first-child,.st-key-patient_portal .st-key-portal_back button:first-child{background:#fff!important;color:#634277!important;border:1px solid #d8c4e3!important;box-shadow:none!important}
-.st-key-patient_portal .st-key-portal_exit button p,.st-key-patient_portal .st-key-portal_back button p{color:#634277!important}
+.st-key-patient_portal div.stButton>button:first-child{background:var(--vn-action)!important;border:1px solid var(--vn-accent)!important;box-shadow:0 5px 14px var(--vn-glow)!important;color:var(--vn-paper)!important}
+.st-key-patient_portal div.stButton>button:first-child:disabled{background:var(--vn-tint)!important;border-color:var(--vn-line)!important;color:var(--vn-muted)!important;box-shadow:none!important}
+.st-key-patient_portal .st-key-portal_exit button:first-child,.st-key-patient_portal .st-key-portal_back button:first-child{background:var(--vn-paper)!important;color:var(--vn-deep)!important;border:1px solid var(--vn-stroke)!important;box-shadow:none!important}
+.st-key-patient_portal .st-key-portal_exit button p,.st-key-patient_portal .st-key-portal_back button p{color:var(--vn-deep)!important}
 .st-key-patient_portal .portal-tile{height:280px;min-height:0}
 .st-key-patient_portal .portal-tile h2{min-height:58px}
 .st-key-patient_portal .portal-tile p{margin:0!important;padding:0!important}
-.portal-tile{border-radius:22px;padding:24px 22px 18px;min-height:238px;margin-bottom:10px;border:1px solid #d7bfdc;position:relative;overflow:hidden}
-.portal-tile svg{width:72px;height:72px;filter:drop-shadow(0 4px 3px #7b456218)}
-.portal-tile h2{font-size:23px!important;line-height:1.2!important;color:#38233f!important;margin:14px 0 8px!important;padding:0!important}
-.portal-tile p{font-size:14px;line-height:1.5;color:#59445e;margin:0}
-.portal-tile.learn{background:linear-gradient(140deg,#fff8d9,#ffe6a2);border-color:#ebce83}
-.portal-tile.play{background:linear-gradient(140deg,#e7f8ed,#c8ecd6);border-color:#a1d3b3}
-.portal-tile.help{background:linear-gradient(140deg,#fff0f8,#f5d2e7);border-color:#e7b8d2}
-.portal-stage{font-size:12px;font-weight:600;color:#5a498c;margin:0 0 12px}
-.portal-lesson{padding:24px;border:1px solid #d9c4e8;border-radius:22px;background:linear-gradient(130deg,#faf5ff,#fff);min-height:280px}
+.portal-tile{background:var(--vn-card);border-radius:22px;padding:24px 22px 18px;min-height:238px;margin-bottom:10px;border:1px solid var(--vn-stroke);position:relative;overflow:hidden}
+.portal-tile svg{width:72px;height:72px;filter:drop-shadow(0 4px 3px var(--vn-shade))}
+.portal-tile h2{font-size:23px!important;line-height:1.2!important;color:var(--vn-ink)!important;margin:14px 0 8px!important;padding:0!important}
+.portal-tile p{font-size:14px;line-height:1.5;color:var(--vn-body);margin:0}
+.portal-stage{font-size:12px;font-weight:600;color:var(--vn-accent);margin:0 0 12px}
+.portal-lesson{padding:24px;border:1px solid var(--vn-line);border-radius:22px;background:var(--vn-card);min-height:280px}
 .portal-lesson svg{width:76px;height:76px;float:right;margin-left:12px}
-.portal-lesson h2{font-size:24px!important;color:#472956!important;line-height:1.3!important;padding:8px 0!important}
-.portal-lesson .eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#865d9a;font-weight:700}
-.portal-lesson .practice{margin-top:20px;padding:14px 18px;background:#f1e8f7;border-left:4px solid #9b65b6;border-radius:10px;color:#523665;line-height:1.6}
-.portal-callout{padding:13px 16px;background:#fff7e7;border:1px solid #eddbad;border-radius:14px;color:#6f542d;font-size:13px;line-height:1.6}
-.signal-scene{padding:30px 24px;border-radius:22px;background:linear-gradient(145deg,#faf3fd,#ede2fa);border:1px solid #d4bfe5;min-height:210px;text-align:center}
-.signal-scene svg{width:72px;height:72px}.signal-scene h2{font-size:25px!important;line-height:1.45!important;color:#4e3263!important;padding:12px 0!important}
-.st-key-portal_back button,.st-key-portal_exit button{background:#fff!important;border:1px solid #d8c4e3!important;color:#634277!important;box-shadow:none!important}
-.st-key-portal_back button p,.st-key-portal_exit button p{color:#634277!important}
-.st-key-patient_portal [data-testid="stChatMessage"]{background:#f6f0fb;border:1px solid #e5d7ef;border-radius:18px}
+.portal-lesson h2{font-size:24px!important;color:var(--vn-ink)!important;line-height:1.3!important;padding:8px 0!important}
+.portal-lesson .eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--vn-accent);font-weight:700}
+.portal-lesson .practice{margin-top:20px;padding:14px 18px;background:var(--vn-soft);border-left:4px solid var(--vn-mark);border-radius:10px;color:var(--vn-body);line-height:1.6}
+.portal-callout{padding:13px 16px;background:var(--vn-soft);border:1px solid var(--vn-stroke);border-radius:14px;color:var(--vn-muted);font-size:13px;line-height:1.6}
+.signal-scene{padding:30px 24px;border-radius:22px;background:var(--vn-card);border:1px solid var(--vn-stroke);min-height:210px;text-align:center}
+.signal-scene svg{width:72px;height:72px}.signal-scene h2{font-size:25px!important;line-height:1.45!important;color:var(--vn-body)!important;padding:12px 0!important}
+.st-key-portal_back button,.st-key-portal_exit button{background:var(--vn-paper)!important;border:1px solid var(--vn-stroke)!important;color:var(--vn-deep)!important;box-shadow:none!important}
+.st-key-portal_back button p,.st-key-portal_exit button p{color:var(--vn-deep)!important}
+.st-key-patient_portal [data-testid="stChatMessage"]{background:var(--vn-soft);border:1px solid var(--vn-line);border-radius:18px}
 @media(max-width:768px){.st-key-patient_portal{padding:18px 14px;border-radius:22px}.portal-top{gap:12px}.portal-top svg{width:58px;height:58px}.portal-sub{font-size:14px}.portal-tile{min-height:0;padding:18px}.portal-tile svg{float:left;width:58px;height:58px;margin-right:15px}.portal-tile h2{margin-top:0!important;font-size:22px!important}.portal-tile p{min-height:48px}.portal-lesson{padding:20px 16px}.signal-scene{padding:22px 15px}.signal-scene h2{font-size:21px!important}}
 @media(prefers-reduced-motion:reduce){.st-key-patient_portal *{animation:none!important;transition:none!important}}
 
-/* One spoken module at a time, in the same lilac/berry language as the app. */
+/* One spoken module at a time, in the same lilac language as the app. */
 .st-key-patient_portal ol.guide-path{list-style:none;display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(var(--module-count,3),minmax(0,1fr));gap:8px;margin:4px 0 0;padding:0!important}
-.guide-path li{display:flex;align-items:center;gap:10px;background:#f8f7ff;border:1px solid #e5d6e7;border-radius:15px;padding:12px 14px;color:#776579;font-size:13px;line-height:1.35}
-.guide-path li>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;border:1px solid #d6c4dc;background:#f7eff9;font-weight:700}
+.guide-path li{display:flex;align-items:center;gap:10px;background:var(--vn-wash);border:1px solid var(--vn-line);border-radius:15px;padding:12px 14px;color:var(--vn-muted);font-size:13px;line-height:1.35}
+.guide-path li>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;border:1px solid var(--vn-stroke);background:var(--vn-soft);font-weight:700}
 .guide-path small{display:block;font-size:9px;letter-spacing:1px;margin-bottom:3px}
-.guide-path .current{background:#f0e3f5;border-color:#a66abb;color:#4e285f;font-weight:650}
-.guide-path .current>span{color:white;background:#87509e;border-color:#87509e}
-.guide-path .done{color:#476b5d;background:#f0f7f2;border-color:#bed6ca}
+.guide-path .current{background:var(--vn-soft);border-color:var(--vn-mark);color:var(--vn-deep);font-weight:650}
+.guide-path .current>span{color:white;background:var(--vn-accent);border-color:var(--vn-accent)}
+.guide-path .done{color:var(--vn-deep);background:var(--vn-soft);border-color:var(--vn-stroke)}
 .guide-module-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 2px}
-.guide-module-heading .eyebrow{font-size:10px;letter-spacing:1px;color:#81548f;font-weight:700}
+.guide-module-heading .eyebrow{font-size:10px;letter-spacing:1px;color:var(--vn-accent);font-weight:700}
 .st-key-patient_portal .guide-module-heading h2{margin:5px 0 0!important;padding:0!important;font-size:25px!important}
-.guide-voice-label{white-space:nowrap;font-size:11px;color:#755287;background:#ede9ff;padding:7px 10px;border-radius:20px}
-.guide-alert{display:flex;gap:14px;border:1px solid #e2abc4;border-left:4px solid #ab3975;border-radius:18px;background:#fff5f8;padding:18px 20px}
+.guide-voice-label{white-space:nowrap;font-size:11px;color:var(--vn-accent);background:var(--vn-soft);padding:7px 10px;border-radius:20px}
+.guide-alert{display:flex;gap:14px;border:1px solid var(--vn-alert-line);border-left:4px solid var(--vn-alert);border-radius:18px;background:var(--vn-alert-bg);padding:18px 20px}
 .guide-alert>span{flex:0 0 48px}.guide-alert svg{width:48px;height:48px}
 .st-key-patient_portal .guide-alert h2{font-size:21px!important;margin:0 0 5px!important;padding:0!important}
-.guide-alert p{margin:5px 0 0!important}.guide-alert strong{display:block;color:#8b275d;margin-top:8px}
-.st-key-patient_portal button[kind^="segmented_control"]{min-height:44px;background:#f6eef9!important;color:#624173!important;border:1px solid #d3b9df!important;padding:9px 15px}
+.guide-alert p{margin:5px 0 0!important}.guide-alert strong{display:block;color:var(--vn-alert);margin-top:8px}
+.st-key-patient_portal button[kind^="segmented_control"]{min-height:44px;background:var(--vn-soft)!important;color:var(--vn-deep)!important;border:1px solid var(--vn-stroke)!important;padding:9px 15px}
 .st-key-patient_portal button[kind^="segmented_control"] p{color:inherit!important}
-.st-key-patient_portal button[kind="segmented_controlActive"]{background:#835099!important;color:#fff!important;border-color:#835099!important}
-.st-key-patient_portal button[kind^="segmented_control"]:focus-visible{outline:3px solid #b977bf;outline-offset:2px}
+.st-key-patient_portal button[kind="segmented_controlActive"]{background:var(--vn-accent)!important;color:var(--vn-paper)!important;border-color:var(--vn-accent)!important}
+.st-key-patient_portal button[kind^="segmented_control"]:focus-visible{outline:3px solid var(--vn-mark);outline-offset:2px}
 @media(max-width:650px){
  .st-key-patient_portal ol.guide-path{gap:6px}.guide-path li{flex-direction:column;align-items:flex-start;padding:9px 8px;gap:7px;font-size:11px}.guide-path small{font-size:8px;letter-spacing:.4px}
  .guide-path li>span{width:25px;height:25px;flex-basis:25px;font-size:12px}
@@ -65,79 +62,76 @@
  .guide-alert{padding:14px 12px;gap:10px}.guide-alert>span{flex-basis:35px}.guide-alert svg{width:35px;height:35px}
 }
 @media(max-width:768px){.st-key-patient_portal .portal-tile{height:auto;min-height:150px}.st-key-patient_portal .portal-tile h2{min-height:0}.st-key-patient_portal .portal-tile p{clear:both;padding-top:12px!important}.st-key-patient_portal{margin-top:0}}
-.st-key-patient_portal .st-key-portal_back div.stButton>button:first-child,.st-key-patient_portal .st-key-portal_exit div.stButton>button:first-child{background:#fff!important;border-color:#d8c4e3!important;box-shadow:none!important;color:#634277!important}
-.st-key-patient_portal [data-testid="stFormSubmitButton"] button{min-height:46px;border-radius:13px;background:#5341a5!important;color:#fff!important;border:1px solid #5341a5!important}
-.st-key-patient_portal [data-testid="stFormSubmitButton"] button p{color:#fff!important}
+.st-key-patient_portal .st-key-portal_back div.stButton>button:first-child,.st-key-patient_portal .st-key-portal_exit div.stButton>button:first-child{background:var(--vn-paper)!important;border-color:var(--vn-stroke)!important;box-shadow:none!important;color:var(--vn-deep)!important}
+.st-key-patient_portal [data-testid="stFormSubmitButton"] button{min-height:46px;border-radius:13px;background:var(--vn-accent)!important;color:var(--vn-paper)!important;border:1px solid var(--vn-accent)!important}
+.st-key-patient_portal [data-testid="stFormSubmitButton"] button p{color:var(--vn-paper)!important}
 .st-key-patient_portal [role="tablist"]{gap:10px;background:transparent;flex-wrap:wrap;height:auto}
-.st-key-patient_portal button[role="tab"]{min-height:44px;height:auto;background:#f3eaf8!important;border:1px solid #d9c4e5!important;border-radius:12px;padding:10px 16px;color:#644478!important}
-.st-key-patient_portal button[role="tab"] p{color:#644478!important}
-.st-key-patient_portal button[role="tab"][aria-selected="true"]{background:#e5d5f1!important;border-color:#a67ac0!important}
-.st-key-patient_portal a[data-testid="stBaseButton-secondary"],.st-key-patient_portal [data-testid="stLinkButton"] a{background:#eff8f3!important;color:#275c40!important;border:1px solid #a4cdb5!important;border-radius:12px}
-.st-key-patient_portal [data-testid="stLinkButton"] a p{color:#275c40!important}
-.st-key-patient_portal [data-testid="stChatMessage"] p,.st-key-patient_portal [data-testid="stChatMessage"] li{color:#39345b!important}
-.st-key-patient_portal [data-testid="stAlert"] p,.st-key-patient_portal [data-testid="stAlert"] svg{color:#514231!important}
-.st-key-patient_portal [data-testid="stChatMessage"] a{color:#6a3b91!important}
+.st-key-patient_portal button[role="tab"]{min-height:44px;height:auto;background:var(--vn-soft)!important;border:1px solid var(--vn-stroke)!important;border-radius:12px;padding:10px 16px;color:var(--vn-deep)!important}
+.st-key-patient_portal button[role="tab"] p{color:var(--vn-deep)!important}
+.st-key-patient_portal button[role="tab"][aria-selected="true"]{background:var(--vn-tint)!important;border-color:var(--vn-mark)!important}
+.st-key-patient_portal a[data-testid="stBaseButton-secondary"],.st-key-patient_portal [data-testid="stLinkButton"] a{background:var(--vn-soft)!important;color:var(--vn-deep)!important;border:1px solid var(--vn-line)!important;border-radius:12px}
+.st-key-patient_portal [data-testid="stLinkButton"] a p{color:var(--vn-deep)!important}
+.st-key-patient_portal [data-testid="stChatMessage"] p,.st-key-patient_portal [data-testid="stChatMessage"] li{color:var(--vn-ink)!important}
+.st-key-patient_portal [data-testid="stAlert"] p,.st-key-patient_portal [data-testid="stAlert"] svg{color:var(--vn-body)!important}
+.st-key-patient_portal [data-testid="stChatMessage"] a{color:var(--vn-accent)!important}
 
 /* The menu shares the original background and the game's painted characters. */
 [data-testid="stMainBlockContainer"]:has(.st-key-patient_portal) [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"]>style:only-child){display:none}
 .st-key-patient_portal{gap:.6rem!important}
 .st-key-patient_portal [data-testid="stVerticalBlock"]{gap:.6rem}
 .st-key-patient_portal [data-testid="stSelectbox"] [data-baseweb="select"]>div{padding:4px 12px!important;min-height:48px!important}
-.st-key-patient_portal{background:linear-gradient(145deg,rgba(254,253,255,.98),rgba(242,240,255,.97));border-color:#d7d0eb;box-shadow:0 14px 40px #45357c18}
-.portal-top{gap:16px}.portal-top .portal-painted{width:86px;height:100px;flex-shrink:0;filter:drop-shadow(0 5px 5px #713c5420)}
+.st-key-patient_portal{background:var(--vn-page);border-color:var(--vn-line);box-shadow:0 14px 40px var(--vn-shade)}
+.portal-top{gap:16px}.portal-top .portal-painted{width:86px;height:100px;flex-shrink:0;filter:drop-shadow(0 5px 5px var(--vn-shade))}
 .st-key-patient_portal .portal-top h1{font-size:clamp(25px,3vw,34px)!important;letter-spacing:-.7px}
-.portal-kicker{color:#83365f;letter-spacing:1.5px}
-.st-key-patient_portal .portal-sub{margin:5px 0 10px;color:#555074}
+.portal-kicker{color:var(--vn-accent);letter-spacing:1.5px}
+.st-key-patient_portal .portal-sub{margin:5px 0 10px;color:var(--vn-muted)}
 .st-key-patient_portal .portal-stage{margin:0 0 4px}
-.st-key-patient_portal [data-baseweb="select"]>div{background:#f8f7ff!important;border-color:#c9bee7!important;color:#423573!important}
-.portal-progress-strip{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:#575077;padding:9px 12px;background:#f0edff;border:1px solid #ddd7f2;border-radius:12px;margin-bottom:8px}
+.st-key-patient_portal [data-baseweb="select"]>div{background:var(--vn-wash)!important;border-color:var(--vn-stroke)!important;color:var(--vn-body)!important}
+.portal-progress-strip{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:var(--vn-muted);padding:9px 12px;background:var(--vn-soft);border:1px solid var(--vn-line);border-radius:12px;margin-bottom:8px}
 .portal-progress-strip span{display:flex;align-items:center;gap:6px}.portal-progress-strip svg{width:23px;height:23px}
-.st-key-patient_portal .portal-tile{height:auto;min-height:292px;display:flex;flex-direction:column;align-items:flex-start;padding:14px 20px 18px;margin:0;border:1px solid #d3cdeb;box-shadow:0 5px 13px #51438d0b;transition:box-shadow .2s,border-color .2s}
-.st-key-patient_portal .portal-tile:hover{box-shadow:0 9px 24px #51438d18;border-color:#967dc2}
-.portal-tile.learn{background:linear-gradient(145deg,#f2f6ff,#e1e9fe)}
-.portal-tile.play{background:linear-gradient(145deg,#eefbf8,#d8f3ed)}
-.portal-tile.help{background:linear-gradient(145deg,#f9f2ff,#eee1fa)}
-.st-key-patient_portal .portal-tile h2{font-size:22px!important;line-height:1.22!important;min-height:54px;margin:5px 0 5px!important;padding:0!important;color:#32285a!important}
+.st-key-patient_portal .portal-tile{height:auto;min-height:292px;display:flex;flex-direction:column;align-items:flex-start;padding:14px 20px 18px;margin:0;border:1px solid var(--vn-line);box-shadow:0 5px 13px var(--vn-shade);transition:box-shadow .2s,border-color .2s}
+.st-key-patient_portal .portal-tile:hover{box-shadow:0 9px 24px var(--vn-shade);border-color:var(--vn-mark)}
+.st-key-patient_portal .portal-tile h2{font-size:22px!important;line-height:1.22!important;min-height:54px;margin:5px 0 5px!important;padding:0!important;color:var(--vn-ink)!important}
 .st-key-patient_portal [data-testid="stHeaderActionElements"]{display:none!important}
 .portal-tile [data-testid="stHeadingWithActionElements"]{width:100%;flex-shrink:0}
 .st-key-patient_portal .portal-tile p{flex-shrink:0}
-.st-key-patient_portal .portal-tile p{font-size:14px;line-height:1.5;min-height:0;color:#514e6a;clear:none}
+.st-key-patient_portal .portal-tile p{font-size:14px;line-height:1.5;min-height:0;color:var(--vn-body);clear:none}
 .portal-artwork{position:relative;height:120px;flex-shrink:0;align-self:center;width:100%;display:flex;justify-content:center;align-items:center;margin-bottom:5px}
 .portal-artwork::before{content:"";position:absolute;width:116px;height:105px;background:radial-gradient(ellipse,#fff9 0%,#fff0 70%);border-radius:50%}
-.portal-artwork .portal-painted{width:145px;height:126px;float:none;margin:0;filter:drop-shadow(0 6px 4px #7239561c)}
+.portal-artwork .portal-painted{width:145px;height:126px;float:none;margin:0;filter:drop-shadow(0 6px 4px var(--vn-shade))}
 .portal-artwork .portal-painted.help{width:126px;height:126px}
 .portal-artwork .portal-painted.learn{width:155px;height:116px}
 .portal-painted{transform-origin:50% 90%;animation:portal-breathe 6s ease-in-out infinite}
 .portal-tile.help .portal-painted{animation-delay:-2s}.portal-tile.learn .portal-painted{animation-delay:-4s}
-.portal-spark{position:absolute;right:18%;top:20%;color:#aa7b93;font-size:17px;animation:portal-glimmer 4s ease-in-out infinite;pointer-events:none}
+.portal-spark{position:absolute;right:18%;top:20%;color:var(--vn-mark);font-size:17px;animation:portal-glimmer 4s ease-in-out infinite;pointer-events:none}
 @keyframes portal-breathe{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.5deg)}}
 @keyframes portal-glimmer{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
-.st-key-patient_portal div.stButton>button:first-child{background:var(--action,linear-gradient(115deg,#5141a6,#7644a5))!important;border-color:#5942a6!important;box-shadow:0 4px 10px #a1427918!important}
-.st-key-patient_portal div.stButton>button:first-child:disabled{background:#e6dcec!important;border-color:#d6c8df!important;color:#76637f!important}
-.st-key-patient_portal div.stButton>button:focus-visible{outline:3px solid #66417e;outline-offset:3px}
-.st-key-patient_portal .st-key-portal_back div.stButton>button:first-child,.st-key-patient_portal .st-key-portal_exit div.stButton>button:first-child{background:#f8f7ff!important;color:#634277!important;border-color:#d8c4e3!important;box-shadow:none!important}
-.st-key-patient_portal [data-testid="stToggle"] p{font-size:12px;color:#554f77}
+.st-key-patient_portal div.stButton>button:first-child{background:var(--vn-action)!important;border-color:var(--vn-accent)!important;box-shadow:0 4px 10px var(--vn-glow)!important}
+.st-key-patient_portal div.stButton>button:first-child:disabled{background:var(--vn-tint)!important;border-color:var(--vn-line)!important;color:var(--vn-muted)!important}
+.st-key-patient_portal div.stButton>button:focus-visible{outline:3px solid var(--vn-deep);outline-offset:3px}
+.st-key-patient_portal .st-key-portal_back div.stButton>button:first-child,.st-key-patient_portal .st-key-portal_exit div.stButton>button:first-child{background:var(--vn-wash)!important;color:var(--vn-deep)!important;border-color:var(--vn-stroke)!important;box-shadow:none!important}
+.st-key-patient_portal [data-testid="stToggle"] p{font-size:12px;color:var(--vn-muted)}
 .st-key-portal_menu_motion [data-testid="stWidgetLabel"]{visibility:visible!important;opacity:1!important;display:flex!important}
-.st-key-portal_menu_motion [data-testid="stWidgetLabel"] p{font-size:12px!important;color:#554f77!important}
-.portal-lesson{background:linear-gradient(130deg,#f8f7ff,#eeebff);padding:20px 22px;min-height:0;border-color:#d7d0eb}
-.portal-lesson>p{line-height:1.7;color:#503a52;margin:14px 0}
+.st-key-portal_menu_motion [data-testid="stWidgetLabel"] p{font-size:12px!important;color:var(--vn-muted)!important}
+.portal-lesson{background:var(--vn-card);padding:20px 22px;min-height:0;border-color:var(--vn-line)}
+.portal-lesson>p{line-height:1.7;color:var(--vn-body);margin:14px 0}
 .portal-visual-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
-.portal-visual-step{padding:13px 10px;text-align:center;background:#fbfaff;border:1px solid #ead9e5;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#633f5b;font-size:14px;font-weight:650;line-height:1.4}
+.portal-visual-step{padding:13px 10px;text-align:center;background:var(--vn-wash);border:1px solid var(--vn-line);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--vn-body);font-size:14px;font-weight:650;line-height:1.4}
 .portal-lesson .portal-visual-step svg{width:58px;height:58px;float:none;margin:0}
-.portal-risk-guide{margin-top:14px;background:#fbfaff;border:1px solid #dfbdcf;border-radius:22px;padding:22px}
+.portal-risk-guide{margin-top:14px;background:var(--vn-wash);border:1px solid var(--vn-line);border-radius:22px;padding:22px}
 .risk-guide-header{display:flex;align-items:center;gap:14px}.risk-guide-header svg{width:64px;height:64px;flex-shrink:0}
-.portal-risk-guide .eyebrow{font-size:10px;letter-spacing:1px;color:#85395e;font-weight:700}
-.portal-risk-guide h2{font-size:24px!important;color:#682b4d!important;line-height:1.3!important;padding:4px 0!important;margin:0!important}
+.portal-risk-guide .eyebrow{font-size:10px;letter-spacing:1px;color:var(--vn-accent);font-weight:700}
+.portal-risk-guide h2{font-size:24px!important;color:var(--vn-deep)!important;line-height:1.3!important;padding:4px 0!important;margin:0!important}
 .risk-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
-.risk-guide-grid section{background:#f8eff6;padding:16px;border-radius:14px}
-.portal-risk-guide h3{font-size:15px!important;color:#6a3d62!important;padding:0!important;margin:0 0 7px!important}
-.portal-risk-guide p{font-size:15px;line-height:1.65;color:#513b50;margin:0}
-.risk-guide-action{border-left:4px solid #a84676;background:#fbe9f0;border-radius:12px;padding:14px 17px;color:#74244b}
-.risk-guide-action p{margin-top:5px}.portal-risk-guide .practice{padding:16px 0 0;color:#614364}
-.portal-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;margin:8px 0;border:1px solid #e2cfe1;border-radius:14px;background:#f8f7ff;color:#60445f;font-size:14px}
+.risk-guide-grid section{background:var(--vn-soft);padding:16px;border-radius:14px}
+.portal-risk-guide h3{font-size:15px!important;color:var(--vn-body)!important;padding:0!important;margin:0 0 7px!important}
+.portal-risk-guide p{font-size:15px;line-height:1.65;color:var(--vn-body);margin:0}
+.risk-guide-action{border-left:4px solid var(--vn-alert-line);background:var(--vn-alert-bg);border-radius:12px;padding:14px 17px;color:var(--vn-alert)}
+.risk-guide-action p{margin-top:5px}.portal-risk-guide .practice{padding:16px 0 0;color:var(--vn-body)}
+.portal-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;margin:8px 0;border:1px solid var(--vn-line);border-radius:14px;background:var(--vn-wash);color:var(--vn-body);font-size:14px}
 .portal-progress-row>span:first-child{display:flex;gap:10px;align-items:center}.portal-progress-row svg{width:34px;height:34px;flex-shrink:0}
-.st-key-patient_portal [data-baseweb="progress-bar"]>div>div{background:#e8d8e7!important}
-.st-key-patient_portal [data-baseweb="progress-bar"]>div>div>div{background:linear-gradient(90deg,#5b42ac,#8558bc)!important}
+.st-key-patient_portal [data-baseweb="progress-bar"]>div>div{background:var(--vn-line)!important}
+.st-key-patient_portal [data-baseweb="progress-bar"]>div>div>div{background:var(--vn-action)!important}
 @media(max-width:768px){
  .portal-top .portal-painted{width:65px;height:83px}.portal-kicker{font-size:9px;letter-spacing:1px}
  .st-key-patient_portal .portal-tile{height:auto;min-height:174px;padding:18px 16px;display:block}
@@ -164,7 +158,7 @@
 .st-key-patient_portal .portal-tile-heading [data-testid="stHeadingWithActionElements"]{min-width:0;flex:1}
 .st-key-patient_portal .portal-artwork{width:56px;height:62px;flex:0 0 56px;align-self:center;float:none;margin:0}
 .st-key-patient_portal .portal-artwork::before{width:58px;height:58px}
-.st-key-patient_portal .portal-artwork .portal-painted{width:56px;height:62px;float:none;margin:0;filter:drop-shadow(0 3px 3px #72395616)}
+.st-key-patient_portal .portal-artwork .portal-painted{width:56px;height:62px;float:none;margin:0;filter:drop-shadow(0 3px 3px var(--vn-shade))}
 .st-key-patient_portal .portal-tile p{margin:0!important;padding:0!important;clear:none;min-height:0;font-size:14px;line-height:1.55}
 .st-key-patient_portal ol.guide-path li{padding:10px 9px;gap:7px;font-size:12px;min-width:0}
 @media(max-width:768px){
@@ -193,20 +187,20 @@
 .st-key-patient_dashboard [data-testid="stSelectbox"]{margin-bottom:0!important}
 .st-key-patient_dashboard [data-testid="stSelectbox"] label{justify-content:flex-start!important;min-height:0;margin-bottom:4px!important}
 .st-key-patient_dashboard [data-testid="stSelectbox"] label p{text-align:left!important;font-size:12px!important}
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{height:46px!important;min-height:46px!important;border-radius:13px!important;box-shadow:0 3px 10px #45357c09!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{height:46px!important;min-height:46px!important;border-radius:13px!important;box-shadow:0 3px 10px var(--vn-shade)!important}
 .st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{min-height:42px!important;padding:2px 12px!important;border-radius:12px!important}
 /* Streamlit mounts the options outside the selector, in a body-level portal. */
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{background:#ede9ff!important;border-color:#b9aee3!important}
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{background:#ede9ff!important}
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] div{color:#382b70!important}
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] svg{color:#5c40ae!important}
-.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within{border-color:#5c40ae!important;box-shadow:0 0 0 3px #5c40ae24!important}
-body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"]{background:#faf5fd!important;color:#382b70!important;border:1px solid #d6bee3;border-radius:12px;box-shadow:0 8px 24px #56316f1c}
-body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]{background:transparent!important;color:#382b70!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{background:var(--vn-soft)!important;border-color:var(--vn-stroke)!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{background:var(--vn-soft)!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] div{color:var(--vn-deep)!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] svg{color:var(--vn-accent)!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within{border-color:var(--vn-accent)!important;box-shadow:0 0 0 3px var(--vn-glow)!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"]{background:var(--vn-wash)!important;color:var(--vn-deep)!important;border:1px solid var(--vn-stroke);border-radius:12px;box-shadow:0 8px 24px var(--vn-shade)}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]{background:transparent!important;color:var(--vn-deep)!important}
 body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"] div{background:transparent!important;color:inherit!important}
-body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover{background:#e5dfff!important}
-body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"]{background:#5c40ae!important;color:#fff!important;font-weight:600}
-.st-key-patient_dashboard .portal-progress-strip{padding:5px 10px;margin:0;font-size:11px;border-radius:10px;background:#eeedfc;gap:6px 12px}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover{background:var(--vn-tint)!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"]{background:var(--vn-accent)!important;color:var(--vn-paper)!important;font-weight:600}
+.st-key-patient_dashboard .portal-progress-strip{padding:5px 10px;margin:0;font-size:11px;border-radius:10px;background:var(--vn-soft);gap:6px 12px}
 .st-key-patient_dashboard .portal-progress-strip svg{width:19px;height:19px}
 .st-key-patient_dashboard .portal-tile{min-height:144px;padding:15px;gap:10px;border-radius:17px}
 .st-key-patient_dashboard .portal-tile-heading{min-height:48px;gap:9px}
@@ -217,12 +211,12 @@ body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [rol
 .st-key-patient_dashboard .portal-tile p{font-size:13px;line-height:1.5}
 .st-key-patient_dashboard div.stButton>button{min-height:44px!important;padding:8px 12px!important;border-radius:11px!important}
 .st-key-patient_dashboard div.stButton>button p{font-size:13px!important}
-.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:first-child{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#594798!important;padding:4px 6px!important}
-.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button p{color:#594798!important;text-decoration:underline;text-underline-offset:3px;font-size:12px!important}
-.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:hover{background:#ece8ff!important;transform:none}
-.st-key-portal_dashboard_footer{padding-top:12px;margin-top:2px;border-top:1px solid #e7d9e6}
-.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button:first-child{background:#fbfaff!important;color:#594798!important;border-color:#d4c9ea!important;box-shadow:none!important}
-.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button p{color:#594798!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:first-child{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--vn-deep)!important;padding:4px 6px!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button p{color:var(--vn-deep)!important;text-decoration:underline;text-underline-offset:3px;font-size:12px!important}
+.st-key-patient_dashboard .st-key-portal_other_activities div.stButton>button:hover{background:var(--vn-soft)!important;transform:none}
+.st-key-portal_dashboard_footer{padding-top:12px;margin-top:2px;border-top:1px solid var(--vn-line)}
+.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button:first-child{background:var(--vn-wash)!important;color:var(--vn-deep)!important;border-color:var(--vn-line)!important;box-shadow:none!important}
+.st-key-patient_dashboard .st-key-portal_dashboard_footer div.stButton>button p{color:var(--vn-deep)!important}
 .st-key-portal_dashboard_footer [data-testid="stToggle"] label p{font-size:11px!important}
 .st-key-patient_dashboard [data-testid="stCaptionContainer"] p{font-size:11px;line-height:1.4;margin:2px 0 0!important}
 @media(max-width:768px){
@@ -249,36 +243,35 @@ body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [rol
 /* Nia uses the same centered, vertical layout on phones and desktops. */
 .st-key-patient_portal:has(.st-key-nia_consultation) {
   max-width:780px;padding:12px;border-radius:30px;
-  background:linear-gradient(160deg,#fbfaff,#f8f7ff 70%,#f1eeff)
-}
+  background:var(--vn-page)}
 .st-key-nia_consultation [data-testid="stCaptionContainer"] {text-align:center;padding:0 14px 8px}
-.st-key-nia_consultation [data-testid="stCaptionContainer"] p {font-size:12px;line-height:1.5;color:#5a5578!important}
+.st-key-nia_consultation [data-testid="stCaptionContainer"] p {font-size:12px;line-height:1.5;color:var(--vn-muted)!important}
 .st-key-nia_consultation [data-testid="stExpander"] {margin:0 8px 10px}
-.st-key-nia_consultation [data-testid="stText"] {white-space:pre-wrap;overflow-wrap:anywhere;color:#39345b!important}
+.st-key-nia_consultation [data-testid="stText"] {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--vn-ink)!important}
 [data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts))>div:has(>[role="dialog"]) {
   padding:0!important;align-items:center!important;backdrop-filter:blur(5px)
 }
 [data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"] {
-  background:#fefeff!important;color:#2d2555!important;max-width:min(620px,calc(100vw - 22px))!important;
-  box-shadow:0 20px 66px #2c183445;border:1px solid #f1e1f0;border-radius:26px!important;
+  background:var(--vn-paper)!important;color:var(--vn-ink)!important;max-width:min(620px,calc(100vw - 22px))!important;
+  box-shadow:0 20px 66px var(--vn-overlay);border:1px solid var(--vn-soft);border-radius:26px!important;
   min-width:0!important;margin:10px!important;max-height:calc(100dvh - 24px);
   display:flex;flex-direction:column;overflow:hidden
 }
-[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"]>div:first-child {padding:15px 20px 6px!important;color:#393267!important;flex:none}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"]>div:first-child {padding:15px 20px 6px!important;color:var(--vn-ink)!important;flex:none}
 [data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"]>div:nth-child(2) {
   padding:6px clamp(12px,3vw,20px) 16px!important;min-height:0;overflow:auto;overscroll-behavior:contain
 }
-[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) button[aria-label="Close"] {color:#393267!important;top:20px!important}
-:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stMarkdownContainer"] p {color:#393267!important}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) button[aria-label="Close"] {color:var(--vn-ink)!important;top:20px!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stMarkdownContainer"] p {color:var(--vn-ink)!important}
 :is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stLinkButton"] a {
-  min-height:44px!important;background:#edf8f1!important;border:1px solid #b6dbca!important;border-radius:13px!important
+  min-height:44px!important;background:var(--vn-soft)!important;border:1px solid var(--vn-stroke)!important;border-radius:13px!important
 }
-:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stLinkButton"] :is(a,span,p) {color:#205940!important}
-:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stCaptionContainer"] p {color:#565074!important;line-height:1.5}
-.st-key-nia_answer [data-testid="stAlert"] {background:#ffeaf0!important;border-radius:14px}
-.st-key-nia_answer [data-testid="stAlert"] p {color:#8b203e!important}
-.st-key-nia_answer .st-key-nia_again button {background:#5c40ae!important;min-height:46px!important;height:auto!important;padding:10px 12px!important;border-radius:14px!important}
-.st-key-nia_answer .st-key-nia_again button [data-testid="stMarkdownContainer"] p {color:#fff!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stLinkButton"] :is(a,span,p) {color:var(--vn-deep)!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stCaptionContainer"] p {color:var(--vn-muted)!important;line-height:1.5}
+.st-key-nia_answer [data-testid="stAlert"] {background:var(--vn-alert-bg)!important;border-radius:14px}
+.st-key-nia_answer [data-testid="stAlert"] p {color:var(--vn-alert)!important}
+.st-key-nia_answer .st-key-nia_again button {background:var(--vn-accent)!important;min-height:46px!important;height:auto!important;padding:10px 12px!important;border-radius:14px!important}
+.st-key-nia_answer .st-key-nia_again button [data-testid="stMarkdownContainer"] p {color:var(--vn-paper)!important}
 @media(max-width:550px){
  .st-key-patient_portal:has(.st-key-nia_consultation){padding:7px;border-radius:24px}
  .block-container:has(.st-key-nia_consultation){padding:8px!important}

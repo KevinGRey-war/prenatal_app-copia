@@ -17,16 +17,16 @@ from learning_metrics import game_accuracy, game_risk, show_game_risk
 def icon(kind):
     """Small code-native illustrations, matching the soft outlined game icons."""
     drawings = {
-        'learn': '<path d="M35 57c0-9-11-14-11-28a24 24 0 0 1 48 0c0 14-11 19-11 28Z" fill="#ffe69c"/><path d="M37 63h22m-21 7h20m-16 7h12M48 8V2M15 19l-6-4m71 4 7-4M13 41H5m78 0h8"/><path d="m40 34 8 9 9-10m-9 10v15"/>',
-        'play': '<path d="M25 28c-8 1-13 12-17 34-3 16 9 22 20 6l8-9h24l8 9c11 16 23 10 20-6-4-22-9-33-17-34-14-5-33-5-46 0Z" fill="#fff7fb"/><path d="M28 35v22m-11-11h22"/><circle cx="66" cy="39" r="5" fill="#bd87da"/><circle cx="76" cy="50" r="5" fill="#e9b764"/><path d="M44 34h9"/>',
-        'help': '<path d="M17 81c0-22 14-31 31-31s31 9 31 31" fill="#e2d1f4"/><ellipse cx="48" cy="34" rx="20" ry="24" fill="#f8d2b6"/><path d="M28 33c-5-27 28-40 41-10l-4 12-6-16c-8 10-18 10-31 14Z" fill="#5d3c54"/><path d="M21 40V30a27 27 0 0 1 54 0v17H64"/><path d="M41 42q7 7 14 0"/><circle cx="40" cy="32" r="1.6"/><circle cx="56" cy="32" r="1.6"/>',
-        'calendar': '<rect x="17" y="21" width="63" height="61" rx="12" fill="#fff7fb"/><path d="M17 40h63M33 12v18m30-18v18"/><path d="m31 60 11 10 23-22" stroke="#5f9680" stroke-width="6"/>',
-        'record': '<rect x="22" y="16" width="52" height="68" rx="10" fill="#fff8ed"/><rect x="35" y="9" width="27" height="15" rx="6" fill="#d8b5d5"/><path d="M34 39h28M34 51h28M34 63h19"/>',
-        'care': '<rect x="14" y="30" width="69" height="51" rx="14" fill="#e9bcce"/><path d="M34 30V19h29v11"/><circle cx="48" cy="55" r="17" fill="#fffafc"/><path d="M48 45v20M38 55h20" stroke="#ba658a" stroke-width="6"/>',
-        'support': '<circle cx="32" cy="29" r="15" fill="#eac6a7"/><circle cx="65" cy="32" r="14" fill="#f4d5ba"/><path d="M8 80V65c0-23 48-23 48 0v15" fill="#d6b4db"/><path d="M48 80V65c0-20 40-20 40 0v15" fill="#aad4c3"/>',
-        'message': '<path d="M13 16h70v49H44L25 80V65H13Z" fill="#d8eee7"/><path d="M25 31h44M25 43h34M25 55h23"/>',
+        'learn': '<path d="M35 57c0-9-11-14-11-28a24 24 0 0 1 48 0c0 14-11 19-11 28Z" fill="var(--vn-tint)"/><path d="M37 63h22m-21 7h20m-16 7h12M48 8V2M15 19l-6-4m71 4 7-4M13 41H5m78 0h8"/><path d="m40 34 8 9 9-10m-9 10v15"/>',
+        'play': '<path d="M25 28c-8 1-13 12-17 34-3 16 9 22 20 6l8-9h24l8 9c11 16 23 10 20-6-4-22-9-33-17-34-14-5-33-5-46 0Z" fill="var(--vn-wash)"/><path d="M28 35v22m-11-11h22"/><circle cx="66" cy="39" r="5" fill="var(--vn-mark)"/><circle cx="76" cy="50" r="5" fill="var(--vn-bright)"/><path d="M44 34h9"/>',
+        'help': '<path d="M17 81c0-22 14-31 31-31s31 9 31 31" fill="var(--vn-tint)"/><ellipse cx="48" cy="34" rx="20" ry="24" fill="#f8d2b6"/><path d="M28 33c-5-27 28-40 41-10l-4 12-6-16c-8 10-18 10-31 14Z" fill="#5d3c54"/><path d="M21 40V30a27 27 0 0 1 54 0v17H64"/><path d="M41 42q7 7 14 0"/><circle cx="40" cy="32" r="1.6"/><circle cx="56" cy="32" r="1.6"/>',
+        'calendar': '<rect x="17" y="21" width="63" height="61" rx="12" fill="var(--vn-wash)"/><path d="M17 40h63M33 12v18m30-18v18"/><path d="m31 60 11 10 23-22" stroke="var(--vn-accent)" stroke-width="6"/>',
+        'record': '<rect x="22" y="16" width="52" height="68" rx="10" fill="var(--vn-paper)"/><rect x="35" y="9" width="27" height="15" rx="6" fill="var(--vn-tint)"/><path d="M34 39h28M34 51h28M34 63h19"/>',
+        'care': '<rect x="14" y="30" width="69" height="51" rx="14" fill="var(--vn-tint)"/><path d="M34 30V19h29v11"/><circle cx="48" cy="55" r="17" fill="var(--vn-wash)"/><path d="M48 45v20M38 55h20" stroke="var(--vn-bright)" stroke-width="6"/>',
+        'support': '<circle cx="32" cy="29" r="15" fill="#eac6a7"/><circle cx="65" cy="32" r="14" fill="#f4d5ba"/><path d="M8 80V65c0-23 48-23 48 0v15" fill="var(--vn-mark)"/><path d="M48 80V65c0-20 40-20 40 0v15" fill="var(--vn-tint)"/>',
+        'message': '<path d="M13 16h70v49H44L25 80V65H13Z" fill="var(--vn-soft)"/><path d="M25 31h44M25 43h34M25 55h23"/>',
     }
-    return '<svg viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke="#735366" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+drawings.get(kind, drawings['learn'])+'</g></svg>'
+    return '<svg viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke="var(--vn-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+drawings.get(kind, drawings['learn'])+'</g></svg>'
 
 
 def route(phase):

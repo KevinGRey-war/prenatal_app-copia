@@ -4,12 +4,11 @@ import streamlit as st
 
 def apply_responsive_layout():
     st.markdown("""<style>
-    /* Keep the original palette and controls; adapt spacing and text to screens. */
+    /* Adapt spacing and text to screens. Colours live in prenatal_theme. */
     .stApp {overflow-x:hidden}
     .block-container {width:100%;min-width:0}
     [data-testid="stColumn"] {min-width:0}
     [data-testid="stButton"] button {white-space:normal;overflow-wrap:anywhere}
-    .st-key-abrir_panel_admin button p {color:white!important}
     [data-testid="stSelectbox"] [data-baseweb="select"] {max-width:100%}
     .question-title,.screen-title,.brand-title {overflow-wrap:break-word}
     .stRadio div[role="radiogroup"] > label {box-sizing:border-box;max-width:100%}

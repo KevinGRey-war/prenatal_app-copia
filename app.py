@@ -1082,8 +1082,8 @@ elif st.session_state.fase == "test":
     /* Keep the patient's choice distinct from the correct/incorrect row color. */
     .stRadio [data-baseweb="radio"] > div:first-child {
         width:20px!important;height:20px!important;min-width:20px;
-        box-sizing:border-box;border:2px solid #A494B2!important;
-        background:#FFFFFF!important;border-radius:50%;opacity:1!important;
+        box-sizing:border-box;border:2px solid var(--vn-mark)!important;
+        background:var(--vn-paper)!important;border-radius:50%;opacity:1!important;
         display:flex;align-items:center;justify-content:center;
     }
     .stRadio [data-baseweb="radio"] > div:first-child > div {
@@ -1092,13 +1092,13 @@ elif st.session_state.fase == "test":
     }
     .stRadio [data-baseweb="radio"]:has(input:checked) {opacity:1!important}
     .stRadio [data-baseweb="radio"]:has(input:checked) > div:first-child {
-        border-color:#783A9B!important;box-shadow:0 0 0 3px #EADAF3;
+        border-color:var(--vn-accent)!important;box-shadow:0 0 0 3px var(--vn-tint);
     }
     .stRadio [data-baseweb="radio"]:has(input:checked) > div:first-child > div {
-        background:#783A9B!important;opacity:1!important;
+        background:var(--vn-accent)!important;opacity:1!important;
     }
     .stRadio [data-baseweb="radio"]:has(input:focus-visible) > div:first-child {
-        outline:2px solid #783A9B;outline-offset:4px;
+        outline:2px solid var(--vn-accent);outline-offset:4px;
     }
     </style>''', unsafe_allow_html=True)
 
@@ -1172,10 +1172,10 @@ elif st.session_state.fase == "test":
             if not st.session_state.correcto:
                 regla_error = f"""
                 .stRadio div[role="radiogroup"] > label:nth-child({indice_seleccionado}){{
-                    background:#FFF0F0 !important;
-                    border-color:#DC2626 !important;
-                    color:#8A1F1F !important;
-                    box-shadow:0 0 0 3px rgba(220,38,38,0.12) !important;
+                    background:var(--vn-alert-bg) !important;
+                    border-color:var(--vn-alert-line) !important;
+                    color:var(--vn-alert) !important;
+                    box-shadow:0 0 0 3px var(--vn-alert-bg) !important;
                     opacity:1 !important;
                 }}
                 """
@@ -1184,21 +1184,21 @@ elif st.session_state.fase == "test":
 
             <style>
             .stRadio div[role="radiogroup"] > label:nth-child({indice_correcto}){{
-                background:#FFF7D6 !important;
-                border-color:#C9A227 !important;
-                color:#6B4F00 !important;
-                box-shadow:0 0 0 3px rgba(201,162,39,0.14) !important;
+                background:var(--vn-good-bg) !important;
+                border-color:var(--vn-good-line) !important;
+                color:var(--vn-good) !important;
+                box-shadow:0 0 0 3px var(--vn-good-bg) !important;
                 opacity:1 !important;
             }}
 
             .stRadio div[role="radiogroup"] > label:nth-child({indice_correcto}) p{{
-                color:#6B4F00 !important;
+                color:var(--vn-good) !important;
             }}
 
             {regla_error}
 
             .stRadio div[role="radiogroup"] > label:nth-child({indice_seleccionado}) p{{
-                color:{'#6B4F00' if st.session_state.correcto else '#8A1F1F'} !important;
+                color:{'var(--vn-good)' if st.session_state.correcto else 'var(--vn-alert)'} !important;
             }}
             </style>
 

@@ -1,44 +1,77 @@
-"""Colour layer shared by the welcome screen, questionnaire and patient hub."""
+"""One palette for the Streamlit pages and the isolated component documents."""
+from pathlib import Path
+
 import streamlit as st
+
+PALETTE = Path(__file__).with_name("vida_palette.css").read_text(encoding="utf-8")
 
 
 def apply_theme():
-    st.markdown("""
-    <style>
+    st.markdown("<style>" + PALETTE + """
     :root {
-        --ink:#2c284f;
-        --muted:#615c78;
-        --accent:#5740ab;
-        --action:linear-gradient(115deg,#5141a6,#7644a5);
-        --soft:#f0ebff;
-        --line:#ded9f0;
-        /* Legacy palette names used by the original questionnaire. */
-        --pink:var(--accent);
-        --pink-soft:var(--soft);
+        --ink:var(--vn-ink);
+        --muted:var(--vn-muted);
+        --line:var(--vn-line);
+        --pink:var(--vn-accent);
+        --pink-soft:var(--vn-soft);
+        --violet:var(--vn-accent);
+        --teal:var(--vn-bright);
+        --shadow:0 14px 36px var(--vn-shade);
     }
+    .stApp {background:var(--vn-page)}
+    .brand-title,.screen-title,.question-title {color:var(--vn-ink)!important}
+    .brand-subtitle {color:var(--vn-accent)!important}
+    .admin-access-copy,.side-card,.quiz-side,.question-card,.ranking-row,[data-testid="stMetric"] {
+        background:var(--vn-glass);
+        border-color:var(--vn-line);
+        box-shadow:0 6px 20px var(--vn-shade);
+    }
+    .quiz-instruction {background:var(--vn-soft);color:var(--vn-deep);border-color:var(--vn-line)}
     div.stButton > button {
-        background:var(--action)!important;
-        box-shadow:0 8px 22px #5033a634;
+        background:var(--vn-action)!important;
+        box-shadow:0 6px 18px var(--vn-glow);
     }
-    div.stButton > button:hover {box-shadow:0 10px 26px #5033a645}
+    /* The help tooltip can add a wrapper around the professional access button. */
+    .st-key-abrir_panel_admin div.stButton button {
+        background:var(--vn-soft)!important;
+        color:var(--vn-deep)!important;
+        border:1px solid var(--vn-stroke)!important;
+        box-shadow:0 5px 14px var(--vn-shade)!important;
+    }
+    .st-key-abrir_panel_admin div.stButton button :is(p,span) {color:var(--vn-deep)!important}
+    .st-key-abrir_panel_admin div.stButton button:hover {background:var(--vn-tint)!important}
+    [data-testid="stCaptionContainer"] {opacity:1!important;color:var(--vn-muted)!important}
+    div.stButton > button:hover:not(:disabled) {background:var(--vn-hover)!important}
+    div.stButton > button:disabled {
+        color:var(--vn-muted)!important;background:var(--vn-line)!important;
+        box-shadow:none!important;opacity:1;
+    }
+    div.stButton > button:disabled p {color:var(--vn-muted)!important}
     div[data-baseweb="input"],div[data-baseweb="select"] {
-        background:linear-gradient(#fff,#fbfaff)!important;
+        background:var(--vn-paper)!important;
         border-color:var(--line)!important;
     }
-    div[data-baseweb="select"]:hover {border-color:#b8a6e8!important;box-shadow:0 8px 24px #5033a619!important}
+    div[data-baseweb="select"]:hover {border-color:var(--vn-stroke)!important;box-shadow:var(--shadow)!important}
     div[data-baseweb="input"]:focus-within,div[data-baseweb="select"]:focus-within {
-        border-color:var(--accent)!important;
-        box-shadow:0 0 0 4px #5c40ae20,0 8px 24px #5033a619!important;
+        border-color:var(--vn-accent)!important;
+        box-shadow:0 0 0 4px var(--vn-glow)!important;
     }
-    div[data-testid="stTextInput"] input::placeholder {color:#756e87!important}
+    div[data-testid="stTextInput"] input::placeholder {color:var(--vn-muted)!important}
+    .stRadio div[role="radiogroup"] > label {border-color:var(--vn-line)}
     .stRadio div[role="radiogroup"] > label:hover,
     .stRadio div[role="radiogroup"] > label:has(input:checked) {
-        background:var(--soft);
-        box-shadow:0 0 0 3px #5c40ae20;
+        background:var(--vn-soft);
+        border-color:var(--vn-accent);
+        box-shadow:0 0 0 3px var(--vn-glow);
     }
-    [data-testid="stExpander"] summary {background:#edeaff!important;color:var(--ink)!important}
-    [data-testid="stExpander"] summary:hover {background:#dfdafa!important}
+    .success-box {color:var(--vn-good);border-color:var(--vn-good-line);background:var(--vn-good-bg)}
+    .error-box {color:var(--vn-alert);border-color:var(--vn-alert-line);background:var(--vn-alert-bg)}
+    [data-testid="stExpander"] summary {background:var(--vn-soft)!important;color:var(--ink)!important}
+    [data-testid="stExpander"] summary:hover {background:var(--vn-tint)!important}
     [data-testid="stExpander"] summary :is(p,span,svg) {color:var(--ink)!important}
     [data-testid="stExpander"] summary svg {fill:currentColor!important}
+    [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {
+        background:var(--vn-soft)!important;color:var(--vn-deep)!important;
+    }
     </style>
     """, unsafe_allow_html=True)

@@ -37,9 +37,9 @@ def show_game_risk(percentage):
     import streamlit as st
     label = game_risk(percentage)
     message = f'**Tu nivel de riesgo educativo en el juego: {label.lower()}.**'
-    ink, background = ('#53376b', '#f5edf9') if percentage is None else (
-        ('#812438', '#fff0f2') if percentage < 70 else
-        ('#634400', '#fff5d8') if percentage < 90 else ('#24583e', '#edf8f1'))
+    ink, background = ('var(--vn-deep)', 'var(--vn-soft)') if percentage is None else (
+        ('var(--vn-alert)', 'var(--vn-alert-bg)') if percentage < 70 else
+        ('var(--vn-caution)', 'var(--vn-caution-bg)') if percentage < 90 else ('var(--vn-good)', 'var(--vn-good-bg)'))
     st.markdown(f'''<style>
     .st-key-patient_game_risk [data-testid="stAlert"] {{background:{background}!important;border:1px solid {ink};border-radius:14px;}}
     .st-key-patient_game_risk [data-testid="stAlert"] * {{color:{ink}!important;}}

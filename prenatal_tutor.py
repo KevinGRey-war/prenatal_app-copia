@@ -7,6 +7,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 from voice_feedback import clip_path
+from prenatal_theme import PALETTE
 
 
 def _spoken_card(card):
@@ -30,7 +31,7 @@ def consultation_input(stage_index, stage_label, *, reply=None):
             token='nia-voice-' + st.session_state.nia_response_id,
             voiceReply=dict(question=st.session_state.portal_chat[-2]['text'],
                             urgent=bool(reply.get('urgent'))),
-            advice=True, key='nia_search', default=None,
+            palette=PALETTE, advice=True, key='nia_search', default=None,
         )
     featured = [
         ['primer-control', 'ecografia', 'nauseas'],
@@ -42,7 +43,7 @@ def consultation_input(stage_index, stage_label, *, reply=None):
     return _tutor_component()(
         cards=[_spoken_card(INTRO)], token='nia-home-v4-' + str(stage_index),
         discovery=dict(suggestion_data(), featured=featured, stage=stage_label),
-        advice=True, key='nia_search', default=None,
+        palette=PALETTE, advice=True, key='nia_search', default=None,
     )
 
 
@@ -60,14 +61,14 @@ def show_tutor(cards, context, compact=False, overlay=False, guided=False, advic
     if overlay:
         st.markdown('''<style>
         .st-key-animated_review_overlay {position:fixed!important;inset:0;z-index:999990;
-        background:rgba(43,26,48,.62);backdrop-filter:blur(7px);overflow:auto;
+        background:var(--vn-overlay);backdrop-filter:blur(7px);overflow:auto;
         padding:clamp(12px,4vh,40px) max(12px,calc((100vw - 1050px)/2));}
-        .st-key-animated_review_overlay iframe {border-radius:28px;box-shadow:0 24px 80px #23142655;}
+        .st-key-animated_review_overlay iframe {border-radius:28px;box-shadow:0 24px 80px var(--vn-overlay);}
         </style>''', unsafe_allow_html=True)
         with st.container(key='animated_review_overlay'):
-            result = component(cards=payload, token=token, compact=False, key='tutor_' + token, default=None)
+            result = component(palette=PALETTE, cards=payload, token=token, compact=False, key='tutor_' + token, default=None)
     else:
-        result = component(cards=payload, token=token, compact=compact, guided=guided, advice=advice, key='tutor_' + token, default=None)
+        result = component(palette=PALETTE, cards=payload, token=token, compact=compact, guided=guided, advice=advice, key='tutor_' + token, default=None)
     ready = isinstance(result, dict) and result.get('token') == token and result.get('completed') == len(cards)
     if overlay and ready:
         st.session_state[completed_key] = True

@@ -5,6 +5,7 @@ import uuid
 
 import streamlit as st
 import streamlit.components.v1 as components
+from prenatal_theme import PALETTE
 
 ROOT = Path(__file__).parent / "gestation_game"
 
@@ -133,7 +134,7 @@ def show_game(database_path=None, participant=None, *, stage_name):
         st.session_state.nutrition_session = uuid.uuid4().hex
     # A stable component key preserves playback and the board across reruns.
     game = components.declare_component("gestation_nutrition", path=str(ROOT))
-    result = game(stages=stages, session=st.session_state.nutrition_session, sources=SOURCES,
+    result = game(palette=PALETTE, stages=stages, session=st.session_state.nutrition_session, sources=SOURCES,
          metric_guide=GAME_METRIC_GUIDE,
          artwork=artwork_payload(),
          key="gestation_nutrition_" + st.session_state.nutrition_session, default=None)

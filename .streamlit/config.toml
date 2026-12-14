@@ -1,0 +1,10 @@
+# Native widgets and charts match vida_palette.css.
+[theme]
+base = "light"
+primaryColor = "#5b3baa"
+backgroundColor = "#faf8ff"
+secondaryBackgroundColor = "#f0ebff"
+textColor = "#2d244a"
+linkColor = "#5b3baa"
+borderColor = "#ded6f1"
+chartCategoricalColors = ["#5b3baa", "#9174ce", "#432782", "#bcaee0", "#7445b4"]

@@ -1,0 +1,37 @@
+/* Vida Nueva · shared by Streamlit and its isolated activity frames. */
+:root {
+  color-scheme: light;
+  --vn-ink: #2d244a;
+  --vn-body: #463b64;
+  --vn-muted: #635a79;
+  --vn-accent: #5b3baa;
+  --vn-deep: #432782;
+  --vn-bright: #7445b4;
+  --vn-mark: #9174ce;
+  --vn-stroke: #bcaee0;
+  --vn-line: #ded6f1;
+  --vn-tint: #e5dbff;
+  --vn-soft: #f0ebff;
+  --vn-wash: #faf8ff;
+  --vn-paper: #ffffff;
+  --vn-overlay: #2d244a66;
+  --vn-glass: #ffffffed;
+  --vn-glow: #5b3baa26;
+  --vn-shade: #3e23791a;
+  --vn-action: linear-gradient(115deg, var(--vn-accent), var(--vn-bright));
+  --vn-hover: linear-gradient(115deg, var(--vn-deep), var(--vn-accent));
+  --vn-page: linear-gradient(150deg, var(--vn-wash), var(--vn-soft));
+  --vn-card: linear-gradient(135deg, var(--vn-paper), var(--vn-soft));
+  --vn-scene: radial-gradient(ellipse at 50% 64%, var(--vn-paper), transparent 65%),
+              linear-gradient(115deg, var(--vn-tint), var(--vn-soft) 52%, var(--vn-tint));
+
+  /* Reserve these for the meaning of a result or an urgent warning. */
+  --vn-good: #245b46;
+  --vn-good-line: #80b39e;
+  --vn-good-bg: #edf8f3;
+  --vn-alert: #942846;
+  --vn-alert-line: #c67390;
+  --vn-alert-bg: #fff0f4;
+  --vn-caution: #735118;
+  --vn-caution-bg: #fff6e2;
+}

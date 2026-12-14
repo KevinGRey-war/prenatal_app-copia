@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from prenatal_theme import PALETTE
 from admin_auth import (
     clave_administrativa_valida,
     obtener_clave_administrativa,
@@ -40,123 +41,112 @@ st.set_page_config(
 )
 
 st.markdown(
-    """
-    <style>
-    :root {
-        --ink: #24324B;
-        --muted: #697386;
-        --pink: #EC4899;
-        --gold: #C9A227;
-        --line: #E8DFF0;
-        --admin-red: #C62828;
-        --admin-red-dark: #991B1B;
-        --admin-red-soft: #FFF1F2;
-    }
+    "<style>" + PALETTE + """
     .stApp {
-        background: linear-gradient(135deg, #FFF8FC 0%, #F7FBFF 52%, #F9F5FF 100%);
-        color: var(--ink);
+        background: var(--vn-page);
+        color: var(--vn-ink);
     }
     header, #MainMenu, footer { visibility: hidden; }
     .block-container { max-width: 1220px; padding-top: 1.5rem; }
     .admin-header {
         padding: 24px 28px;
-        border: 1px solid var(--line);
-        border-top: 5px solid var(--admin-red);
+        border: 1px solid var(--vn-line);
+        border-top: 5px solid var(--vn-accent);
         border-radius: 24px;
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 16px 38px rgba(75, 45, 90, 0.10);
+        background: var(--vn-glass);
+        box-shadow: 0 16px 38px var(--vn-shade);
         margin-bottom: 16px;
     }
-    .admin-header h1 { margin: 0; color: var(--ink); font-size: 2rem; }
-    .admin-header p { margin: 8px 0 0; color: var(--muted); font-weight: 600; }
+    .admin-header h1 { margin: 0; color: var(--vn-ink); font-size: 2rem; }
+    .admin-header p { margin: 8px 0 0; color: var(--vn-muted); font-weight: 600; }
     [data-testid="stMetric"] {
-        border: 1px solid var(--line);
+        border: 1px solid var(--vn-line);
         border-radius: 18px;
         padding: 14px 16px;
         background: white;
-        box-shadow: 0 8px 24px rgba(36, 50, 75, 0.06);
+        box-shadow: 0 8px 24px var(--vn-shade);
     }
-    [data-testid="stMetricValue"] { color: var(--pink); }
-    div.stDownloadButton > button, div.stButton > button,
-    div.stFormSubmitButton > button {
+    [data-testid="stMetricValue"] { color: var(--vn-accent); }
+    div.stDownloadButton button, div.stButton button,
+    div.stFormSubmitButton button {
         min-height: 48px;
         border-radius: 14px;
         font-weight: 800;
     }
-    div.stButton > button {
-        background: #FFFFFF !important;
-        color: var(--admin-red-dark) !important;
-        border: 1.5px solid #FCA5A5 !important;
-        box-shadow: 0 5px 15px rgba(153, 27, 27, 0.08);
+    div.stButton button {
+        background: var(--vn-paper) !important;
+        color: var(--vn-deep) !important;
+        border: 1.5px solid var(--vn-stroke) !important;
+        box-shadow: 0 5px 15px var(--vn-shade);
     }
-    div.stButton > button:hover {
-        background: var(--admin-red-soft) !important;
-        color: var(--admin-red-dark) !important;
-        border-color: var(--admin-red) !important;
+    div.stButton button:hover {
+        background: var(--vn-soft) !important;
+        color: var(--vn-deep) !important;
+        border-color: var(--vn-accent) !important;
     }
-    div.stFormSubmitButton > button,
-    div.stDownloadButton > button {
-        background: linear-gradient(135deg, #DC2626, #B91C1C) !important;
-        color: #FFFFFF !important;
+    div.stFormSubmitButton button,
+    div.stDownloadButton button {
+        background: var(--vn-action) !important;
+        color: var(--vn-paper) !important;
         border: 0 !important;
-        box-shadow: 0 9px 22px rgba(185, 28, 28, 0.20);
+        box-shadow: 0 9px 22px var(--vn-glow);
     }
-    div.stFormSubmitButton > button:hover,
-    div.stDownloadButton > button:hover {
-        background: linear-gradient(135deg, #B91C1C, #991B1B) !important;
-        color: #FFFFFF !important;
+    div.stFormSubmitButton button:hover,
+    div.stDownloadButton button:hover {
+        background: var(--vn-hover) !important;
+        color: var(--vn-paper) !important;
     }
     [data-testid="stTextInput"] [data-baseweb="input"] {
-        background: #FFFFFF !important;
-        border: 1.5px solid #FCA5A5 !important;
+        background: var(--vn-paper) !important;
+        border: 1.5px solid var(--vn-stroke) !important;
         border-radius: 13px !important;
     }
     [data-testid="stTextInput"] input {
-        background: #FFFFFF !important;
-        color: var(--ink) !important;
-        -webkit-text-fill-color: var(--ink) !important;
+        background: var(--vn-paper) !important;
+        color: var(--vn-ink) !important;
+        -webkit-text-fill-color: var(--vn-ink) !important;
     }
     [data-testid="stTextInput"] input::placeholder {
-        color: #9CA3AF !important;
-        -webkit-text-fill-color: #9CA3AF !important;
+        color: var(--vn-muted) !important;
+        -webkit-text-fill-color: var(--vn-muted) !important;
     }
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        border-bottom: 1px solid #FECACA;
+        border-bottom: 1px solid var(--vn-line);
     }
     .stTabs [data-baseweb="tab"] {
         min-height: 50px;
         padding: 0 18px;
         border-radius: 13px 13px 0 0;
-        background: var(--admin-red-soft);
-        border: 1px solid #FECACA;
+        background: var(--vn-soft);
+        border: 1px solid var(--vn-line);
         border-bottom: 0;
     }
     .stTabs [data-baseweb="tab"] p {
-        color: var(--admin-red) !important;
+        color: var(--vn-accent) !important;
         font-weight: 800 !important;
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        background: #FFFFFF !important;
-        box-shadow: 0 -5px 16px rgba(185, 28, 28, 0.08);
+        background: var(--vn-paper) !important;
+        box-shadow: 0 -5px 16px var(--vn-shade);
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"] p {
-        color: var(--admin-red-dark) !important;
+        color: var(--vn-deep) !important;
         text-decoration: underline;
-        text-decoration-color: var(--admin-red);
+        text-decoration-color: var(--vn-accent);
         text-decoration-thickness: 3px;
         text-underline-offset: 8px;
     }
     .stTabs [data-baseweb="tab-highlight"] {
         height: 3px;
-        background-color: var(--admin-red) !important;
+        background-color: var(--vn-accent) !important;
     }
     .privacy-note {
         padding: 12px 15px;
-        border-left: 5px solid var(--gold);
+        border-left: 5px solid var(--vn-accent);
         border-radius: 12px;
-        background: #FFF9E8;
-        color: #6B4F00;
+        background: var(--vn-soft);
+        color: var(--vn-deep);
         font-weight: 650;
     }
     </style>

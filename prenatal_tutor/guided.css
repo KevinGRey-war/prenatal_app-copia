@@ -1,6 +1,6 @@
 /* The guide shares Nia's artwork and speech rig with the closing review.
    All overrides are scoped so the quiz, game and closing scene are unchanged. */
-.panel.guided{grid-template-columns:220px minmax(0,1fr);border:1px solid #dfcce4;border-radius:24px;box-shadow:0 8px 28px #67346b0c}
+.panel.guided{grid-template-columns:220px minmax(0,1fr);border:1px solid var(--vn-line);border-radius:24px;box-shadow:0 8px 28px var(--vn-shade)}
 .guided .portrait{min-height:380px;padding:20px 18px 15px}
 .guided .brand{font-size:24px;gap:6px}.guided .brand-mark{width:29px;height:29px}
 .guided .ai-tag{font-size:8px;padding:6px;letter-spacing:.5px}
@@ -12,9 +12,9 @@
 .guided .lesson{padding:26px 30px 23px;min-height:380px}
 .guided h2{font-size:25px;letter-spacing:-.5px;margin:17px 0 13px}
 .guided .lesson-rule{margin-bottom:15px}.guided .quote{display:none}
-.guided .message{background:#f6eff9;border:0;border-left:3px solid #ad7cb9;border-radius:4px 16px 16px 4px;padding:18px 20px;margin-bottom:16px}
-.guided #text{font-size:16px;line-height:1.75;color:#403047}
-.guided #status{font-size:12px;color:#6e577a}
+.guided .message{background:var(--vn-soft);border:0;border-left:3px solid var(--vn-mark);border-radius:4px 16px 16px 4px;padding:18px 20px;margin-bottom:16px}
+.guided #text{font-size:16px;line-height:1.75;color:var(--vn-ink)}
+.guided #status{font-size:12px;color:var(--vn-muted)}
 .guided footer{padding-top:12px}.guided #source{margin-bottom:10px}
 @media(max-width:700px){
  .panel.guided{grid-template-columns:1fr;border-radius:20px}
