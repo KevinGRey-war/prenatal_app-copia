@@ -131,6 +131,26 @@ class PortalFlowTests(unittest.TestCase):
             self.assertEqual(len(self.app.session_state['portal_chat']), 2)
             self.assertEqual(read_events(self.path), [])
 
+    def test_nia_voice_reuses_search_component_once_then_returns_silently(self):
+        event = dict(action='ask', nonce='voice1', voice=True, question='¿Qué es el calostro?')
+        with patch('prenatal_tutor.consultation_input', return_value=event) as widget:
+            self.click('CONSULTAR CON NIA')
+            response = self.app.session_state['nia_response']
+            self.assertEqual(widget.call_args.kwargs['reply'], response)
+            self.assertFalse(response.get('refer'))
+            self.tutor.assert_not_called()
+            self.rebind_after_navigation()
+            self.assertEqual(len(self.app.session_state['portal_chat']), 2)
+            widget.return_value = dict(action='again', nonce='new')
+            self.app.run()
+            self.assertIsNone(widget.call_args.kwargs['reply'])
+            widget.return_value = dict(action='ask', nonce='voice2', voice=True, question='cuéntame el horóscopo')
+            self.app.run()
+            self.assertTrue(widget.call_args.kwargs['reply']['refer'])
+            self.assertEqual(len(self.app.get('link_button')), 3)
+            self.assertEqual(len(self.app.session_state['portal_chat']), 4)
+            self.assertEqual(read_events(self.path), [])
+
     def test_nia_unknown_question_offers_contacts_without_waiting_for_voice(self):
         self.tutor.return_value = False
         event = dict(action='ask', nonce='q1', question='cuéntame el horóscopo')

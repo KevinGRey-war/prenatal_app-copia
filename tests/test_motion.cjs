@@ -35,6 +35,25 @@ motion.speech('Hola');step(1200);assert.equal(avatar.dataset.mouth,'closed','Fal
   const suspended=create(avatar,{...env,AudioContext:SuspendedContext,setTimeout:fn=>{failResume=fn;return 1;},clearTimeout(){}});
   const pending=suspended.connectAudio(audio);failResume();assert.equal(await pending,false);
   assert.equal(avatar.dataset.mouth,'closed','Autoplay suspension cannot leave a talking avatar');
+  let starts=0,ends=0,contexts=0,bufferNode;
+  class MobileContext extends AudioContext{
+    constructor(){super();contexts++;this.state='running';}
+    async decodeAudioData(bytes){assert.equal(bytes.byteLength,3);return {};}
+    createBufferSource(){
+      return bufferNode={connect(){},disconnect(){},start(){},stop(){this.stopped=true;}};
+    }
+  }
+  const mobile=create(avatar,{...env,AudioContext:MobileContext,atob});
+  mobile.prime();mobile.stop();
+  const reply=()=>mobile.playReply('YWJj',()=>{starts++;mobile.playing();},()=>{ends++;mobile.stop();});
+  assert(await reply());step(30);assert.equal(avatar.dataset.speaking,'true');
+  level=128;step(110);assert.equal(avatar.dataset.mouth,'closed');
+  bufferNode.onended();assert.equal(ends,1);
+  mobile.prime();assert(await reply());assert.equal(contexts,1);
+  const staleEnd=bufferNode.onended;
+  mobile.stop();staleEnd();assert(bufferNode.stopped);assert.equal(ends,1);
+  const decoding=reply();mobile.stop();assert.equal(await decoding,false);
+  assert.equal(starts,2);assert.equal(frames.size,0);mobile.dispose();
   for(let stage=0;stage<5;stage++)for(let action=0;action<9;action++){
     const svg=choiceArt(stage,action);assert(svg.includes(`choices-stage-${stage+1}-v1.png`));
     assert(svg.includes(`viewBox="${action%3*512} ${Math.floor(action/3)*1024/3}`));

@@ -29,7 +29,7 @@ const document = {getElementById:node, createElement:element, querySelector:node
 const window = {
   NiaDictation:require('../prenatal_tutor/dictation.js'), webkitSpeechRecognition:Engine,
   addEventListener:listen, navigator:{languages:['en-US','es-EC']},
-  setTimeout(fn){timers.set(++serial,fn);return serial;}, clearTimeout(id){timers.delete(id);}
+  setTimeout(fn,delay){timers.set(++serial,{fn,delay});return serial;}, clearTimeout(id){timers.delete(id);}
 };
 vm.runInNewContext(fs.readFileSync('prenatal_tutor/advice.js','utf8'),
   {document,window,NiaSuggestions:require('../prenatal_tutor/suggestions.js')});
@@ -39,7 +39,11 @@ const tap = () => node('nia-mic').onclick();
 const input = node('nia-query');
 const submit = () => node('nia-form').onsubmit({preventDefault(){}});
 const status = () => node('nia-voice-status').textContent;
-const runTimer = () => [...timers.values()][0]();
+const runTimer = () => {
+  const [id,{fn}] = [...timers].sort((a,b) => a[1].delay-b[1].delay)[0];
+  timers.delete(id);
+  fn();
+};
 init();
 assert.equal(mic, undefined, 'no automatic listening on arrival');
 tap();
@@ -56,10 +60,14 @@ const end = mic.onend;
 end(); end();
 assert.equal(events.length,1);
 assert.equal(events[0].action,'ask');
+assert.equal(events[0].voice,true);
 assert.equal(events[0].id,undefined);
 assert.equal(events[0].question,'¿Cuándo se sienten las pataditas?');
 assert.equal(input.value,'');
-assert(!input.readOnly);
+assert(input.readOnly);
+tap();
+assert.equal(events.length,1);
+init();
 
 tap();
 mic.say('mi guagua ya no patea');
@@ -69,19 +77,15 @@ mic.say('Mi guagua ya no patea.',true);
 mic.onend();
 assert.equal(events[1].question,'Mi guagua ya no patea.');
 
-tap();
-mic.say('ácido');
-mic.onend();
-assert.equal(input.value,'ácido');
-assert.match(status(),/Revisa/);
+init();
+input.value = 'ácido';
 tap();
 mic.say('fólico',true);
 mic.onend();
-assert.equal(input.value,'ácido fólico');
-assert.equal(events.length,2);
-submit();
 assert.equal(events[2].question,'ácido fólico');
+assert.equal(events[2].voice,true);
 
+init();
 input.value = 'borrador';
 for (const reason of ['not-allowed','no-speech','audio-capture','network','language-not-supported']) {
   tap();mic.say('algo');mic.onerror({error:reason});
@@ -92,6 +96,12 @@ for (const reason of ['not-allowed','no-speech','audio-capture','network','langu
 permissionError = true;
 tap();
 assert.match(status(),/Permite/);
+assert(!node('nia-keyboard').hidden);
+node('nia-keyboard').onclick();
+input.value='dictado';input.oninput();
+handlers.pagehide();
+assert.equal(input.value,'borrador');
+assert.equal(timers.size,0);
 permissionError = false;
 for (const cancel of [() => node('nia-cancel').onclick(), () => handlers.keydown({key:'Escape'}),
                       () => {document.hidden = true;handlers.visibilitychange();document.hidden = false;},
@@ -124,13 +134,35 @@ delete window.webkitSpeechRecognition;
 window.SpeechRecognition = Engine;
 init();tap();mic.say('¿Qué es el calostro?',true);runTimer();
 assert.equal(events[4].question,'¿Qué es el calostro?');
+init();tap();mic.say('¿Qué es el calostro?');
+mic.onspeechend();runTimer();assert(mic.stopped);
+mic.onend();runTimer();
+assert.equal(events[5].question,'¿Qué es el calostro?','interim-only mobile result');
+init();tap();mic.say('cuándo');
+mic.onend();mic.say('¿Cuándo tengo mi primer control?',true);
+assert.equal(events[6].question,'¿Cuándo tengo mi primer control?');
+init();tap();
+const phrase = text => Object.assign([{transcript:text}],{isFinal:false});
+mic.onresult({results:[phrase('Cómo'),phrase('Cómo'),phrase('alimentarme')]});
+runTimer();runTimer();
+assert.equal(events[7].question,'Cómo alimentarme');
+init();tap();mic.onend();runTimer();
+assert.equal(events.length,8);
+assert.match(status(),/No escuché/);
 delete window.SpeechRecognition;
 init();tap();
 assert(input.focused);
 assert.match(status(),/teclado/);
 input.value = 'Pregunta dictada con el teclado';
-input.oninput();submit();
-assert.equal(events[5].question, 'Pregunta dictada con el teclado');
-assert.equal(events.length,6);
+input.oninput();runTimer();
+assert.equal(events[8].question, 'Pregunta dictada con el teclado');
+assert.equal(events[8].voice,true);
+init();tap();input.value='Cancelar';input.oninput();node('nia-cancel').onclick();
+assert.equal(timers.size,0);
+input.value='Pregunta escrita';input.oninput();
+assert.equal(timers.size,0,'typing must never start auto-send');
+submit();
+assert.equal(events.length,10);
+assert.equal(events[9].voice,undefined);
 assert.equal(timers.size,0);
 console.log('Dictation and keyboard fallback passed');

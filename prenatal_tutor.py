@@ -21,8 +21,17 @@ def _tutor_component():
     return components.declare_component('prenatal_tutor', path=str(Path(__file__).parent / 'prenatal_tutor'))
 
 
-def consultation_input(stage_index, stage_label):
-    from nia_knowledge import INTRO, suggestion_data
+def consultation_input(stage_index, stage_label, *, reply=None):
+    from nia_knowledge import INTRO, narration_card, suggestion_data
+    # The same keyed iframe keeps the audio context activated by the mic tap.
+    if reply:
+        return _tutor_component()(
+            cards=[_spoken_card(narration_card(reply))],
+            token='nia-voice-' + st.session_state.nia_response_id,
+            voiceReply=dict(question=st.session_state.portal_chat[-2]['text'],
+                            urgent=bool(reply.get('urgent'))),
+            advice=True, key='nia_search', default=None,
+        )
     featured = [
         ['primer-control', 'ecografia', 'nauseas'],
         ['diabetes', 'preeclampsia', 'ejercicio'],
@@ -31,7 +40,7 @@ def consultation_input(stage_index, stage_label):
         ['controles-posparto', 'lactancia', 'dormir-seguro'],
     ][stage_index]
     return _tutor_component()(
-        cards=[_spoken_card(INTRO)], token='nia-home-v3-' + str(stage_index),
+        cards=[_spoken_card(INTRO)], token='nia-home-v4-' + str(stage_index),
         discovery=dict(suggestion_data(), featured=featured, stage=stage_label),
         advice=True, key='nia_search', default=None,
     )

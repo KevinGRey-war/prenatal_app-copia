@@ -23,6 +23,7 @@
   function create(avatar,env=root,gestures=null){
     let frame=0,mode='',text='',position=0,word='',until=0,start=0,nextAt=0,boundaries=false;
     let analyser=null,source=null,context=null,samples=null,audio=null,voiceAt=-Infinity;
+    let primed=null,playId=0;
     const now=()=>env.performance.now();
     function paint(shape='closed',energy=0,voiced=false){
       const talking=shape!=='closed';
@@ -34,10 +35,53 @@
     }
     function rest(){if(frame)env.cancelAnimationFrame(frame);frame=0;mode='';paint();gestures?.rest();}
     function stop(){
+      playId++;
       rest();
+      if(source?.stop){source.onended=null;try{source.stop();}catch(_){}}
       if(source){try{source.disconnect();analyser.disconnect();}catch(_){}}
-      if(context)context.close().catch(()=>{});
+      if(context && context!==primed)context.close().catch(()=>{});
       source=analyser=context=samples=audio=null;
+    }
+    function dispose(){
+      stop();
+      if(primed)primed.close().catch(()=>{});
+      primed=null;
+    }
+    // Called synchronously on the tap, before speech recognition takes the mic.
+    function prime(){
+      const AudioContext=env.AudioContext||env.webkitAudioContext;
+      if(!AudioContext)return;
+      try{
+        if(!primed || primed.state==='closed')primed=new AudioContext();
+        primed.resume().catch(()=>{});
+      }catch(_){primed=null;}
+    }
+    function attach(ctx,node,media){
+      context=ctx;source=node;audio=media;
+      analyser=ctx.createAnalyser();analyser.fftSize=512;
+      samples=new Uint8Array(analyser.fftSize);
+      source.connect(analyser);analyser.connect(ctx.destination);
+    }
+    async function playReply(encoded,started,ended){
+      if(!primed)return false;
+      const id=playId,ctx=primed;
+      let timeout;
+      try{
+        const data=Uint8Array.from(env.atob(encoded),ch=>ch.charCodeAt(0));
+        const result=await Promise.race([
+          Promise.all([ctx.resume(),ctx.decodeAudioData(data.buffer)]),
+          new Promise(resolve=>{timeout=env.setTimeout(()=>resolve(null),2200);})
+        ]);
+        if(id!==playId || !result || ctx.state!=='running')return false;
+        const node=ctx.createBufferSource();
+        node.buffer=result[1];
+        attach(ctx,node,node);
+        node.onended=()=>{if(id===playId)ended();};
+        node.start();
+        started();
+        return true;
+      }catch(_){if(id===playId)stop();return false;}
+      finally{env.clearTimeout(timeout);}
     }
     function setWord(offset){
       position=offset;
@@ -80,10 +124,8 @@
       if(!AudioContext)return false;
       let candidate=null,timeout=0;
       try{
-        candidate=context=new AudioContext();source=context.createMediaElementSource(media);
-        analyser=context.createAnalyser();analyser.fftSize=512;
-        samples=new Uint8Array(analyser.fftSize);source.connect(analyser);analyser.connect(context.destination);
-        audio=media;
+        candidate=context=new AudioContext();
+        attach(candidate,candidate.createMediaElementSource(media),media);
         // A browser can leave resume pending when autoplay is restricted.
         const ready=await Promise.race([candidate.resume().then(()=>true),new Promise(resolve=>{timeout=env.setTimeout(()=>resolve(false),2200);})]);
         if(candidate!==context)return false;
@@ -93,7 +135,7 @@
       finally{env.clearTimeout(timeout);}
     }
     function playing(){if(!audio||!analyser)return;rest();voiceAt=-Infinity;mode='audio';tick();}
-    return {speech,boundary,connectAudio,playing,pause:rest,stop};
+    return {speech,boundary,connectAudio,playing,pause:rest,stop,prime,playReply,dispose};
   }
   const api={phrases,mouthFor,create};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;

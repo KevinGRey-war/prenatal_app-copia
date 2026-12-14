@@ -384,13 +384,18 @@ def show_advice(path):
     from prenatal_tutor import consultation_input
     from nia_knowledge import BY_ID, faq_response
     stage = st.session_state.trimestre
-    event = consultation_input(STAGES.index(stage), LABELS[stage])
+    reply = st.session_state.get('nia_response') if st.session_state.get('nia_voice_open') else None
+    event = consultation_input(STAGES.index(stage), LABELS[stage], reply=reply)
     # A component value can survive reruns. One tap must create only one turn.
     if isinstance(event, dict) and event.get('nonce') and event['nonce'] != st.session_state.get('nia_last_event'):
         st.session_state.nia_last_event = event['nonce']
         action = event.get('action')
         if action == 'menu':
+            st.session_state.pop('nia_voice_open', None)
             route('etapa')
+        elif action == 'again':
+            st.session_state.pop('nia_voice_open', None)
+            st.rerun()
         elif action == 'contacts':
             show_nia_contacts(path)
         elif action == 'ask':
@@ -402,7 +407,12 @@ def show_advice(path):
                 response = faq_response(query, selected['id'] if selected else None)
                 question = selected['title'] if selected and response.get('id') else query
                 save_nia_response(question, response)
+                if event.get('voice') is True:
+                    st.session_state.nia_voice_open = True
+                    st.rerun()
                 show_nia_answer(path, response, 'nia-advice-' + st.session_state.nia_response_id)
+    if reply and reply.get('refer'):
+        show_professional_contacts(path)
     history = st.session_state.get('portal_chat', [])
     if history:
         with st.expander('Mis consultas de esta sesión'):

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false,guided=false,advice=false;
 const gestures=NiaGestures.create($('avatar'));
 const motion=NiaMotion.create($('avatar'),window,gestures);
-let pauseTimer=0;
+let pauseTimer=0,voiceReply=false;
 function post(type,extra={}){parent.postMessage({isStreamlitMessage:true,type,...extra},'*');}
 function resize(){post('streamlit:setFrameHeight',{height:Math.ceil(document.querySelector('.panel').getBoundingClientRect().height)+4});}
 new ResizeObserver(resize).observe(document.querySelector('.panel'));
@@ -16,6 +16,7 @@ function silence(){
 }
 function toggleAdviceVoice(){
   if(busy){silence();return;}
+  if(voiceReply)motion.prime();
   index=0;complete=false;play();
 }
 function sendConsultation(value){
@@ -80,13 +81,14 @@ function play(){
       };active.onerror=()=>{if(own===generation)blocked();};speechSynthesis.speak(active);
     }next();
   }
-  if(card.audio){
+  const started=()=>{if(own===generation){gestures.setIntent(NiaGestures.intentFor(card.text,card));motion.playing();}};
+  function mediaPlayback(){
     const audio=active=new Audio('data:audio/mpeg;base64,'+card.audio);let fellBack=false;
     const fallback=()=>{if(own!==generation||fellBack)return;fellBack=true;
       audio.onplaying=audio.onpause=audio.onwaiting=audio.onended=audio.onerror=null;
       audio.pause();motion.stop();spoken();
     };
-    audio.onplaying=()=>{if(own===generation){gestures.setIntent(NiaGestures.intentFor(card.text,card));motion.playing();}};
+    audio.onplaying=started;
     audio.onpause=audio.onwaiting=()=>{if(own===generation)motion.pause();};
     audio.onended=ended;audio.onerror=fallback;
     motion.connectAudio(audio).then(ready=>{
@@ -94,7 +96,14 @@ function play(){
       if(!ready){fallback();return;}
       audio.play().catch(fallback);
     });
-  }else spoken();resize();
+  }
+  if(!card.audio)spoken();
+  else if(voiceReply){
+    motion.playReply(card.audio,started,ended).then(ok=>{
+      if(!ok && own===generation)mediaPlayback();
+    });
+  }else mediaPlayback();
+  resize();
 }
 $('avatar').onclick=()=>{if(!busy)play();};
 $('retry').onclick=()=>{if(!busy)play();};
@@ -105,9 +114,13 @@ window.addEventListener('message',event=>{if(event.source!==parent||event.data?.
   advice=Boolean(args.advice);
   document.querySelector('.panel').classList.toggle('advice',advice);
   document.querySelector('.panel').classList.toggle('guided',guided);
-  if(advice)window.NiaAdvice?.init(args.discovery,sendConsultation,toggleAdviceVoice,silence);
+  const returning=voiceReply && args.discovery;
+  voiceReply=Boolean(args.voiceReply);
+  if(advice)window.NiaAdvice?.init(args.discovery,sendConsultation,toggleAdviceVoice,silence,motion.prime,args.voiceReply);
   $('mode-label').textContent=advice?'NIA RESPONDE A TU DUDA':guided?'APRENDE CON NIA':'TU REPASO PERSONALIZADO';
-  stop();token=args.token;cards=args.cards;index=0;complete=false;play();
+  stop();token=args.token;cards=args.cards;index=0;complete=false;
+  if(returning){window.NiaAdvice?.playing(false);resize();}
+  else play();
 });
-window.addEventListener('pagehide',()=>{stop();gestures.dispose();});
+window.addEventListener('pagehide',()=>{stop();motion.dispose();gestures.dispose();});
 post('streamlit:componentReady',{apiVersion:1});resize();
