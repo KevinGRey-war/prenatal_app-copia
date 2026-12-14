@@ -18,7 +18,9 @@
   function create(data) {
     const stop = new Set(data.stop);
     const shorthand = word => Object.hasOwn(data.shorthand, word) ? data.shorthand[word] : word;
-    const rules = new Map(Object.entries(data.rewrites));
+    // Static assets can arrive before the Python worker refreshes its catalogue.
+    const rules = new Map(Object.entries(data.rewrites ?? {}));
+    const contextRules = data.contexts ?? [];
     const dictionary = new Set([...data.guards, ...stop]);
     for (const pairs of rules.values()) {
       for (const [pattern, replacement] of pairs) {
@@ -71,7 +73,7 @@
         // A secondary word alone should not dominate a multiword query.
         return 2 * total / (query.length + Math.max(phrase.length, total));
       }
-      const contexts = new Set(data.contexts.filter(rule =>
+      const contexts = new Set(contextRules.filter(rule =>
         rule.required.every(term => query.includes(term)) &&
         query.every(term => rule.required.includes(term) || rule.optional.includes(term))
       ).map(rule => rule.id));

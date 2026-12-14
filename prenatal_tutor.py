@@ -31,7 +31,7 @@ def consultation_input(stage_index, stage_label):
         ['controles-posparto', 'lactancia', 'dormir-seguro'],
     ][stage_index]
     return _tutor_component()(
-        cards=[_spoken_card(INTRO)], token='nia-home-' + str(stage_index),
+        cards=[_spoken_card(INTRO)], token='nia-home-v2-' + str(stage_index),
         discovery=dict(suggestion_data(), featured=featured, stage=stage_label),
         advice=True, key='nia_search', default=None,
     )

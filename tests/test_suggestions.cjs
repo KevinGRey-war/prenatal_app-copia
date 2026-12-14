@@ -1,6 +1,11 @@
 const assert = require('node:assert/strict');
 const catalogue = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 const suggest = require('../prenatal_tutor/suggestions.js').create(catalogue);
+// During a rolling release the component can receive the previous payload.
+const {rewrites, contexts, ...oldPayload} = catalogue;
+const previous = require('../prenatal_tutor/suggestions.js').create(oldPayload);
+assert.equal(previous('ecografía').items[0].id, 'ecografia');
+assert.equal(previous('mi bebé no se mueve').kind, 'urgent');
 const ids = value => suggest(value).items.map(item => item.id);
 assert.deepEqual(ids(''), catalogue.featured);
 for (const phrase of ['preecl', 'q es la preclamsia', 'presion alta en el embarazo']) {

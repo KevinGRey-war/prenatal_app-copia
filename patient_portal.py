@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
-from portal_content import STAGES, LABELS, PERIODS, faq_response, recognition_cards
+from portal_content import STAGES, LABELS, PERIODS, recognition_cards
 from learning_guides import MODULES, guide_cards, warning_cards, warning_catalog
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
 from portal_progress import stage_progress
@@ -382,7 +382,7 @@ def show_nia_contacts(path):
 
 def show_advice(path):
     from prenatal_tutor import consultation_input
-    from nia_knowledge import BY_ID
+    from nia_knowledge import BY_ID, faq_response
     stage = st.session_state.trimestre
     event = consultation_input(STAGES.index(stage), LABELS[stage])
     # A component value can survive reruns. One tap must create only one turn.
