@@ -17,11 +17,34 @@
 
   function create(data) {
     const stop = new Set(data.stop);
-    const norm = text => [...new Set(words(text).filter(w => !stop.has(w)))];
+    const shorthand = word => Object.hasOwn(data.shorthand, word) ? data.shorthand[word] : word;
+    const rules = new Map(Object.entries(data.rewrites));
+    const dictionary = new Set([...data.guards, ...stop]);
+    for (const pairs of rules.values()) {
+      for (const [pattern, replacement] of pairs) {
+        for (const word of [...pattern, ...replacement]) dictionary.add(word);
+      }
+    }
+    function concepts(input) {
+      const tokens = input.map(shorthand), terms = new Set();
+      for (let i = 0; i < tokens.length;) {
+        const rule = rules.get(tokens[i])?.find(([from]) =>
+          from.every((word, j) => word === tokens[i+j]));
+        if (rule) {
+          rule[1].forEach(w => terms.add(w));
+          i += rule[0].length;
+        } else terms.add(tokens[i++]);
+      }
+      return [...terms].filter(w => !stop.has(w));
+    }
+    const norm = text => {
+      const input = words(text);
+      input.forEach(w => dictionary.add(w));
+      return concepts(input);
+    };
     const rows = data.questions.map(q => ({
-      q, phrases: [q.title, ...q.aliases].map(norm), topic: norm(q.category)
+      q, phrases: [q.title, ...q.aliases].map(norm).filter(p => p.length), topic: concepts(words(q.category))
     }));
-    const dictionary = new Set([...data.guards, ...stop, ...rows.flatMap(r => r.phrases.flat())]);
     const alarms = data.alarms.map(pattern => new RegExp(pattern));
     const personal = new RegExp(data.personal);
     const fix = word => {
@@ -35,7 +58,7 @@
       const matches = re => re.test(original.join(' ')) || re.test(corrected.join(' '));
       if (alarms.some(matches)) return {kind:'urgent', items:[]};
       if (matches(personal)) return {kind:'personal', items:[]};
-      const query = [...new Set(corrected.filter(w => !stop.has(w) && w.length > 1))];
+      const query = concepts(corrected);
       if (!query.length) return {kind:'featured', items:data.featured.map(id => data.questions.find(q => q.id === id))};
       function score(phrase) {
         const strength = query.map(term => {
@@ -48,11 +71,14 @@
         // A secondary word alone should not dominate a multiword query.
         return 2 * total / (query.length + Math.max(phrase.length, total));
       }
+      const contexts = new Set(data.contexts.filter(rule =>
+        rule.required.every(term => query.includes(term)) &&
+        query.every(term => rule.required.includes(term) || rule.optional.includes(term))
+      ).map(rule => rule.id));
       const ranked = rows.map(r => ({
-        q:r.q, score:Math.max(...r.phrases.map(score), score(r.topic) * .55)
-          + (query.some(term => r.q.id.startsWith(term)) ? .04 : 0)
+        q:r.q, score:Math.max(...r.phrases.map(score), score(r.topic) * .55, contexts.has(r.q.id) ? .99 : 0)
       })).filter(r => r.score >= .29).sort((a,b) => b.score - a.score);
-      const relevant = ranked.filter(r => r.score >= ranked[0].score * .5);
+      const relevant = ranked.filter(r => r.score >= ranked[0].score * (ranked[0].score >= 1 ? .85 : .5));
       return {kind:relevant.length ? 'matches' : 'none', items:relevant.slice(0,3).map(r => r.q)};
     }
     return suggest;

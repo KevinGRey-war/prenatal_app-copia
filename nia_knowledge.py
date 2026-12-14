@@ -1,13 +1,17 @@
 """Curated patient education, not a diagnostic or generative medical service.
 
-Sources checked 2026-12-13. Keep each answer independently sourced and short
+Sources checked 2026-12-14. Keep each answer independently sourced and short
 enough to hear in one turn. Local retrieval never sends patient text elsewhere.
 """
 import re
 import unicodedata
 
+from nia_lessons import LESSONS, SOURCES as LESSON_SOURCES
+from nia_language import CONTEXTS, EQUIVALENTS, FILLERS, PARAPHRASES
+
 NHS = 'https://www.nhs.uk/'
 SOURCES = {
+    **LESSON_SOURCES,
     'controls': NHS+'pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/',
     'scan': NHS+'pregnancy/your-pregnancy-care/ultrasound-scans/',
     'screen': NHS+'pregnancy/your-pregnancy-care/screening-tests/',
@@ -132,7 +136,7 @@ add('Lactancia y alimentación del bebé', [
  ('sobras-formula','¿Puedo guardar lo que quedó en el biberón?','sobras biberon|guardar formula','formula','Desecha lo que queda después de una toma. La saliva y el tiempo favorecen la multiplicación de bacterias; preparar cada toma con higiene reduce riesgos.','prepara la cantidad indicada y no reutilices las sobras.'),
 ])
 add('Cuidados del recién nacido', [
- ('sueno-bebe','¿Cómo organizo el descanso de mi bebé?','sueno bebe|dormir bebe','baby_sleep','Los recién nacidos tienen ritmos de sueño distintos. Compararlos puede añadir presión; una rutina tranquila ayuda a reconocer sus necesidades.','por la noche, usa luz tenue y un ambiente calmado.'),
+ ('sueno-bebe','¿Cómo organizo el descanso de mi bebé?','sueno bebe|rutina dormir bebe','baby_sleep','Los recién nacidos tienen ritmos de sueño distintos. Compararlos puede añadir presión; una rutina tranquila ayuda a reconocer sus necesidades.','por la noche, usa luz tenue y un ambiente calmado.'),
  ('dormir-seguro','¿Dónde debe dormir el bebé?','dormir seguro|cuna|sueno seguro','baby_sleep','Comparte la habitación, con el bebé en su propia superficie firme y plana para dormir, boca arriba y sin almohadas ni objetos sueltos.','prepara su cuna junto a tu cama antes del nacimiento.'),
  ('alarma-bebe','¿Qué cambios del bebé requieren ayuda urgente?','alarma bebe|bebe enfermo','baby_urgent','Dificultad para respirar, color azulado o dificultad para despertarlo requieren ayuda inmediata. No esperes a que aparezcan varios signos.','busca urgencias si notas uno de estos cambios.'),
  ('fiebre-bebe','¿Qué hago si un recién nacido tiene fiebre?','fiebre bebe|temperatura recien nacido','baby_urgent','En menores de tres meses, una temperatura de 38 grados o más necesita atención inmediata. No retrases la valoración para probar remedios.','informa la edad del bebé y la temperatura medida.'),
@@ -151,6 +155,9 @@ add('Bienestar emocional y apoyo', [
  ('calma','¿Una actividad agradable puede ayudarme a sentirme mejor?','relajarme|bienestar emocional|sentirme mejor','mental','Reservar momentos agradables, conversar y mantener actividad adaptada puede apoyar tu bienestar. Estas medidas acompañan, pero no reemplazan, la atención si la necesitas.','elige una actividad breve que disfrutes y puedas realizar cómodamente.'),
  ('desborde','¿Qué hago si estoy agotada con el llanto?','agotada llanto|desbordada bebe','crying','Pedir relevo es una forma de cuidar. Si necesitas calmarte, deja al bebé seguro en su cuna y busca ayuda de una persona de confianza. Nunca lo sacudas.','acuerden quién puede acompañarte cuando te sientas sobrepasada.'),
 ])
+
+for category, lessons in LESSONS.items():
+    add(category, lessons)
 
 BY_ID = {item['id']: item for item in FAQS}
 CATEGORIES = list(dict.fromkeys(item['category'] for item in FAQS))
@@ -173,7 +180,12 @@ SHORTHAND = {'q': 'que', 'k': 'que', 'ke': 'que', 'xq': 'porque', 'bb': 'bebe',
              'beba': 'bebe', 'bby': 'bebe', 'postparto': 'posparto',
              'preclamsia': 'preeclampsia', 'preclampsia': 'preeclampsia',
              'gestasional': 'gestacional', 'jestasional': 'gestacional',
-             'sangrao': 'sangrado', 'sangrndo': 'sangrando', 'tngo': 'tengo'}
+             'sangrao': 'sangrado', 'sangrndo': 'sangrando', 'tngo': 'tengo',
+             'sangrdo': 'sangrado', 'sangrndo': 'sangrando', 'muebe': 'mueve',
+             'guagua': 'bebe', 'wawa': 'bebe', 'bebito': 'bebe', 'bebita': 'bebe',
+             'x': 'por', 'cmo': 'como', 'xfa': 'porfa',
+             'diabetis': 'diabetes', 'ecogrfia': 'ecografia', 'acidofolico': 'folato',
+             'folicoo': 'folico', 'pataditas': 'patadas', 'patee': 'patea'}
 EXTRA_TERMS = {
     'primer-control': ['primer control prenatal', 'primera consulta prenatal', 'primera visita', 'empezar controles', 'empezar control prenatal'],
     'ecografia': ['para que sirve la ecografia', 'ecografias', 'eco', 'ultrasonidos'],
@@ -198,21 +210,54 @@ EXTRA_TERMS = {
     'tristeza-posparto': ['depresion despues del parto', 'tristeza despues del parto'],
     'ansiedad': ['ansiedad en el embarazo', 'preocupaciones'],
     'pareja-apoyo': ['ayuda de mi pareja', 'apoyo familiar'],
-    'pedir-ayuda': ['senales de alarma', 'signos de alarma', 'pedir ayuda medica'],
+    'pedir-ayuda': ['pedir ayuda medica'],
 }
 for ident, terms in EXTRA_TERMS.items():
     BY_ID[ident]['aliases'].extend(terms)
+for ident, terms in PARAPHRASES.items():
+    BY_ID[ident]['aliases'].extend(terms.split('|'))
+
+STOP.update(FILLERS)
+# Longest first so that "prueba de embarazo" and "prueba de glucosa"
+# retain their subject. Replacements are search terms, never medical flags.
+REWRITES = {}
+for meaning, variants in EQUIVALENTS.items():
+    for variant in variants.split('|'):
+        words = normalize(variant).split()
+        REWRITES.setdefault(words[0], []).append((words, meaning.split()))
+for rules in REWRITES.values():
+    rules.sort(key=lambda rule: -len(rule[0]))
 
 
 def tokens(text):
-    return set(normalize(text).split()) - STOP
+    words = [SHORTHAND.get(w, w) for w in normalize(text).split()]
+    terms = set()
+    i = 0
+    while i < len(words):
+        for source, target in REWRITES.get(words[i], ()):
+            if words[i:i+len(source)] == source:
+                terms.update(target)
+                i += len(source)
+                break
+        else:
+            terms.add(words[i])
+            i += 1
+    return terms - STOP
 
 
-INDEX = [(item, [tokens(phrase) for phrase in (item['title'], *item['aliases'])]) for item in FAQS]
+INDEX = [(item, [terms for phrase in (item['title'], *item['aliases']) if (terms := tokens(phrase))])
+         for item in FAQS]
+CONTEXT_RULES = [
+    dict(id=ident, required=anchor.split(), optional=optional.split())
+    for ident, (anchors, optional) in CONTEXTS.items() for anchor in anchors.split('|')
+]
 # Only correct towards a known word, never a dose, a negation or an arbitrary
 # closest sentence. Ambiguous spellings are left for the patient to clarify.
 GUARD_WORDS = set('fiebre sangrando sangrado hemorragia respirar respiro pecho fuerte dolor cabeza borrosa mueve movimientos despierta retener liquido liquidos fuente pastillas dosis tomar tengo siento desmayo convulsiones falta cuesta hacerme lastimarme'.split())
-VOCABULARY = GUARD_WORDS | STOP | {word for _, phrases in INDEX for phrase in phrases for word in phrase}
+GUARD_WORDS.update('sangre sangro patadas patea dolor intensa hinchazon repente ahogo respirar retengo fiebre'.split())
+VOCABULARY = GUARD_WORDS | STOP | {
+    word for item in FAQS for phrase in (item['title'], *item['aliases']) for word in normalize(phrase).split()
+} | {word for rules in REWRITES.values() for source, target in rules for word in source + target}
 
 
 def one_typo(a, b):
@@ -238,6 +283,20 @@ def correct_word(word):
 
 CRISIS_PATTERN = r'suicid|hacerme dano|matarme|morirme|no quiero vivir|lastimarme|danarme|danar (?:a )?mi bebe|lastimar (?:a )?mi bebe|hacer(?:le)? dano (?:a )?(?:mi |el )?bebe'
 ALARM_PATTERN = (
+    r'\b(?:sangro|sangra|sangre vaginal|manchando sangre|me ahogo|se ahoga|se atraganto|se puso morado|labios azules)\b|'
+    r'(?:sale|saliendo|pierdo|perdi|botando|boto|expulso) (?:mucha |un poco de )?(?:sangre|agua por la vagina|liquido)|'
+    r'(?:botando|boto|pierdo|perdi) agua|(?:no se mueve|no patea|menos activo|casi no se mueve)|'
+    r'(?:se me|me) (?:hincharon|hincho) (?:las manos|la cara|una pierna)|'
+    r'(?:dejo de |no (?:se |me )?|ya no |apenas )(?:patear|patea|da patadas|moverse|se mueve)|'
+    r'(?:no se (?:ha )?movido|no he sentido (?:que )?(?:se mueva|mover)|no se (?:esta )?moviendo|ya no siento (?:que )?se muev)|'
+    r'(?:no|apenas) (?:he )?(?:notado|sentido|noto|siento) (?:las |sus |los )?(?:patadas|movimientos)|'
+    r'(?:no puedo|no logro) respirar|(?:me |le )?falta (?:el )?aire|se me nubla la vista|veo lucecitas|'
+    r'no (?:he |lo he |la he )?(?:sentido|notado) (?:a |al )?(?:mi |el )?(?:bebe|movimiento|patada)|'
+    r'(?:menos patadas|patea menos|ya no lo siento|ya no la siento|no lo siento moverse|no la siento moverse)|'
+    r'(?:hincha|hincho|hinchazon|hinchada|hinchados).{0,25}(?:de repente|repentina|de golpe|cara|una pierna)|'
+    r'(?:me pican|picazon|comezon).{0,30}(?:palmas|plantas|intensa)|'
+    r'(?:rompi|rompio|revento) (?:la |las )?(?:fuente|aguas|bolsa)|'
+    r'(?:no puedo|no logro) (?:mantener|retener|pasar) (?:ni |nada|alimentos|comida)|'
     r'fiebre|sangrando|sangrado|hemorrag|desmay|convuls|no (?:puedo |puede )?respir|falta (?:el )?aire|'
     r'(?:dificultad|cuesta) (?:para )?respir|(?:dolor|duele|presion) (?:en )?(?:el )?pecho|vision borrosa|'
     r'veo (?:borroso|luces|doble)|(?:dolor|duele).{0,25}(?:intenso|fuerte|insoportable|no se quita)|'
@@ -245,11 +304,13 @@ ALARM_PATTERN = (
     r'no (?:lo |la )?(?:siento|noto) (?:a |al )?(?:mi |el )?(?:bebe|movimientos|patadas)|dejo de moverse|'
     r'no (?:se )?despierta|no (?:puedo |logro )?retener (?:agua|liquidos)|'
     r'(?:pierdo|perdiendo|perdida de|sale) liquido|rompi (?:fuente|aguas)|'
-    r'\b(?:38|39|40|41)(?: \d)? (?:grados|c)\b|bebe no (?:come|mama|toma)'
+    r'\b(?:38|39|40|41)(?: \d)? ?(?:grados|c)\b|bebe no (?:come|mama|toma|quiere comer|quiere mamar)'
 )
 PERSONAL_PATTERN = (
-    r'\b(?:tengo(?! (?:una |varias )?(?:dudas?|preguntas?)\b)|siento|me duele|me salio|mi resultado|mi examen|diagnostico|dosis|miligramos|'
-    r'recetame|recetar|cuantas pastillas|puedo tomar|debo tomar|que tomo|que le doy|que medicamento)\b|\d+\s*(?:mg|mmhg)'
+    r'\b(?:tengo(?! (?:una |varias )?(?:dudas?|preguntas?|que ir|que hacerme|que empezar|que cambiar el panal)\b)|siento|me duele|me salio|mi resultado|mi examen|diagnostico|dosis|miligramos|'
+    r'recetame|recetar|cuantas pastillas|puedo tomar(?! (?:un |una )?(?:cafe|cafecito|cerveza|alcohol)(?: si estoy embarazada| en el embarazo| durante el embarazo)?$)|debo tomar|que tomo|que le doy|que medicamento|'
+    r'me esta doliendo|estoy con dolor|me salieron|que pastilla|me recetaron|me mandaron|cuanto tomar|puedo tomarme|'
+    r'cuanto le doy|darle medicamentos|me dieron|que puedo darle|puedo darle medicamentos|tiene dolor|mi presion es)\b|\d+\s*(?:mg|mcg|mmhg)'
 )
 
 
@@ -265,14 +326,14 @@ def faq_response(text, selected_id=None):
     query = tokens(corrected)
     if not query:
         return dict(UNKNOWN)
-    scored = []
-    for item, candidates in INDEX:
-        score = max(2*len(query & match)/(len(query)+len(match)) for match in candidates)
-        scored.append((score, item))
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    best, second = scored[:2]
-    if best[0] >= .85 and best[0]-second[0] >= .12:
-        return dict(best[1])
+    # Allow a single answer only when the whole query is explained. Extra
+    # subjects, numbers, unknown words or negations can't be ignored by a hit.
+    ids = {item['id'] for item, candidates in INDEX if query in candidates}
+    if not ids:
+        ids = {rule['id'] for rule in CONTEXT_RULES
+               if set(rule['required']) <= query <= set(rule['required'] + rule['optional'])}
+    if len(ids) == 1:
+        return dict(BY_ID[ids.pop()])
     return dict(UNKNOWN)
 
 
@@ -280,6 +341,7 @@ def suggestion_data():
     """Only public question labels, keywords and safety patterns go to the search box."""
     return dict(questions=[{key: item[key] for key in ('id', 'title', 'aliases', 'category')} for item in FAQS],
                 stop=sorted(STOP), shorthand=SHORTHAND, guards=sorted(GUARD_WORDS),
+                rewrites=REWRITES, contexts=CONTEXT_RULES,
                 alarms=[CRISIS_PATTERN, ALARM_PATTERN], personal=PERSONAL_PATTERN)
 
 

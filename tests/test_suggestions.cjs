@@ -17,3 +17,7 @@ assert.equal(suggest('no siento al bb').kind, 'urgent');
 assert.equal(suggest('dosis de vitaminas').kind, 'personal');
 assert.equal(suggest('un horoscopo').kind, 'none');
 assert.equal(suggest('un horoscopo').items.length, 0);
+for (const [expected, phrases] of Object.entries(catalogue.examples)) {
+  for (const phrase of phrases) assert.equal(ids(phrase)[0], expected, phrase);
+}
+for (const phrase of catalogue.warnings) assert.equal(suggest(phrase).kind, 'urgent', phrase);
