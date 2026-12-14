@@ -195,6 +195,17 @@
 .st-key-patient_dashboard [data-testid="stSelectbox"] label p{text-align:left!important;font-size:12px!important}
 .st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{height:46px!important;min-height:46px!important;border-radius:13px!important;box-shadow:0 3px 10px #6e365309!important}
 .st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{min-height:42px!important;padding:2px 12px!important;border-radius:12px!important}
+/* Streamlit mounts the options outside the selector, in a body-level portal. */
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]{background:#f0e5f6!important;border-color:#c6a7d7!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]>div{background:#f0e5f6!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] div{color:#4e2c62!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"] svg{color:#79439a!important}
+.st-key-patient_dashboard [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within{border-color:#79439a!important;box-shadow:0 0 0 3px #79439a24!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"]{background:#faf5fd!important;color:#4e2c62!important;border:1px solid #d6bee3;border-radius:12px;box-shadow:0 8px 24px #56316f1c}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]{background:transparent!important;color:#4e2c62!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"] div{background:transparent!important;color:inherit!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover{background:#eadcf3!important}
+body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"]{background:#79439a!important;color:#fff!important;font-weight:600}
 .st-key-patient_dashboard .portal-progress-strip{padding:5px 10px;margin:0;font-size:11px;border-radius:10px;background:#f5edf5;gap:6px 12px}
 .st-key-patient_dashboard .portal-progress-strip svg{width:19px;height:19px}
 .st-key-patient_dashboard .portal-tile{min-height:144px;padding:15px;gap:10px;border-radius:17px}
@@ -233,4 +244,42 @@
  .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{min-width:0!important;flex:2 1 0!important;width:auto!important}
  .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:first-child{flex:1 0 100%!important}
  .st-key-portal_dashboard_footer [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:last-child{flex:1 1 0!important}
+}
+
+/* Nia uses the same centered, vertical layout on phones and desktops. */
+.st-key-patient_portal:has(.st-key-nia_consultation) {
+  max-width:780px;padding:12px;border-radius:30px;
+  background:linear-gradient(160deg,#fffafd,#fff9fc 70%,#faf3fa)
+}
+.st-key-nia_consultation [data-testid="stCaptionContainer"] {text-align:center;padding:0 14px 8px}
+.st-key-nia_consultation [data-testid="stCaptionContainer"] p {font-size:12px;line-height:1.5;color:#705973!important}
+.st-key-nia_consultation [data-testid="stExpander"] {margin:0 8px 10px}
+.st-key-nia_consultation [data-testid="stText"] {white-space:pre-wrap;overflow-wrap:anywhere;color:#493356!important}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts))>div:has(>[role="dialog"]) {
+  padding:0!important;align-items:center!important;backdrop-filter:blur(5px)
+}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"] {
+  background:#fffdfd!important;color:#412448!important;max-width:min(620px,calc(100vw - 22px))!important;
+  box-shadow:0 20px 66px #2c183445;border:1px solid #f1e1f0;border-radius:26px!important;
+  min-width:0!important;margin:10px!important;max-height:calc(100dvh - 24px);
+  display:flex;flex-direction:column;overflow:hidden
+}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"]>div:first-child {padding:15px 20px 6px!important;color:#4f3458!important;flex:none}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) [role="dialog"]>div:nth-child(2) {
+  padding:6px clamp(12px,3vw,20px) 16px!important;min-height:0;overflow:auto;overscroll-behavior:contain
+}
+[data-testid="stDialog"]:has(:is(.st-key-nia_answer,.st-key-nia_contacts)) button[aria-label="Close"] {color:#4f3458!important;top:20px!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stMarkdownContainer"] p {color:#4f3458!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stLinkButton"] a {
+  min-height:44px!important;background:#edf8f1!important;border:1px solid #b6dbca!important;border-radius:13px!important
+}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stLinkButton"] :is(a,span,p) {color:#205940!important}
+:is(.st-key-nia_answer,.st-key-nia_contacts) [data-testid="stCaptionContainer"] p {color:#6b4e60!important;line-height:1.5}
+.st-key-nia_answer [data-testid="stAlert"] {background:#ffeaf0!important;border-radius:14px}
+.st-key-nia_answer [data-testid="stAlert"] p {color:#8b203e!important}
+.st-key-nia_answer .st-key-nia_again button {background:#903564!important;min-height:46px!important;height:auto!important;padding:10px 12px!important;border-radius:14px!important}
+.st-key-nia_answer .st-key-nia_again button [data-testid="stMarkdownContainer"] p {color:#fff!important}
+@media(max-width:550px){
+ .st-key-patient_portal:has(.st-key-nia_consultation){padding:7px;border-radius:24px}
+ .block-container:has(.st-key-nia_consultation){padding:8px!important}
 }

@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false,guided=false;
+let token='',cards=[],index=0,generation=0,active=null,busy=false,complete=false,guided=false,advice=false;
 const gestures=NiaGestures.create($('avatar'));
 const motion=NiaMotion.create($('avatar'),window,gestures);
 let pauseTimer=0;
@@ -8,11 +8,29 @@ function post(type,extra={}){parent.postMessage({isStreamlitMessage:true,type,..
 function resize(){post('streamlit:setFrameHeight',{height:Math.ceil(document.querySelector('.panel').getBoundingClientRect().height)+4});}
 new ResizeObserver(resize).observe(document.querySelector('.panel'));
 function stop(){generation++;clearTimeout(pauseTimer);motion.stop();gestures.stop();if(active instanceof Audio){active.onplaying=active.onpause=active.onwaiting=active.onended=active.onerror=null;active.pause();active.src='';}if('speechSynthesis'in window)speechSynthesis.cancel();active=null;busy=false;}
-function blocked(){stop();$('retry').hidden=false;$('status').textContent='La voz no pudo continuar. Activa la explicación de voz para reintentar. El avance permanece bloqueado.';resize();}
+function blocked(){stop();if(advice)window.NiaAdvice?.playing(false);$('retry').hidden=advice;$('status').textContent=advice?'Pulsa Escuchar para activar la voz. Los contactos están disponibles sin esperar.':'La voz no pudo continuar. Activa la explicación de voz para reintentar. El avance permanece bloqueado.';resize();}
+function silence(){
+  stop();
+  window.NiaAdvice?.playing(false);
+  $('status').textContent='Puedes volver a escuchar la explicación.';
+}
+function toggleAdviceVoice(){
+  if(busy){silence();return;}
+  index=0;complete=false;play();
+}
+function sendConsultation(value){
+  silence();
+  const nonce=crypto.getRandomValues(new Uint32Array(4)).join('-');
+  post('streamlit:setComponentValue',{value:{...value,nonce},dataType:'json'});
+}
 function play(){
   if(busy||complete||!cards.length)return;
   stop();$('retry').hidden=true;busy=true;const own=generation,card=cards[index];
   $('title').textContent=card.title;$('text').textContent=card.text;
+  if(advice){
+    window.NiaAdvice?.describe(card);
+    window.NiaAdvice?.playing(true);
+  }
   const details=card.details;
   $('details').hidden=!details;
   $('narrative').hidden=Boolean(details);
@@ -31,9 +49,19 @@ function play(){
   $('source').textContent=card.source||'';
   $('source').href=card.source_url||'';
   $('progress').max=cards.length;$('progress').value=index;
-  $('status').textContent=guided?`Nia te explica · Paso ${index+1} de ${cards.length}. El siguiente paso aparecerá automáticamente.`:`Escucha el repaso ${index+1} de ${cards.length}. Podrás continuar cuando termine.`;
+  $('status').textContent=advice?'Nia está hablando.':guided?`Nia te explica · Paso ${index+1} de ${cards.length}. El siguiente paso aparecerá automáticamente.`:`Escucha el repaso ${index+1} de ${cards.length}. Podrás continuar cuando termine.`;
   const ended=()=>{if(own!==generation)return;busy=false;motion.stop();index++;$('progress').value=index;
-    if(index===cards.length){complete=true;gestures.finish();$('status').textContent=guided?'Explicación terminada. Ya puedes continuar con tu aprendizaje.':'Retroalimentación terminada. Ya puedes continuar.';post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});resize();}else play();};
+    if(index===cards.length){
+      complete=true;gestures.finish();
+      if(advice){
+        window.NiaAdvice?.playing(false);
+        $('status').textContent='Explicación terminada.';
+      }else{
+        $('status').textContent=guided?'Explicación terminada. Ya puedes continuar con tu aprendizaje.':'Retroalimentación terminada. Ya puedes continuar.';
+        post('streamlit:setComponentValue',{value:{token,completed:index},dataType:'json'});
+      }
+      resize();
+    }else play();};
   function spoken(){
     if(!('speechSynthesis'in window)){blocked();return;}
     const parts=NiaMotion.phrases(card.text);
@@ -74,8 +102,11 @@ window.addEventListener('message',event=>{if(event.source!==parent||event.data?.
   const args=event.data.args;if(!args.token||!Array.isArray(args.cards)||!args.cards.length||args.token===token)return;
   document.querySelector('.panel').classList.toggle('compact',Boolean(args.compact));
   guided=Boolean(args.guided);
+  advice=Boolean(args.advice);
+  document.querySelector('.panel').classList.toggle('advice',advice);
   document.querySelector('.panel').classList.toggle('guided',guided);
-  $('mode-label').textContent=guided?'APRENDE CON NIA':'TU REPASO PERSONALIZADO';
+  if(advice)window.NiaAdvice?.init(args.discovery,sendConsultation,toggleAdviceVoice);
+  $('mode-label').textContent=advice?'NIA RESPONDE A TU DUDA':guided?'APRENDE CON NIA':'TU REPASO PERSONALIZADO';
   stop();token=args.token;cards=args.cards;index=0;complete=false;play();
 });
 window.addEventListener('pagehide',()=>{stop();gestures.dispose();});

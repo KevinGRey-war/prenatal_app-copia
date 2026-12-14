@@ -44,5 +44,12 @@ utterances.at(-1).onend();assert.equal(completed().length,3);assert.equal(comple
 assert.match(nodes.status.textContent,/Explicación terminada/);
 listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'review-again',cards:[{title:'Repaso',text:'Repasemos.'}]}}});
 assert(!nodes.panel.classList.values.has('guided'));assert.equal(nodes['mode-label'].textContent,'TU REPASO PERSONALIZADO');
+listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'advice',advice:true,cards:[{title:'Consulta',text:'Respuesta educativa.'}]}}});
+assert(nodes.panel.classList.values.has('advice'));assert.equal(nodes['mode-label'].textContent,'NIA RESPONDE A TU DUDA');
+const oldAnswer=utterances.at(-1);oldAnswer.onstart();oldAnswer.onpause();
+assert(!nodes.avatar.classList.values.has('talking'));assert.equal(nodes.avatar.dataset.gesture,'pause');
+listeners.message({source:parent,data:{type:'streamlit:render',args:{token:'another-advice',advice:true,cards:[{title:'Otra duda',text:'Otra respuesta.'}]}}});
+oldAnswer.onend();assert.equal(nodes.title.textContent,'Otra duda');assert.equal(completed().length,3);
+utterances.at(-1).onerror();assert.match(nodes.status.textContent,/contactos están disponibles sin esperar/);
 listeners.pagehide();first.onend();assert.equal(timers.size,0);assert(!nodes.avatar.classList.values.has('talking'));
 console.log('Tutor: sequential narration, silent clause pauses, stale callbacks, error retry and completion gating passed');

@@ -3,8 +3,32 @@
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="natural_motion.css">
 <link rel="stylesheet" href="guided.css">
+<link rel="stylesheet" href="advice.css">
 <section class="panel">
+ <nav id="nia-nav" hidden aria-label="Consulta">
+  <button id="nia-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h17"/></svg>Menú</button>
+  <button id="nia-team" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a5 5 0 0 0 10 0V3M4 3h2m6 0h2m-5 11v1a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2.5"/></svg>Equipo de salud</button>
+ </nav>
  <aside class="portrait">
+  <div class="nia-scenery" aria-hidden="true" hidden>
+   <svg viewBox="0 0 720 240" preserveAspectRatio="none">
+    <defs>
+     <g id="nia-branch">
+      <path d="M12 241Q100 208 129 92M98 164l-35-52M66 204l90-37" fill="none" stroke="#b787b7" stroke-width="2"/>
+      <path d="M63 207Q69 153 24 149Q29 189 63 207M94 162Q90 116 46 105Q52 147 94 162M101 152Q127 111 90 75Q79 116 101 152M115 132Q119 81 157 67Q164 113 115 132" fill="#c9a1cd"/>
+      <path d="M58 211Q118 223 139 193Q105 180 58 211M98 174Q148 151 167 163Q151 193 98 174M104 162Q127 109 185 116Q158 155 104 162" fill="#cca7c4"/>
+      <g fill="#dd85a8"><circle cx="126" cy="95" r="6"/><circle cx="21" cy="137" r="7"/><circle cx="178" cy="154" r="4"/></g>
+     </g>
+     <path id="nia-glint" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+    </defs>
+    <path d="M0 147Q93 90 201 186T459 175T720 119V240H0Z" fill="#e6d7ef" opacity=".66"/>
+    <path d="M0 172Q88 127 203 184T467 188T720 157V240H0Z" fill="#f6dce9" opacity=".8"/>
+    <use href="#nia-branch" opacity=".53"/><use href="#nia-branch" transform="translate(720 18) scale(-1 1)" opacity=".5"/>
+    <path d="M0 212Q99 184 227 212T475 212T720 205V241H0Z" fill="#fff9fc" opacity=".82"/>
+    <g class="glints" fill="#af73b4"><use href="#nia-glint" x="244" y="97"/><use href="#nia-glint" x="450" y="44"/><use href="#nia-glint" x="473" y="158"/></g>
+    <g class="glints delayed" fill="#d7849e"><use href="#nia-glint" transform="translate(282 155) scale(.62)"/><use href="#nia-glint" transform="translate(296 46) scale(.55)"/><use href="#nia-glint" transform="translate(510 75) scale(.62)"/></g>
+   </svg>
+  </div>
   <div class="brand"><span class="brand-mark">✦</span> Nia <span class="ai-tag">ASISTENTE IA</span></div>
   <div class="portrait-caption">Aprendemos juntas.<br><strong>Un paso a la vez.</strong></div>
   <div class="orbit orbit-book" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 12Q10 6 5 10v22q8-5 15 0 7-5 15 0V10q-7-4-15 2Z" fill="#fffaf7" stroke="#a17db4" stroke-width="2"/><path d="M20 12v20M10 16l6 1M24 17l6-1M10 22l6 1M24 23l6-1" fill="none" stroke="#c0a0cb" stroke-width="2"/></svg></div>
@@ -44,12 +68,32 @@
   <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   </button>
   <div class="portrait-note"><span class="live-dot"></span> Tu espacio para aprender</div>
+  <button type="button" id="nia-listen" hidden>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+   <span id="nia-listen-label">Escuchar</span>
+  </button>
  </aside>
+ <section id="nia-home" hidden aria-labelledby="nia-heading">
+  <h1 id="nia-heading">Pregúntale a <span>Nia</span></h1>
+  <p class="nia-caption">Tu asistente prenatal de IA. Escribe tu duda o elige una pregunta.</p>
+  <form id="nia-form">
+   <input type="search" id="nia-query" inputmode="text" enterkeyhint="send" maxlength="500" autocomplete="off" aria-label="¿Qué te gustaría saber?" aria-controls="nia-suggestions" placeholder="¿Qué te gustaría saber?">
+   <button type="submit" aria-label="Preguntar a Nia"><span>Preguntar</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4zM10 14 21 3"/></svg></button>
+  </form>
+  <div class="nia-suggestion-title">
+   <h2 id="nia-hint" aria-live="polite"></h2>
+   <button id="nia-browse" type="button" aria-expanded="false" aria-controls="nia-library">Ver temas</button>
+  </div>
+  <div id="nia-suggestions" aria-labelledby="nia-hint"></div>
+  <div id="nia-library" hidden></div>
+  <p class="nia-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.2"/></svg>Si notas una señal de alarma, busca atención inmediata.</p>
+ </section>
  <main class="lesson">
   <div class="lesson-top"><span id="mode-label" class="eyebrow">TU REPASO PERSONALIZADO</span><span id="step" class="step">01</span></div>
   <h2 id="title">Preparando tu repaso</h2>
   <div class="lesson-rule"></div>
   <div id="narrative" class="message"><span class="quote" aria-hidden="true">“</span><p id="text" aria-live="polite"></p></div>
+  <div id="nia-practice" hidden><strong>Por ejemplo</strong><p id="nia-example"></p></div>
   <section id="details" class="details" hidden aria-live="polite" aria-label="Explicación de esta respuesta">
    <p id="question" class="review-question"></p>
    <div id="choice-box" class="choice-box"><span class="detail-label">TU ELECCIÓN · VAMOS A REFORZAR</span><p id="choice"></p></div>
@@ -60,4 +104,4 @@
   <a id="source" hidden target="_blank" rel="noopener noreferrer"></a>
   <footer><progress id="progress" value="0" max="1"></progress><div id="status" role="status">La explicación comenzará automáticamente.</div><button id="retry" hidden type="button">Activar la explicación de voz</button></footer>
  </main>
-</section><script src="surface_motion.js"></script><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="tutor.js"></script></html>
+</section><script src="surface_motion.js"></script><script src="gesture_motion.js"></script><script src="speech_motion.js"></script><script src="suggestions.js"></script><script src="advice.js"></script><script src="tutor.js"></script></html>

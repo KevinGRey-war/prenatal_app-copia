@@ -108,9 +108,52 @@ class PortalFlowTests(unittest.TestCase):
         next(b for b in self.app.button if b.label == label).click().run()
         self.assertFalse(self.app.exception)
 
+    def rebind_after_navigation(self):
+        # AppTest can retain a removed stage selector across a nested rerun.
+        from streamlit.testing.v1 import AppTest
+        saved = self.app.session_state.filtered_state
+        self.app = AppTest.from_file(str(Path('app.py').resolve()))
+        for key, value in saved.items():
+            self.app.session_state[key] = value
+        self.app.run()
+        self.assertFalse(self.app.exception)
+
+    def test_nia_selected_question_is_narrated_once_without_creating_activity_results(self):
+        event = dict(action='ask', nonce='q1', id='agarre', question='agar')
+        with patch('prenatal_tutor.consultation_input', return_value=event):
+            self.click('CONSULTAR CON NIA')
+            self.assertTrue(self.tutor.call_args.kwargs['advice'])
+            self.assertEqual(self.app.session_state['nia_response']['id'], 'agarre')
+            self.assertEqual(self.tutor.call_args.args[0][0]['title'], '¿Qué favorece un buen agarre?')
+            self.tutor.reset_mock()
+            self.rebind_after_navigation()
+            self.tutor.assert_not_called()
+            self.assertEqual(len(self.app.session_state['portal_chat']), 2)
+            self.assertEqual(read_events(self.path), [])
+
+    def test_nia_unknown_question_offers_contacts_without_waiting_for_voice(self):
+        self.tutor.return_value = False
+        event = dict(action='ask', nonce='q1', question='cuéntame el horóscopo')
+        with patch('prenatal_tutor.consultation_input', return_value=event) as widget:
+            self.click('CONSULTAR CON NIA')
+            self.assertTrue(self.app.session_state['nia_response']['refer'])
+            self.assertEqual(len(self.app.get('link_button')), 3)
+            self.assertEqual(read_events(self.path), [])
+            self.tutor.reset_mock()
+            widget.return_value = dict(action='contacts', nonce='contacts')
+            self.rebind_after_navigation()
+            self.assertFalse(self.app.exception)
+            self.assertEqual(len(self.app.get('link_button')), 3)
+            self.tutor.assert_not_called()
+            widget.return_value = dict(action='menu', nonce='back')
+            self.app.run()
+            self.assertEqual(self.app.session_state['fase'], 'etapa')
+
     def test_logout_initializes_login_and_allows_another_patient(self):
         self.app.session_state['participant_id'] = 'previous-patient'
         self.app.session_state['portal_chat'] = [{'role': 'user', 'text': 'Previous conversation'}]
+        self.app.session_state['nia_response'] = {'text': 'Previous answer'}
+        self.app.session_state['nia_response_id'] = 'previous-answer'
         self.app.session_state['admin_autenticado'] = True
         self.app.selectbox[0].select('Posparto').run()
         self.click('SALIR')
@@ -120,17 +163,10 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(self.app.session_state['examen'], [])
         self.assertFalse(self.app.session_state['test_completed'])
         self.assertTrue(self.app.session_state['admin_autenticado'])
-        for key in ('participant_id', 'portal_chat'):
+        for key in ('participant_id', 'portal_chat', 'nia_response', 'nia_response_id'):
             with self.assertRaises(KeyError):
                 self.app.session_state[key]
-        # AppTest retains the removed stage selector after the nested logout
-        # rerun. Rebind the returned application state without that stale widget.
-        from streamlit.testing.v1 import AppTest
-        saved = self.app.session_state.filtered_state
-        self.app = AppTest.from_file(str(Path('app.py').resolve()))
-        for key, value in saved.items():
-            self.app.session_state[key] = value
-        self.app.run()
+        self.rebind_after_navigation()
         self.app.text_input[0].set_value('Otra paciente')
         self.click('ENTRAR COMO PACIENTE')
         self.assertEqual(self.app.session_state['user'], 'Otra paciente')

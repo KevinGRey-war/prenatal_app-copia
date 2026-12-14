@@ -92,7 +92,7 @@ class SurveyTests(unittest.TestCase):
             app.button[0].click().run()
             self.assertEqual(app.session_state["fase"], "etapa")
             app.selectbox[0].select("Posparto")
-            next(b for b in app.button if b.label == "ELEGIR ACTIVIDAD").click().run()
+            next(b for b in app.button if b.label == "Ver test y otras actividades").click().run()
             next(b for b in app.button if b.label == "COMENZAR TEST").click().run()
             self.assertEqual(app.session_state["fase"], "test")
             # Rebind the session: AppTest 1.57 retains removed widgets after a
@@ -162,7 +162,8 @@ class SurveyTests(unittest.TestCase):
             self.assertEqual(app.session_state["fase"], "progreso")
             self.assertFalse(any("un solo puntaje" in h.value for h in app.subheader))
 
-    def test_game_completion_goes_directly_to_ranking_and_finish_resets(self):
+    @patch('journey_completion.show_tutor', return_value=False)
+    def test_game_completion_goes_directly_to_ranking_and_finish_resets(self, tutor):
         from streamlit.testing.v1 import AppTest
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as directory:
@@ -176,9 +177,9 @@ class SurveyTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertEqual(app.session_state['fase'], 'repaso_juego')
             self.assertTrue(next(b for b in app.button if b.label == 'VER RANKING').disabled)
-            with patch('prenatal_tutor.show_tutor', return_value=True):
-                app.run()
-                next(b for b in app.button if b.label == 'VER RANKING').click().run()
+            tutor.return_value = True
+            app.run()
+            next(b for b in app.button if b.label == 'VER RANKING').click().run()
             self.assertEqual(app.session_state['fase'], 'ranking')
             self.assertEqual(app.session_state['journey_game_score'], 80)
             self.assertTrue(any('75.0/100' in metric.value for metric in app.metric))

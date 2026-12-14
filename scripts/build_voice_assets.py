@@ -28,6 +28,8 @@ def texts():
     bank = {name: questions + EVENTS[name] for name, questions in bank.items()}
     result = {f"Pregunta {number}." for number in range(1, 11)}
     result.update(all_narrations())
+    from nia_knowledge import all_narrations as advice_narrations
+    result.update(advice_narrations())
     result.add("Incorrecto.")
     for stage in bank.values():
         for q in stage:

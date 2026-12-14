@@ -3,8 +3,6 @@
 Editorial content: no diagnoses, prescriptions or generative clinical replies.
 Sources checked 2026-12-09. Existing question banks remain unchanged.
 """
-import re
-import unicodedata
 from obstetric_learning import CASES, SOURCE, SCIENTIFIC_REASONS
 
 CDC = SOURCE[1]
@@ -140,36 +138,5 @@ def recognition_cards(stage):
             for n, (text, urgent, reason, topic) in enumerate(entries)]
 
 
-FAQS = [
-    dict(title='¿Qué puedo preguntar en mis controles?', terms='control consulta cita examen seguimiento ecografia',
-         text='Puedes preguntar por tus exámenes, medicamentos, cambios del cuerpo y bienestar emocional. Lleva tus dudas escritas. Tu equipo adaptará los cuidados a tu situación.', source=WHO),
-    dict(title='¿Cómo pido ayuda ante una señal de alarma?', terms='alarma urgencia emergencia señal',
-         text='Contacta de inmediato a un servicio de salud. Explica qué sientes, desde cuándo y si estás embarazada o hace cuánto diste a luz. No necesitas conocer el diagnóstico para pedir ayuda.', source=CDC),
-    dict(title='¿Cómo puedo prepararme para el parto?', terms='parto nacimiento bolso bolsa preparar acompañante transporte',
-         text='Conversa sobre el lugar de atención, el transporte, tu acompañante y tus preferencias. Ten los controles a mano y organiza apoyo para el regreso a casa. Tus dudas y decisiones merecen ser escuchadas.', source=WHO),
-    dict(title='¿Qué hago si tengo dificultades con la lactancia?', terms='lactancia amamantar pecho leche agarre pezón formula',
-         text='Pide apoyo para revisar la posición, el agarre y cómo se alimenta tu bebé. No tienes que soportar dolor persistente en silencio. Si necesitas una alternativa, solicita orientación sobre una alimentación y preparación seguras.', source=LACTATION),
-    dict(title='¿Los cuidados terminan cuando nace el bebé?', terms='posparto postparto puerperio recuperacion despues nacer descanso',
-         text='Tu recuperación también necesita seguimiento. Mantén los controles y comparte cómo te sientes, tanto física como emocionalmente. Busca ayuda inmediata ante señales de alarma, también después del nacimiento.', source=POSTPARTUM),
-    dict(title='¿Puedo tomar medicamentos o hierbas por mi cuenta?', terms='medicamento medicina pastilla hierba infusion remedio suplemento vitamina',
-         text='Consulta antes de iniciar o cambiar medicamentos, hierbas o suplementos. Natural no significa seguro. Comparte con tu equipo lo que utilizas y no suspendas tratamientos prescritos por tu cuenta.', source=WHO),
-]
-
-
-def normalize(text):
-    return ''.join(c for c in unicodedata.normalize('NFKD', text.lower()) if not unicodedata.combining(c))
-
-
-def faq_response(text):
-    normalized = normalize(text)
-    # Route symptom language before FAQ matching; never reassure from a keyword match.
-    if re.search(r'sangr|desmay|convuls|respir|falta.{0,10}aire|dolor|fiebre|borros|destell|no se mueve|menos.{0,15}movi|suicid|hacerme dano|lastim', normalized):
-        return dict(title='Tu bienestar es primero', source=CDC, urgent=True,
-                    text='No puedo valorar síntomas por este chat. Si esto te está pasando ahora y tienes una señal de alarma —como sangrado abundante, desmayo, dificultad para respirar, dolor intenso, fiebre o cambios visuales— busca atención médica inmediata. Si dudas sobre un síntoma nuevo, comunícalo a tu equipo de salud. No esperes una respuesta del chat para pedir ayuda.')
-    tokens = set(re.findall(r'\w+', normalized))
-    ranked = [(len(tokens & set(normalize(f['terms']).split())), f) for f in FAQS]
-    score, result = max(ranked, key=lambda pair: pair[0])
-    if score:
-        return dict(result, urgent=False)
-    return dict(title='Lo vemos juntas', urgent=False, source=WHO,
-                text='Puedo orientarte con información general sobre controles, preparación para el parto, señales de alarma, posparto y lactancia. No tengo una respuesta revisada para esa consulta. Puedes elegir un tema de abajo o contactar a tu profesional para una orientación personal.')
+# Kept as imports for existing callers; the expanded library lives independently.
+from nia_knowledge import FAQS, faq_response, normalize

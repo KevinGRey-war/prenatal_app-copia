@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
-from portal_content import STAGES, LABELS, PERIODS, FAQS, faq_response, recognition_cards
+from portal_content import STAGES, LABELS, PERIODS, faq_response, recognition_cards
 from learning_guides import MODULES, guide_cards, warning_cards, warning_catalog
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
 from portal_progress import stage_progress
@@ -116,7 +116,8 @@ def render_portal(path, bank, prepare, pool):
         elif phase == 'senales':
             show_signals(path)
         elif phase == 'asesoria':
-            show_advice(path)
+            with st.container(key='nia_consultation'):
+                show_advice(path)
         elif phase == 'progreso':
             show_progress()
 
@@ -337,46 +338,84 @@ def show_signals(path):
             st.rerun()
 
 
-def show_advice(path):
-    back()
-    heading('Estamos para acompañarte', 'Orientación general y un puente hacia tu equipo de salud')
-    chat, contact = st.tabs(['Conversa con Nia', 'Hablar con un profesional'])
-    with chat:
-        st.markdown('<div class="portal-top">'+icon('help')+'<p class="portal-sub"><strong>Hola, soy Nia.</strong><br>Te acompaño con respuestas educativas revisadas. Este chat de preguntas frecuentes no diagnostica ni prescribe.</p></div>', unsafe_allow_html=True)
-        st.markdown('<div class="portal-callout">Si tienes una señal de alarma ahora, busca atención inmediata. No esperes una respuesta del chat.</div>', unsafe_allow_html=True)
-        history = st.session_state.setdefault('portal_chat', [])
-        for message in history[-12:]:
-            with st.chat_message(message['role']):
-                st.write(message['text'])
-                if message.get('source'):
-                    st.markdown(f'[Consultar fuente]({message["source"]})')
-        with st.form('faq_form', clear_on_submit=True):
-            question = st.text_input('¿Qué te gustaría saber?', placeholder='Por ejemplo: ¿cómo preparo mi próxima consulta?', max_chars=500)
-            send = st.form_submit_button('PREGUNTAR A NIA', use_container_width=True)
-        if send and question.strip():
-            response = faq_response(question)
-            history.extend([dict(role='user', text=question), dict(role='assistant', text=response['text'], source=response['source'])])
-            del history[:-12]
+def save_nia_response(question, response):
+    history = st.session_state.setdefault('portal_chat', [])
+    history.extend([dict(role='user', text=question),
+                    dict(role='assistant', text=response['text'], source=response.get('source'))])
+    del history[:-12]
+    st.session_state.nia_response = dict(response)
+    st.session_state.nia_response_id = uuid.uuid4().hex
+
+
+def show_professional_contacts(path):
+    st.write('Elige a un profesional para recibir orientación o pedir una derivación. Tu pregunta no se envía automáticamente.')
+    contacts = [c for c in get_contacts(path) if c.get('name') and valid_contact(c.get('url', ''))]
+    for info in contacts:
+        label = ('WhatsApp · ' if info['url'].startswith('https://wa.me/') else 'Contactar · ') + info['name']
+        st.link_button(label, info['url'], width='stretch')
+    if not contacts:
+        st.info('Utiliza el teléfono o canal que te entregaron en tus controles; no hay un contacto configurado aquí.')
+    st.caption('WhatsApp no garantiza una respuesta inmediata. Ante una urgencia, acude al servicio de emergencias sin esperar un mensaje.')
+
+
+# The consultation uses a standard dismissible dialog, independent of the
+# mandatory end-of-activity review and its completion token.
+@st.dialog('Nia te explica', width='medium')
+def show_nia_answer(path, response, context):
+    from nia_knowledge import narration_card
+    from prenatal_tutor import show_tutor
+    with st.container(key='nia_answer'):
+        if response.get('urgent'):
+            st.error('Busca atención inmediata si esto te ocurre ahora. No esperes la voz ni un mensaje de WhatsApp.')
+        show_tutor([narration_card(response)], context, advice=True)
+        if response.get('refer'):
+            show_professional_contacts(path)
+        if st.button('Hacer otra pregunta', key='nia_again', width='stretch'):
             st.rerun()
-        st.caption('También puedes elegir una pregunta:')
-        for i, faq in enumerate(FAQS):
-            if st.button(faq['title'], key=f'faq_{i}', use_container_width=True):
-                history.extend([dict(role='user', text=faq['title']), dict(role='assistant', text=faq['text'], source=faq['source'])])
-                del history[:-12]
-                st.rerun()
-        st.caption('La conversación permanece en esta sesión; no se incorpora al ranking ni a los reportes.')
-    with contact:
-        st.subheader('Tu equipo, más cerca')
-        st.write('Para una orientación personal, comparte tus dudas con tu profesional. Este enlace abre el canal del centro; no envía mensajes automáticamente.')
-        contacts = get_contacts(path)
-        for info in contacts:
-            if info['name'] and valid_contact(info['url']):
-                with st.container(border=True):
-                    st.write('**'+info['name']+'**')
-                    st.link_button('ABRIR WHATSAPP' if info['url'].startswith('https://wa.me/') else 'CONTACTAR', info['url'], use_container_width=True)
-        if not contacts:
-            st.info('Tu centro todavía no ha publicado un contacto en la aplicación. Utiliza el teléfono o canal que te entregaron en tus controles.')
-        st.warning('Este canal no garantiza respuesta inmediata. Ante una emergencia, acude a un servicio de urgencias o solicita ayuda de emergencia local.')
+
+
+@st.dialog('Equipo de salud', width='medium')
+def show_nia_contacts(path):
+    with st.container(key='nia_contacts'):
+        show_professional_contacts(path)
+
+
+def show_advice(path):
+    from prenatal_tutor import consultation_input
+    from nia_knowledge import BY_ID
+    stage = st.session_state.trimestre
+    event = consultation_input(STAGES.index(stage), LABELS[stage])
+    # A component value can survive reruns. One tap must create only one turn.
+    if isinstance(event, dict) and event.get('nonce') and event['nonce'] != st.session_state.get('nia_last_event'):
+        st.session_state.nia_last_event = event['nonce']
+        action = event.get('action')
+        if action == 'menu':
+            route('etapa')
+        elif action == 'contacts':
+            show_nia_contacts(path)
+        elif action == 'ask':
+            query = event.get('question')
+            query = query[:500].strip() if isinstance(query, str) else ''
+            chosen = event.get('id')
+            selected = BY_ID.get(chosen) if isinstance(chosen, str) else None
+            if query or selected:
+                response = faq_response(query, selected['id'] if selected else None)
+                question = selected['title'] if selected and response.get('id') else query
+                save_nia_response(question, response)
+                show_nia_answer(path, response, 'nia-advice-' + st.session_state.nia_response_id)
+    history = st.session_state.get('portal_chat', [])
+    if history:
+        with st.expander('Mis consultas de esta sesión'):
+            for i in range(len(history) - 2, -1, -2):
+                # A patient's message is plain text, never Markdown or a remote image.
+                with st.chat_message('user'):
+                    st.text(history[i]['text'])
+                answer = history[i+1]
+                with st.chat_message('assistant'):
+                    st.write(answer['text'])
+                    if answer.get('source'):
+                        st.markdown(f'[Consultar fuente]({answer["source"]})')
+    st.caption('Tus consultas se borran al cerrar sesión. Nia ofrece orientación educativa y no realiza diagnósticos.')
 
 
 def show_progress():

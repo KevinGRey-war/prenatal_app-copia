@@ -35,7 +35,7 @@ class JourneyTests(unittest.TestCase):
             next(b for b in app.button if b.label == 'ENTRAR COMO PACIENTE').click().run()
             self.assertEqual(app.session_state['fase'], 'etapa')
             app.selectbox[0].select(selected_stage)
-            next(b for b in app.button if b.label == 'ELEGIR ACTIVIDAD').click().run()
+            next(b for b in app.button if b.label == 'Ver test y otras actividades').click().run()
             next(b for b in app.button if b.label == 'COMENZAR TEST').click().run()
             # AppTest retains removed login widgets across reruns; rebind the same state.
             keys = ['fase','user','examen','trimestre','pts','idx','resp','fb','correcto',

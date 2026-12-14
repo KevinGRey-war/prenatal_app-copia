@@ -1,0 +1,134 @@
+/* The welcome scene and the dialog share one vertical composition on all screens. */
+.panel.advice {
+  --berry:#963762;--plum:#583365;--ink:#39263f;
+  --figure:clamp(186px,34vw,236px);
+  color:var(--ink);background:#fffdfd;display:block;position:relative;
+  border:0;border-radius:20px;box-shadow:none;animation:none;line-height:1.5;
+}
+.panel.advice.welcome {--figure:clamp(162px,29vw,200px);background:transparent}
+.advice :is(button,input,summary) {font:inherit;color:inherit}
+.advice button,.advice summary {cursor:pointer}
+.advice button {padding:0;background:none;border:0}
+.advice :is(button,summary):focus-visible {outline:3px solid #824099;outline-offset:-3px}
+.advice :is(button,.nia-notice) svg:not(.maternal-scene) {
+  display:block;flex:0 0 auto;width:19px;height:19px;fill:none;stroke:currentColor;
+  stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;filter:none
+}
+.advice .portrait {
+  isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;
+  height:calc(var(--figure) + 22px);min-height:0;max-height:none;padding:0;
+  background:radial-gradient(ellipse at 50% 82%,#fff6ed 1%,transparent 60%),linear-gradient(115deg,#e9daf6,#fbe6f0 52%,#e7defa);
+  border:0;border-radius:20px;overflow:hidden
+}
+.welcome .portrait {height:calc(var(--figure) + 35px);padding-top:20px}
+.advice .portrait:before,.advice .portrait:after {
+  display:block;left:50%;top:53%;transform:translate(-50%,-50%);z-index:-1;
+  width:calc(var(--figure)*.99);height:calc(var(--figure)*.99);
+  background:linear-gradient(145deg,#fffefbdf,#fff7f97d);border:1px solid #ffffffc7
+}
+.advice .portrait:after {
+  width:calc(var(--figure)*1.18);height:calc(var(--figure)*1.18);background:none;border-color:#fff9
+}
+.advice .nia-scenery {position:absolute;inset:0;z-index:-2;pointer-events:none}
+.advice .nia-scenery svg {position:absolute;left:50%;transform:translateX(-50%);width:max(100%,430px);height:100%;overflow:hidden;filter:none}
+.glints {animation:nia-spark 3.8s ease-in-out infinite alternate}
+.glints.delayed {animation-delay:-2s}
+@keyframes nia-spark {from{opacity:.46}to{opacity:1}}
+.advice :is(.brand,.portrait-caption,.orbit,.portrait-note,.voice-wave,.quote,.step,.lesson-rule,progress),
+.advice.welcome .lesson {display:none}
+.advice #avatar {
+  z-index:2;display:grid;place-items:center;align-self:center;flex:none;margin:0;width:calc(var(--figure)*.62);
+  height:var(--figure);overflow:visible;border-radius:40%;cursor:pointer
+}
+.advice #avatar .maternal-scene {
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;
+  filter:drop-shadow(0 5px 6px #652a5030)
+}
+.advice:not(.welcome) #avatar {animation:nia-rise .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes nia-rise {from{transform:translateY(10px) scale(.92);opacity:.3}to{transform:none;opacity:1}}
+#nia-nav {position:absolute;inset:9px 12px auto;z-index:4;display:flex;justify-content:space-between;pointer-events:none}
+#nia-nav button,#nia-listen {
+  pointer-events:auto;display:inline-flex;gap:6px;justify-content:center;align-items:center;
+  background:#ffffffda;border:1px solid #fff;border-radius:22px;
+  font-weight:600;font-size:13px;color:#603866;padding:9px 14px;min-height:42px;
+  box-shadow:0 3px 10px #6437610c
+}
+#nia-listen {position:absolute;right:12px;bottom:11px;z-index:3;padding:9px 12px;min-height:40px}
+#nia-listen[data-playing=true] {color:#8c2b59}
+#nia-listen:hover,#nia-nav button:hover {background:white;box-shadow:0 3px 13px #68306920}
+#nia-home {padding:0 clamp(7px,4vw,32px) 5px}
+#nia-heading {
+  font-size:clamp(26px,5vw,33px);line-height:1.15;letter-spacing:-1px;color:#412448;
+  margin:15px auto 6px;font-weight:720;text-align:center
+}
+#nia-heading span {color:var(--berry)}
+.nia-caption {text-align:center;color:#705b74;font-size:15px;margin:0 0 18px}
+#nia-form {
+  display:flex;gap:6px;align-items:center;border:1.5px solid #ccadce;border-radius:20px;
+  background:#fff;padding:6px;box-shadow:0 5px 18px #6820540a;transition:border-color .18s,box-shadow .18s
+}
+#nia-form:focus-within {border-color:#a44c86;box-shadow:0 0 0 3px #b557911f}
+#nia-query {font-size:16px;padding:10px 4px 10px 11px;background:none;outline:0;border:0;min-width:0;flex:1;line-height:1.4}
+#nia-query::placeholder {color:#76657a;opacity:1}
+#nia-form button {
+  display:inline-flex;gap:9px;align-items:center;justify-content:center;min-width:46px;
+  font-size:14px;font-weight:650;background:linear-gradient(115deg,#8e356e,#a23674);
+  color:white;padding:0 17px;min-height:46px;border-radius:14px
+}
+#nia-form button:hover {background:#802959}
+.nia-suggestion-title {display:flex;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 3px}
+#nia-hint {font-size:15px;color:#583365;font-weight:680;line-height:1.4;margin:0;letter-spacing:0}
+#nia-hint[data-kind=urgent] {color:#a32642}
+#nia-browse {flex:none;font-weight:600;color:#913361;font-size:14px;padding:9px 3px;border-radius:8px;min-height:44px}
+#nia-browse:hover {text-decoration:underline}
+#nia-suggestions,#nia-library {border:1px solid #e8d7e5;background:#fff;border-radius:16px;overflow:hidden}
+.nia-question,#nia-library summary {
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;
+  min-height:50px;padding:11px 16px!important;text-align:left;line-height:1.43!important;font-size:15px!important;
+  font-weight:500!important;color:#442c4e!important;transition:background .15s
+}
+#nia-library summary::-webkit-details-marker {display:none}
+.nia-question::after,#nia-library summary::after {
+  content:"";width:7px;height:7px;flex:none;border:solid #ae7199;border-width:2px 2px 0 0;
+  transform:rotate(45deg);margin-right:3px
+}
+#nia-library summary::after {transform:rotate(135deg)}
+#nia-library details[open] summary::after {transform:rotate(-45deg)}
+#nia-library summary {font-weight:650!important}
+#nia-library .nia-question {padding-left:22px!important;background:#fcf8fc}
+.advice .nia-question:hover,#nia-library .nia-question:hover,#nia-library summary:hover {background:#f9edf6}
+#nia-suggestions button+button,#nia-library details+details,#nia-library button {border-top:1px solid #f0e6ef}
+.nia-tip {padding:13px 16px;margin:0;color:#624c64;font-size:14px}
+.nia-notice {font-size:13px;color:#7c3c51;display:flex;align-items:center;gap:8px;margin:16px 0 4px}
+.advice .lesson {display:block;padding:17px clamp(8px,3.2vw,24px) 6px;min-height:0}
+.advice .lesson-top {display:none}
+.advice h2 {max-width:none;line-height:1.24;font-size:clamp(21px,4vw,25px);letter-spacing:-.45px;margin:0 0 11px;font-weight:700}
+.advice .message {background:none;border:0;padding:0;margin:0}
+.advice #text,.advice #nia-example {color:#4a3854;font-size:16px;line-height:1.6;margin:0}
+#nia-practice {background:#f7eef9;border-radius:14px;border-left:3px solid #af72b1;padding:12px 16px;margin-top:14px}
+#nia-practice strong {display:block;font-size:14px;color:#73417e;margin-bottom:3px}
+.advice #nia-example {font-size:15px}
+.advice #source {display:inline-block;margin:14px 0 0;font-size:14px;color:#713b85}
+.advice footer {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+@media(max-width:480px){
+  #nia-home {padding-inline:4px}
+  #nia-nav {inset:7px 6px auto}
+  #nia-nav button,#nia-listen {font-size:12px;padding:8px 10px;min-height:40px}
+  #nia-listen {bottom:8px;right:7px}
+  #nia-form button span {display:none}
+  #nia-form button {padding:0}
+  .nia-caption {font-size:14px;margin-bottom:15px}
+  .nia-question,#nia-library summary {font-size:14px!important;padding:11px 12px!important}
+  #nia-hint {font-size:14px}
+  .nia-suggestion-title {margin:7px 0 2px}
+  .welcome .portrait {padding-top:37px;height:calc(var(--figure) + 49px)}
+  .advice .portrait::before,.advice .portrait::after {top:58%}
+  .advice #text {font-size:15px}
+  .advice .lesson {padding-top:14px}
+}
+@media(max-width:340px){
+  #nia-listen {width:42px;height:42px;padding:0}
+  #nia-listen span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #nia-query {padding-left:4px}
+}
+@media(prefers-reduced-motion:reduce){.advice *{animation:none!important;transition:none!important}}

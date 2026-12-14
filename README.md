@@ -1,3 +1,13 @@
+## Pregúntale a Nia · diciembre de 2026
+
+El apartado de asesoría incluye 80 preguntas en diez temas, desde controles prenatales hasta posparto, lactancia, cuidado del recién nacido y bienestar emocional. `nia_knowledge.py` contiene respuestas educativas breves con ejemplos y enlaces a fuentes NHS/CDC. Es una biblioteca local de contenido revisado, no un modelo que genere diagnósticos. Los síntomas descritos, las consultas personales, las coincidencias ambiguas y las preguntas sin cobertura reciben orientación para buscar atención profesional; las señales de alarma reconocidas priorizan atención inmediata.
+
+La pantalla comienza con Nia de cuerpo entero, el buscador y tres preguntas de la etapa seleccionada. «Ver temas» abre el catálogo completo. Mientras se escribe, el navegador propone hasta tres preguntas por palabras, prefijos, abreviaturas y variantes ortográficas. La sugerencia se elige con un toque o con las flechas y Enter. Al enviar una consulta se revisa el texto original aunque se haya elegido una sugerencia. Este reconocimiento tiene límites y no identifica todas las situaciones clínicas.
+
+Cada respuesta se abre sobre la consulta con Nia, su explicación hablada y el ejemplo destacado. La ventana se puede cerrar en cualquier momento. Los contactos del equipo de salud se abren sin esperar a la voz. Las consultas sin coincidencia clara muestran también los enlaces para pedir orientación. WhatsApp solo se abre cuando la paciente elige un contacto y no se envía la consulta automáticamente.
+
+La consulta conserva hasta seis intercambios en la sesión y los elimina al salir. No genera participaciones, resultados de ranking ni informes clínicos. Al abandonar el apartado se desmonta el reproductor. Las respuestas nuevas se añaden en `nia_knowledge.py`; después se ejecuta `scripts/build_voice_assets.py` para generar solo los audios faltantes.
+
 # Vida Nueva - Cuidado Prenatal Inteligente
 
 ## Probar la aplicación en línea
