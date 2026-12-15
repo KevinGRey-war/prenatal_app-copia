@@ -679,7 +679,7 @@ if bg_base64:
 # 🔊 VOZ
 # =========================================================
 
-from voice_feedback import hablar
+from nia_voice import is_muted, voice_switch
 from feedback_examples import example_for
 from additional_questions import ADDITIONAL
 from obstetric_questions import exam_pool, EVENTS
@@ -976,6 +976,7 @@ if st.session_state.fase == "login":
             max_chars=60
         )
 
+        voice_switch('nia_login_voice')
         if st.button("ENTRAR COMO PACIENTE", use_container_width=True):
 
             # Use the same identity in both modules and in guardar_resultado.
@@ -1103,7 +1104,12 @@ elif st.session_state.fase == "test":
     </style>''', unsafe_allow_html=True)
 
     from test_music import show_test_music
-    show_test_music(narrating=st.session_state.resp)
+    if not st.session_state.resp:
+        voice_switch('nia_test_voice')
+    else:
+        # The tutor takes over the switch. Keep the quiz widgets in the same slots.
+        st.empty()
+    show_test_music(narrating=st.session_state.resp and not is_muted())
 
     actual = st.session_state.examen[
         st.session_state.idx

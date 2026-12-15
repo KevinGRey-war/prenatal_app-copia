@@ -46,3 +46,12 @@
 @media(max-width:768px){.pantry-title span{display:block;margin-top:4px}.feedback{padding:16px;line-height:1.65}.foods{gap:10px}.food b{line-height:1.4}.scene{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.food:nth-child(n){transition:none}}
 @media(min-width:769px){.character{scale:1}.scene{padding-top:6px}#board{grid-template-rows:34px 38px 86px minmax(180px,1fr) auto 40px}.feedback{height:max-content}}
+@media(max-width:768px){
+ header{flex-wrap:wrap}
+ #game header .tools{max-width:none;width:100%;display:flex;gap:5px;justify-content:space-between}
+ #game header .tools .soft{padding:8px 5px;font-size:clamp(11px,3vw,13px);min-height:44px;flex:1 1 auto}
+}
+@media(min-width:769px) and (max-width:920px){
+ header .brand .eyebrow{display:none}
+ header .tools{gap:4px}
+}

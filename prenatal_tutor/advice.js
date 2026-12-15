@@ -13,7 +13,7 @@ window.NiaAdvice = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelVoice(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') cancelVoice(); });
 
-  function init(data, send, toggleVoice, silence, prime, reply) {
+  function init(data, send, toggleVoice, silence, prime, reply, changeVoice=toggleVoice) {
     cancelVoice();
     dictation = null;
     cancelKeyboard = null;
@@ -29,7 +29,8 @@ window.NiaAdvice = (() => {
     el('nia-team').onclick = () => { cancelVoice(); send({action:'contacts'}); };
     document.querySelector('.nia-scenery').hidden = false;
     el('nia-listen').hidden = false;
-    el('nia-listen').onclick = el('avatar').onclick = () => { cancelVoice(); toggleVoice(); };
+    el('nia-listen').onclick = () => { cancelVoice(); changeVoice(); };
+    el('avatar').onclick = () => { cancelVoice(); toggleVoice(); };
     if (!data) return;
 
     const predict = NiaSuggestions.create(data);
@@ -47,7 +48,7 @@ window.NiaAdvice = (() => {
       if (!dictation?.supported) return 'Toca «Dictar con el teclado» y usa su micrófono. Te responderé al terminar.';
       return input.value.trim()
         ? 'Al terminar, enviaré el texto y tu dictado juntos. El navegador puede procesar tu voz en línea.'
-        : 'Habla y haz una pausa. Te responderé en voz alta. El navegador puede procesar tu voz en línea.';
+        : 'Habla y haz una pausa. Te responderé al terminar. El navegador puede procesar tu voz en línea.';
     }
     function preview(text) {
       input.value = text;
@@ -226,9 +227,8 @@ window.NiaAdvice = (() => {
     el('nia-example').textContent = sample ? sample[0].toUpperCase() + sample.slice(1) : '';
   }
   function playing(enabled) {
-    el('nia-listen-label').textContent = enabled ? 'Silenciar' : 'Escuchar';
     el('nia-listen').dataset.playing = String(enabled);
-    el('avatar').setAttribute('aria-label', enabled ? 'Silenciar a Nia' : 'Escuchar a Nia');
+    el('avatar').setAttribute('aria-label', enabled ? 'Detener esta explicación' : 'Repetir esta explicación');
   }
   return {init, describe, playing};
 })();

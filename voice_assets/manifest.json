@@ -2508,8 +2508,9 @@
     "bytes": 24607
   },
   "b77749a4c0212fde7b8732543aa5157303dd88be4d1145fe0b0674f613e4f68d": {
-    "seconds": 15.9,
-    "bytes": 95765
+    "seconds": 15.31,
+    "bytes": 92316,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b66a8cb13d73bbcf7dd6f97c9f5c7a9b65e57e4b5251cbca8a826449a45a82ef": {
     "seconds": 29.4,
@@ -2568,588 +2569,734 @@
     "bytes": 167079
   },
   "c1cb576b3f61d27e57ff601bcfbb699c7fe627e3e17f558d87449b27169223de": {
-    "seconds": 15.31,
-    "bytes": 92316
+    "seconds": 15.25,
+    "bytes": 91846,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0f71485e6ca04304f5b9d552675174af3aeb95be345cae28d68e87dbf2780757": {
-    "seconds": 28.46,
-    "bytes": 171154
+    "seconds": 27.66,
+    "bytes": 166295,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "22030e0f45b0039f4f0951400d4fc92ebe4537aa18748dc8dc1ff18e89040167": {
-    "seconds": 27.67,
-    "bytes": 166452
+    "seconds": 27.16,
+    "bytes": 163317,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "30841d4933910be3bb88f1369c12298d3436729ebcc067aa3f508d00f135818c": {
-    "seconds": 27.2,
-    "bytes": 163631
+    "seconds": 26.42,
+    "bytes": 158929,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6b6030818ab64881de010cefaff1d6df6c629de120ba91ec5342da272b302e57": {
-    "seconds": 36.62,
-    "bytes": 220055
+    "seconds": 35.91,
+    "bytes": 215823,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8320425c3f6956dc40a18c044feca7723456da817e54f9789bebbd6a313b9d62": {
-    "seconds": 27.31,
-    "bytes": 164258
+    "seconds": 26.16,
+    "bytes": 157361,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5aa6cd97f6150170c11a910032a5bb94a0ebef3f1e2337534d6021377f9a853e": {
-    "seconds": 31.37,
-    "bytes": 188552
+    "seconds": 29.04,
+    "bytes": 174602,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1e36a4b8ca9004364818afdcbd834e5c4d202a73679ff7a31d86a0e25412b83b": {
-    "seconds": 28.15,
-    "bytes": 169273
+    "seconds": 26.66,
+    "bytes": 160339,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a10a4c63380f67c9f01298393b943c67b701d2276ec367c62ef60d6fb1f464f2": {
-    "seconds": 29.11,
-    "bytes": 175072
+    "seconds": 28.1,
+    "bytes": 168960,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2e52328a1dc5eda9e19083f3b32c7838f2fb6b524dfcc16bb3d73d40100d59dc": {
-    "seconds": 29.41,
-    "bytes": 176796
+    "seconds": 28.3,
+    "bytes": 170214,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d4079ade8f531ecea925265e84471bc2d7d5a56b96575559f8f558761d3c1d64": {
-    "seconds": 23.24,
-    "bytes": 139807
+    "seconds": 20.97,
+    "bytes": 126171,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7cc8722afd99e282f5fa90185748275e6cecb0d4a5fc99f02fc78f15ac034f50": {
-    "seconds": 32.22,
-    "bytes": 193724
+    "seconds": 30.2,
+    "bytes": 181655,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d6a5ba5875479c027e18dbf4584c30c8e52d0d7177e253ef7830df9fb1781fad": {
-    "seconds": 22.76,
-    "bytes": 136986
+    "seconds": 21.24,
+    "bytes": 127895,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ea04841990d4c36462991a8473ffae3199a9fab7967b2fba2f41f6a5b3ee0abf": {
-    "seconds": 28.56,
-    "bytes": 171781
+    "seconds": 27.07,
+    "bytes": 162847,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "452a1985e14cbb56929159310645c9cd55173a2202a7080f792070efe7e184e1": {
-    "seconds": 26.41,
-    "bytes": 158929
+    "seconds": 23.83,
+    "bytes": 143412,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "18df68490b3c6dc722bd2546eef5c1da183067b07dd37824e876011f3d5465f8": {
-    "seconds": 34.42,
-    "bytes": 206890
+    "seconds": 31.91,
+    "bytes": 191843,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "36e003be1f4c6161334018c3a24d7c52965c3366a4009df803017ff8f1ad3d9b": {
-    "seconds": 28.13,
-    "bytes": 169116
+    "seconds": 27.1,
+    "bytes": 163004,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3823f1f9e99eb1dfc3cddf2c783d1deec63724d6db85d742bbefc2d0f944fdad": {
-    "seconds": 36.5,
-    "bytes": 219428
+    "seconds": 34.8,
+    "bytes": 209241,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "523a20cc2829004d8104cd25c0139081827b443cf6f22dfc42e1cfd1fbc18c1c": {
-    "seconds": 34.14,
-    "bytes": 205165
+    "seconds": 32.53,
+    "bytes": 195605,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cbf8afd96ea7b4c4ed2e3da87a4ee898370b90a20541a29ae24447cde75fe2ea": {
-    "seconds": 32.88,
-    "bytes": 197642
+    "seconds": 31.09,
+    "bytes": 186984,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "321df41fe6edebbd46a1257af882fcefa5018a2efc1ee37df17076aad48c8542": {
-    "seconds": 28.96,
-    "bytes": 174132
+    "seconds": 27.52,
+    "bytes": 165512,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cb7e60f11ab6f32601401e642aa55949841b07a15acd464306651db8feeee2d7": {
-    "seconds": 26.24,
-    "bytes": 157832
+    "seconds": 24.27,
+    "bytes": 146076,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c4180bab194f55b55fb13411e04a427df5b623aa95c5b282ca87102f7599373d": {
-    "seconds": 31.12,
-    "bytes": 187141
+    "seconds": 29.1,
+    "bytes": 174916,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c3bb50b015ced219d58e497e036e244405be4688b477f8ed7bda4e313a7d7924": {
-    "seconds": 29.5,
-    "bytes": 177423
+    "seconds": 28.25,
+    "bytes": 169900,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "03f8c3d71d4ba6372dc687d382cd9757a7b0feabb853607abca30ecfbdd145ef": {
-    "seconds": 27.55,
-    "bytes": 165668
+    "seconds": 26.12,
+    "bytes": 157048,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d433e558078c374e3b5b50505f79f337276de56dfa183e3521b991a73cb5dd90": {
-    "seconds": 26.75,
-    "bytes": 160966
+    "seconds": 24.98,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b9c6156a3d116a9bd2bb10cd924a8c997e75a96b11a54d663bd4466bee3a4c12": {
-    "seconds": 28.05,
-    "bytes": 168646
+    "seconds": 26.69,
+    "bytes": 160496,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8627fcbc65eeb0a98a3b9bee371c2fa8bd100eb6ea8eb9d2161581fd7b277658": {
-    "seconds": 25.92,
-    "bytes": 155951
+    "seconds": 24.98,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "13a6d0a5a053e040a6df946f109349cf55b1df18d41a5fecfe9e2351a66f5f7e": {
-    "seconds": 25.57,
-    "bytes": 153756
+    "seconds": 24.39,
+    "bytes": 146703,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a94e7b957aa1760e4d4e02c9dcda43ec87077eab71146058b1e2f7f8053ff76d": {
-    "seconds": 28.38,
-    "bytes": 170684
+    "seconds": 26.93,
+    "bytes": 161907,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a99c0e116ee010027061664bc2af5e4717ddbe3cae6fcb95fc3b63c40510863d": {
-    "seconds": 33.19,
-    "bytes": 199523
+    "seconds": 31.09,
+    "bytes": 186984,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a18e6d0b8014158824b3b3b4c223a2eb10c5fef77d0b4868c07959909549a9f2": {
-    "seconds": 32.67,
-    "bytes": 196388
+    "seconds": 30.42,
+    "bytes": 182909,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "09c3efdfbfd893b1f1acaaffd7a4071dec7000c459f02b01b34dad269bf00f6d": {
-    "seconds": 26.91,
-    "bytes": 161907
+    "seconds": 25.62,
+    "bytes": 154070,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "999f0bdb4a8d5de85eb20ea9fe7da600301542ee078d673d4f80baabbc2484f7": {
-    "seconds": 26.95,
-    "bytes": 162063
+    "seconds": 25.85,
+    "bytes": 155481,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3e3ffed275f3c22e1b16a5fb5b7550ae4a973bb5234070bee2aeaac3d7b9ef63": {
-    "seconds": 26.65,
-    "bytes": 160339
+    "seconds": 25.46,
+    "bytes": 153130,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8caad1a358b394a2569d07cd894820675d0b2b416ce3be899044ff2548264835": {
-    "seconds": 34.48,
-    "bytes": 207203
+    "seconds": 32.2,
+    "bytes": 193567,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ff450a1334498c4c9e2c064e11d8c3a4fed240d3eab56261936e98609f9180b2": {
-    "seconds": 30.9,
-    "bytes": 185730
+    "seconds": 29.74,
+    "bytes": 178834,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bd48cf93e40c69c82b68657d1ecb36f4428ea6132f35c64d0cbb7043cbafea1f": {
-    "seconds": 28.57,
-    "bytes": 171781
+    "seconds": 27.74,
+    "bytes": 166765,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f68585d9f584621a941970adb01035a2b1a578bacdc0e44917ebef138a682562": {
-    "seconds": 26.05,
-    "bytes": 156734
+    "seconds": 25.22,
+    "bytes": 151719,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9e597a993fc35b82139a6bf2760480380eaecb52c5609a139fef086f2f18d835": {
-    "seconds": 28.1,
-    "bytes": 168960
+    "seconds": 27.1,
+    "bytes": 163004,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8880b76fd965c7fb49dbd9e6b84cc5feb732b0015f0c33c680b5331a794d29de": {
-    "seconds": 32.38,
-    "bytes": 194664
+    "seconds": 30.48,
+    "bytes": 183223,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f0747aeaae9e4c6748d934aa3d8ecf9e6f24a44551f898376707044ba80b167a": {
-    "seconds": 28.21,
-    "bytes": 169743
+    "seconds": 27.38,
+    "bytes": 164728,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e5ac01572e8e6ac2fbe5d4c3dd803891fc14eae394ca6c3f36a3419a6b97a586": {
-    "seconds": 28.88,
-    "bytes": 173662
+    "seconds": 27.98,
+    "bytes": 168333,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "62531595a9eb2f0bfc3a9571451204c8d80479ea118d4cc01d262b0ed4b3ece8": {
-    "seconds": 32.75,
-    "bytes": 196859
+    "seconds": 30.49,
+    "bytes": 183379,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "934256926b57a420aa23372fc268c46b7e0ad9f95ff9f423b403a9e1d29a759d": {
-    "seconds": 27.52,
-    "bytes": 165512
+    "seconds": 25.9,
+    "bytes": 155794,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "11451d53815ed97ba800a491ea05ecbe72d7713c81281c52ffa1746e61501998": {
-    "seconds": 28.06,
-    "bytes": 168803
+    "seconds": 26.48,
+    "bytes": 159242,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5ebcb05ee86c872d997a109e87f98ae7abf86a3a35af51168e571521636b3fe8": {
-    "seconds": 29.55,
-    "bytes": 177737
+    "seconds": 28.19,
+    "bytes": 169587,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a82ec1905b27fbc65fc8f899f0a2d42a31cba25e924c0ce70418a4d20f7f80f3": {
-    "seconds": 29.93,
-    "bytes": 179931
+    "seconds": 28.64,
+    "bytes": 172251,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4fdcfb15647f3d51249a5b2975f9193d102ddaf3fb0a7aaf753347579be905b7": {
-    "seconds": 27.09,
-    "bytes": 163004
+    "seconds": 25.61,
+    "bytes": 154070,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3faeaffac8e723771c2fe01b4b8ac6c825d60c19d7bc4b88a1b7e5197a17a47f": {
-    "seconds": 33.55,
-    "bytes": 201717
+    "seconds": 31.56,
+    "bytes": 189805,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0c4886022399395565a950ea574bfc7d43d019e0975a7aa44bff0f9d823a2ef8": {
-    "seconds": 35.61,
-    "bytes": 214099
+    "seconds": 33.74,
+    "bytes": 202814,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "51cd3c7d5ac83cc111eea1d1d770f671f581e5b429583b09c762cfa261c7da9d": {
-    "seconds": 32.06,
-    "bytes": 192783
+    "seconds": 30.4,
+    "bytes": 182752,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b8b55d4ba9ab2ddc1d8d2829923119c290954e1559efb0b671f9073ff41da869": {
-    "seconds": 34.3,
-    "bytes": 206263
+    "seconds": 32.28,
+    "bytes": 194037,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c90c8a75678775adbd252a184f4e58e75d476a56ae516bf7cf768bd9bdc36727": {
-    "seconds": 26.39,
-    "bytes": 158772
+    "seconds": 24.99,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ec18d942f1bd708e14255678d2519276ae6a5302f6e7f5a2b6ade78f7b311cc5": {
-    "seconds": 28.49,
-    "bytes": 171311
+    "seconds": 27.26,
+    "bytes": 163944,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5c1541be296fafd7381dd3ec34be62e102b4d11e0ab27370f72ee4ef1dae8cb6": {
-    "seconds": 31.26,
-    "bytes": 187925
+    "seconds": 30.87,
+    "bytes": 185574,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e2fda06916c434e75e439353125b5f9ac0eebe4dd68fdf68988d26a23f490b17": {
-    "seconds": 32.98,
-    "bytes": 198269
+    "seconds": 31.4,
+    "bytes": 188865,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aac22079646cd0648ebdde0e3b0a8291bd5c57b67564de4e6f87d0376001d2d7": {
-    "seconds": 33.53,
-    "bytes": 201561
+    "seconds": 31.9,
+    "bytes": 191843,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f5f305277530bcca961ba919609a96b2ba61b3ddd21f9fbd38637765e141d2d9": {
-    "seconds": 27.59,
-    "bytes": 165982
+    "seconds": 25.92,
+    "bytes": 155951,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e662b02737017b5ce6efb368aa62fc344840b0c84ae44f6b32c4fd405de18919": {
-    "seconds": 29.29,
-    "bytes": 176170
+    "seconds": 27.86,
+    "bytes": 167549,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a91b5423e643ba2cf2b82be7c40e95c92ac5d3697a1fa88159df1df42c7e21b1": {
-    "seconds": 24.94,
-    "bytes": 149995
+    "seconds": 23.92,
+    "bytes": 143882,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "021cc56154c32d3aceee621ca4c2d9202baa2b1fcacc17de21acc56fea3acc07": {
-    "seconds": 27.97,
-    "bytes": 168176
+    "seconds": 26.49,
+    "bytes": 159399,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8ff99ec37a30a1e21f600608eb27cc0c0de33d8377e6f8adc07174d91fd8822f": {
-    "seconds": 27.59,
-    "bytes": 165982
+    "seconds": 25.48,
+    "bytes": 153286,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "43a88a25030a81fe453867c43b9f59d3c7b36aa8ee012f9af7e9ac7adc67177e": {
-    "seconds": 29.52,
-    "bytes": 177580
+    "seconds": 28.43,
+    "bytes": 170997,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7e5ef2f2d831744e9fad787bde2a1e17eb0c7d2400fefc07546c81e4f24e1b6d": {
-    "seconds": 24.64,
-    "bytes": 148271
+    "seconds": 23.4,
+    "bytes": 140748,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "72feb690e825e1012f9315d4b1c052e411964070240e749131968804ca2aa0e7": {
-    "seconds": 26.83,
-    "bytes": 161436
+    "seconds": 24.94,
+    "bytes": 149995,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f5bd4af6a5681ed4d893b8d74e209e24aa8b80d889dc05fa00ac21adc4b66105": {
-    "seconds": 26.59,
-    "bytes": 159869
+    "seconds": 24.99,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "18cbf7244e9a87709bf0c0eb05af6bc011212fa9678eaee20d23f5c1b69dfece": {
-    "seconds": 28.31,
-    "bytes": 170214
+    "seconds": 26.92,
+    "bytes": 161907,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aedfb53946e825f13ee59fb275c89e8c2ca47c655e75e6aff4d7ed03ad9821f6": {
-    "seconds": 27.95,
-    "bytes": 168019
+    "seconds": 27.15,
+    "bytes": 163317,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bf8547231939f3d33c419b6ba4e8193b3db0cd52fb5457f4b8d94183e1125f34": {
-    "seconds": 27.96,
-    "bytes": 168176
+    "seconds": 27.36,
+    "bytes": 164571,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5bfd8599f498b970788d37c7ceab61e9920ddea59f9355ed971fe1cc7b4d5916": {
-    "seconds": 30.65,
-    "bytes": 184320
+    "seconds": 28.13,
+    "bytes": 169116,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "174da9c74aa8d0c8850235dfe12ebe8d3a58cc464eaeb3279044fb278118534c": {
-    "seconds": 29.12,
-    "bytes": 175072
+    "seconds": 28.42,
+    "bytes": 170841,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "614b2e50c34b10c9a963a633af9f7e839523acc6fc7aec2c5bc51ad4bcb84371": {
-    "seconds": 34.75,
-    "bytes": 208927
+    "seconds": 32.35,
+    "bytes": 194508,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c3731faf130a798b6e32768325b7ad99b37042d6086955d0e57ea1f6e3feb96b": {
-    "seconds": 32.25,
-    "bytes": 193881
+    "seconds": 30.62,
+    "bytes": 184163,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3f997a322506e6a2b3af7db4e4893f8979252fc7f6d08f472f44239a23fa977a": {
-    "seconds": 27.7,
-    "bytes": 166609
+    "seconds": 26.46,
+    "bytes": 159085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "763d36cd6e5ca22d460c6b7b9e1dd4b5619ada7d059b30801ce7ec26085c4c4f": {
-    "seconds": 23.19,
-    "bytes": 139494
+    "seconds": 21.17,
+    "bytes": 127425,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b51842413bdd98e0ac0cdc9ab1a023e537c8b9af9810de9a06d3f6c3afb9b79a": {
-    "seconds": 36.93,
-    "bytes": 221936
+    "seconds": 36.23,
+    "bytes": 217861,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1390f95b9b5fec6755ec97da8a9176badc5b6e0e5419bb1bb61e1305a0b8f6cc": {
-    "seconds": 26.48,
-    "bytes": 159242
+    "seconds": 24.79,
+    "bytes": 149211,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4a9538bb943512feefcf0191003bfcfa87f0d19d7c240f53fa6ea7407e24f720": {
-    "seconds": 26.25,
-    "bytes": 157988
+    "seconds": 24.4,
+    "bytes": 146860,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d3b4d063d15f42139e950ca1fd805017835be8aa7e29b970dd30cd59639b18fb": {
-    "seconds": 25.31,
-    "bytes": 152189
+    "seconds": 23.64,
+    "bytes": 142158,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9ce3998b5c912cf1e2ab09f6b38c00099573f20cc578a018feedbab4979798b2": {
-    "seconds": 25.9,
-    "bytes": 155794
+    "seconds": 24.13,
+    "bytes": 145136,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f6f5ee16fd9a14798b189cf536b62f60666676f98f3825df607ba0cb3d3a3091": {
-    "seconds": 29.28,
-    "bytes": 176013
+    "seconds": 27.13,
+    "bytes": 163161,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "45f1d20b83172a3ea3cfdc155e8190651ab4f3f37d3b8e286430f44c42fe7dcd": {
-    "seconds": 28.74,
-    "bytes": 172878
+    "seconds": 27.75,
+    "bytes": 166922,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e9f24457be2ab1c4585c7f1afa1d1f7832107fd02c7e2e3296ee5892a9eeb701": {
-    "seconds": 30.76,
-    "bytes": 184947
+    "seconds": 29.54,
+    "bytes": 177580,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c2cbcc5854a20d8645de0a2d7408cf4127b989053b41d085e11162ceb9909bf7": {
-    "seconds": 30.53,
-    "bytes": 183536
+    "seconds": 28.43,
+    "bytes": 170997,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2b87fd2e14cb40a1563472c12153cb287c4e77c95bc6cba3bb18531c0e3a6423": {
-    "seconds": 29.49,
-    "bytes": 177423
+    "seconds": 27.87,
+    "bytes": 167706,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a22df9fc94d41d05207f4409cdb1d7cb15c80cdf17e8ceab5f9b72e3f92889a1": {
-    "seconds": 27.27,
-    "bytes": 163944
+    "seconds": 25.88,
+    "bytes": 155637,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "58b8863c232d0cdd14940280c03baf7e0e458c1f4dd902acd7ae8be9f8651ed7": {
-    "seconds": 31.08,
-    "bytes": 186828
+    "seconds": 28.35,
+    "bytes": 170527,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8b036391e73b2b677fbb13d1e33d82066584a2ada100bae830ed68472e20dbf7": {
-    "seconds": 30.78,
-    "bytes": 185103
+    "seconds": 30.05,
+    "bytes": 180715,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "93cb4518e5253cc4aa5aeb3ac49cbe897c7493f446a222925c7055919ecaf52e": {
-    "seconds": 28.79,
-    "bytes": 173192
+    "seconds": 27.72,
+    "bytes": 166765,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4e111cba503fc933012e7c3c4842cc0059b6502f075ccfe2a2322d2ed4cb315b": {
-    "seconds": 27.56,
-    "bytes": 165825
+    "seconds": 26.55,
+    "bytes": 159712,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5650c922cd7d00e4acbe41fe7f7a184a41dedded47461cce0b067359ffa34d4d": {
-    "seconds": 30.55,
-    "bytes": 183693
+    "seconds": 28.58,
+    "bytes": 171938,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3a40c7b8d5f458095483f84cb8e3cb0bfacaa4a6061682bbb5076d22def29362": {
-    "seconds": 26.91,
-    "bytes": 161907
+    "seconds": 24.72,
+    "bytes": 148741,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2b51e47bbaa2e1ede43499ec1e8a244a0db0f415e89f6b23bf256cda1156ad97": {
-    "seconds": 26.79,
-    "bytes": 161123
+    "seconds": 24.64,
+    "bytes": 148271,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0ce5d691187f62c7c180b4446df33a8492984844621d29e0b67feed1a85e0b6c": {
-    "seconds": 26.91,
-    "bytes": 161907
+    "seconds": 25.81,
+    "bytes": 155324,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "54bcf2069133fd40a365784214eef28be27c587c3e19df97c3a46af6fe3a4b45": {
-    "seconds": 28.78,
-    "bytes": 173035
+    "seconds": 26.95,
+    "bytes": 162063,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bd966e7872de510c77cad4085674a1f3037d833047cd8d5ac41467511eb45be5": {
-    "seconds": 25.45,
-    "bytes": 153130
+    "seconds": 23.34,
+    "bytes": 140434,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8f4c7c828c280d1a7b723b944ebf60045d2676d76f8ea1ee4b3dd2d19dda14d9": {
-    "seconds": 24.09,
-    "bytes": 144979
+    "seconds": 21.87,
+    "bytes": 131657,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "00e57e9f0bdfdb0f5f51cb1c03f5845a02fc9ebbfeb5f357d2e29de504606d06": {
-    "seconds": 24.61,
-    "bytes": 147957
+    "seconds": 22.49,
+    "bytes": 135262,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1387c9178671a021e0d9b179f1e2ddf689d1c031853b0ce6f33786b31488f114": {
-    "seconds": 27.02,
-    "bytes": 162534
+    "seconds": 25.79,
+    "bytes": 155167,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "21ac0894461b13cbf84e0f83654b1969c27d9a2cf78e4df0fa5389ee39b4b370": {
-    "seconds": 27.17,
-    "bytes": 163474
+    "seconds": 24.83,
+    "bytes": 149368,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9ce10c3645f11953b3e980c0b88e045e73347f63be9c2012c6929b5016edf6a3": {
-    "seconds": 32.93,
-    "bytes": 197956
+    "seconds": 30.77,
+    "bytes": 185103,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "08b35b536bf87ffb993b38d4beb3f70a5dc36bf9c546a1b852e68a3e74dceba4": {
-    "seconds": 25.67,
-    "bytes": 154383
+    "seconds": 24.31,
+    "bytes": 146233,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b9826f8f33a41c7725b571ae92f6cd7168059b527830a2cd789576c7b287f6df": {
-    "seconds": 29.33,
-    "bytes": 176326
+    "seconds": 28.2,
+    "bytes": 169587,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f187ff43390d9a6aceef20861412a94f09fae10523b91386db2500a479870061": {
-    "seconds": 26.7,
-    "bytes": 160653
+    "seconds": 24.74,
+    "bytes": 148898,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c71c9cfa45790430cf7cfc1dac3e169de8444c4cda68048ad292b333c3940529": {
-    "seconds": 30.79,
-    "bytes": 185103
+    "seconds": 28.41,
+    "bytes": 170841,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5d522c67194cce940a02edffc1fc7233aae35143cd083df0d77677283ff2e8af": {
-    "seconds": 27.77,
-    "bytes": 166922
+    "seconds": 26.65,
+    "bytes": 160339,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8e52822e42aa68a49ad04f0458e6e39851c21085094a4d2ed14b0e3b514e228a": {
-    "seconds": 25.82,
-    "bytes": 155324
+    "seconds": 24.15,
+    "bytes": 145293,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c11c9428579cddec7c759f7ed9a271884b32e382b3ccab366467ec5824377c76": {
-    "seconds": 30.09,
-    "bytes": 180872
+    "seconds": 27.84,
+    "bytes": 167392,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "35d5294b595ccf0d8600d75f7725830a868e26bf76f0f63b9f54a06d6326200f": {
-    "seconds": 30.83,
-    "bytes": 185417
+    "seconds": 28.58,
+    "bytes": 171781,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3560d2546cb86f70d466e0ad4a3efe8f6936d6caca7c3d6225e7e4aa9326f751": {
-    "seconds": 27.24,
-    "bytes": 163788
+    "seconds": 24.73,
+    "bytes": 148741,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "708b12f160b5f599e5da297ced908bf8da332c865497abfd1f4a094eace52e75": {
-    "seconds": 33.39,
-    "bytes": 200777
+    "seconds": 31.27,
+    "bytes": 188081,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "873556fed90a19eb7cf7404220f4be52b9b2fefb6bbb872b30637211b4d6e96f": {
-    "seconds": 30.15,
-    "bytes": 181342
+    "seconds": 27.86,
+    "bytes": 167549,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a8599908d0b6bf32036de6b177b520e297e0cf03cab4f113176b8e9e79d4885d": {
-    "seconds": 26.98,
-    "bytes": 162220
+    "seconds": 25.7,
+    "bytes": 154540,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c352a88124e3ed9f01a1576762bbe1d20d954dbbf72779db49ea76862fb53d91": {
-    "seconds": 29.14,
-    "bytes": 175229
+    "seconds": 26.25,
+    "bytes": 157832,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e710553874f5533ebaf2eba14b8b9b8517965b2304da510193105309569377c6": {
-    "seconds": 27.51,
-    "bytes": 165512
+    "seconds": 24.9,
+    "bytes": 149838,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8af16aa0e2f01763b5aabc5c923fa2c916c03e5b3afc09b996ca5144e3636cc7": {
-    "seconds": 30.2,
-    "bytes": 181499
+    "seconds": 31.45,
+    "bytes": 189179,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "db9c187b76f1571b34ac66e2febd3d50d37ae4f7c16b57a2e0b67614085b1b5b": {
-    "seconds": 26.99,
-    "bytes": 162377
+    "seconds": 25.84,
+    "bytes": 155481,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4d7d352c9c89865a249e87a91ed584d1f840145a86633b6f77fb0e52f20ab7b3": {
-    "seconds": 30.22,
-    "bytes": 181655
+    "seconds": 28.71,
+    "bytes": 172721,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e33f0928c011656a0ac7d104bddeae183f94816d9d03128d7d42d2ec20178baa": {
-    "seconds": 30.41,
-    "bytes": 182909
+    "seconds": 29.12,
+    "bytes": 175072,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c18b6e8c0946e78cac5736e866726dc3d72b5452a116acc30387e2812dab6307": {
-    "seconds": 25.73,
-    "bytes": 154854
+    "seconds": 24.67,
+    "bytes": 148428,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e0c1aa6f31742d8e59b0a80d8c160381e4b1beccb0f1649fb911505ccff33e2b": {
-    "seconds": 29.4,
-    "bytes": 176796
+    "seconds": 27.87,
+    "bytes": 167706,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "992bfe1b64640ce82d121077bc0dda65ba8a6b392906568aefffb2e1e7f10b6f": {
-    "seconds": 25.53,
-    "bytes": 153600
+    "seconds": 24.15,
+    "bytes": 145293,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "14cd25624891c9969a99b17310fc613b764bd6ec7bd6099131987680e5a23824": {
-    "seconds": 27.61,
-    "bytes": 166139
+    "seconds": 25.34,
+    "bytes": 152346,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6bbdaea71d049fbef848a0615afaf6ece5a2fc7f00a1986c4b7bb5d64678821e": {
-    "seconds": 27.15,
-    "bytes": 163317
+    "seconds": 24.56,
+    "bytes": 147801,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1f9aeef36c96293ec0074bb8576987e655b3aa0dfc1f5576cb20342821202e72": {
-    "seconds": 32.29,
-    "bytes": 194194
+    "seconds": 29.73,
+    "bytes": 178834,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d02c82017a690360e58f92684fd5ed7133b8a3e21028542838ab6e26b32a0c9d": {
-    "seconds": 32.08,
-    "bytes": 192783
+    "seconds": 29.59,
+    "bytes": 177894,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0df8b33e49d7ac067f55295f0c4c7845e928a6c75a46bc584fcbff198326e7f1": {
-    "seconds": 28.44,
-    "bytes": 170997
+    "seconds": 26.66,
+    "bytes": 160339,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "92b1fcc7d0e7b6774a7e7dc7c403e459d0b9dae382c8e8a957ead92050db0444": {
-    "seconds": 28.06,
-    "bytes": 168803
+    "seconds": 26.77,
+    "bytes": 160966,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "75fce6ef8599a00d0d680360786d91e77997c3cd648bc83979f7f02aed182224": {
-    "seconds": 25.5,
-    "bytes": 153443
+    "seconds": 24.71,
+    "bytes": 148584,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ce9fe7c0279c326bf1851b15e2032590dceca100ee1d1991588ee4aacc950dde": {
-    "seconds": 30.89,
-    "bytes": 185730
+    "seconds": 28.77,
+    "bytes": 173035,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0f27471ac8edd6e07f5858d0706f3c025896b125bace63ded21082210a5bd858": {
-    "seconds": 24.86,
-    "bytes": 149525
+    "seconds": 22.72,
+    "bytes": 136672,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e87ca21b13be6959d728afdd5e7bbb2eecbbcd949bb6ebade28e9c725b85155c": {
-    "seconds": 28.02,
-    "bytes": 168490
+    "seconds": 26.9,
+    "bytes": 161750,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b281ca83cc83a61f5041cfe0951f2906867586f7341f7f99920a163291f0c84d": {
-    "seconds": 28.02,
-    "bytes": 168490
+    "seconds": 26.81,
+    "bytes": 161280,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bc0b998d4eea40342cd1de9b7546853adeb38b0b5e7056599104dad9d549e973": {
-    "seconds": 29.73,
-    "bytes": 178834
+    "seconds": 26.72,
+    "bytes": 160653,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bf9a4b7ffd65318e494556a1ebb3fed65e7009f1f7b374b2ea0cdbfe8b0e1382": {
-    "seconds": 29.8,
-    "bytes": 179148
+    "seconds": 28.37,
+    "bytes": 170684,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b02f9b19c988ec11f894bf24170c6225e73475447f3b9c63ca9bcef241b21733": {
-    "seconds": 28.41,
-    "bytes": 170841
+    "seconds": 26.07,
+    "bytes": 156734,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b8afa58e86e85e21616f2a7d5600fadaba37d07676cc4f2fd2f3c2073b1279bd": {
-    "seconds": 31.01,
-    "bytes": 186357
+    "seconds": 30.09,
+    "bytes": 181028,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "233a27b92a640c8eb39ad38596d248edbc885c6e623a8a8a245f741dccbe4ea2": {
-    "seconds": 28.85,
-    "bytes": 173505
+    "seconds": 27.75,
+    "bytes": 166922,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5bcde31ea4db969d9c1ed7bb255b44af947ac802e7c4e2477790f90b13efa7d2": {
-    "seconds": 22.52,
-    "bytes": 135419
+    "seconds": 21.19,
+    "bytes": 127582,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6a61d2e1595330aaa1dc2e7836bd68535750f85fe841d7fdc39e8649907b5d02": {
-    "seconds": 27.05,
-    "bytes": 162690
+    "seconds": 25.58,
+    "bytes": 153913,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a2a3e148de0fdb07a360dbff2a650f15bea6095a42030bacad7e251c709f0c96": {
-    "seconds": 30.34,
-    "bytes": 182439
+    "seconds": 29.09,
+    "bytes": 174916,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d58dc166ed3196a579751121d11bdf68bafb48d8d2c9f7e99ec3bfa11c9e12a7": {
-    "seconds": 31.13,
-    "bytes": 187141
+    "seconds": 31.98,
+    "bytes": 192313,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d6b08881b4d459d4f12c26e6f8531e41dec95e1d581ae93b8fcd3c2baf5a3216": {
-    "seconds": 28.1,
-    "bytes": 168960
+    "seconds": 25.9,
+    "bytes": 155794,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0d15e9e142898c5b109f16b809c4b8919ad59510ac715b68efd65153f8d46ba2": {
-    "seconds": 32.79,
-    "bytes": 197172
+    "seconds": 31.17,
+    "bytes": 187454,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cc728f8fd2e4adf95a5495381674dd80fe2e9c61329ed2bb61b89b0183f89878": {
-    "seconds": 12.49,
-    "bytes": 75389
+    "seconds": 12.46,
+    "bytes": 75076,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ea6a3e409039c11679f0dd0d26ded3828e997a9379db6564829e0cf299c7d6bd": {
     "seconds": 12.54,
@@ -3160,1699 +3307,3077 @@
     "bytes": 77113
   },
   "f93ee45910e78c99213fc1a2039cbac2db88c2e30409de14762292ee9ec63d68": {
-    "seconds": 15.76,
-    "bytes": 94981
+    "seconds": 15.48,
+    "bytes": 93257,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b1a1346dbacb158775d5ef8a189f0046bd7fcb43ce58b89b340fd084fc663714": {
-    "seconds": 17.18,
-    "bytes": 103445
+    "seconds": 16.7,
+    "bytes": 100623,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5310854d4ad2e745bd63e678d8a55eae55033b4eed0f05376ab2e8fec062d269": {
-    "seconds": 18.04,
-    "bytes": 108617
+    "seconds": 16.79,
+    "bytes": 101094,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6befa1ec9b572aefea7b1eb5ec2748777f1cebdd1ad2d3dc797a23c49409d082": {
-    "seconds": 22.0,
-    "bytes": 132441
+    "seconds": 20.66,
+    "bytes": 124290,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2acd7b94fe5795c52f28eb2d96137b20fd7e4928c411c9caa3470518a05b6e87": {
-    "seconds": 20.16,
-    "bytes": 121312
+    "seconds": 18.87,
+    "bytes": 113632,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "78813d2ae1169a45f356da84ff122a36921d53d5da559beabc425fef1f0af0b7": {
-    "seconds": 15.59,
-    "bytes": 93884
+    "seconds": 14.6,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1aab293b331a34e28cf15e61e3e196ae7fbcd4a5fd15762dc10d7458c9fc3a48": {
-    "seconds": 15.67,
-    "bytes": 94354
+    "seconds": 14.24,
+    "bytes": 85890,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b27198d6e35e35a3d54bdb43bebef3ca74c3d557bb01a1bc1e3b80d54bac85b3": {
-    "seconds": 19.93,
-    "bytes": 120059
+    "seconds": 19.1,
+    "bytes": 115043,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "36150c37cb4bf3f189bceb804858a4a42d42278c2cac35559df15fc3d56fc2c5": {
-    "seconds": 16.66,
-    "bytes": 100310
+    "seconds": 15.26,
+    "bytes": 92003,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7d49f95a9ced6f08726a7fb6b0006ec3475a3c1318e137ad820ca53c2797aca4": {
-    "seconds": 17.91,
-    "bytes": 107833
+    "seconds": 17.21,
+    "bytes": 103601,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "68ccfe9f0a1c16e2a59b0573ae8390c7ad7384254bdf3039c0116dba07b66aa5": {
-    "seconds": 25.47,
-    "bytes": 153286
+    "seconds": 23.54,
+    "bytes": 141688,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "768903d73baac198d7a44c342100525ebf952a203429ac15f88f6cb8f694559b": {
-    "seconds": 17.38,
-    "bytes": 104699
+    "seconds": 17.25,
+    "bytes": 103915,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "13f23c082f1eb8031605adc0b4058237d614e32ab879156e19ad8892bcd684fc": {
-    "seconds": 16.09,
-    "bytes": 97019
+    "seconds": 15.57,
+    "bytes": 93884,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ae4788538aa06b77f9e230403f5bbea63b95ea521471328b6afa1d88951aff41": {
-    "seconds": 15.52,
-    "bytes": 93570
+    "seconds": 14.31,
+    "bytes": 86204,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e414b1727f67524929e4b99ee57841888d13c084993b190d178dc956ac189134": {
-    "seconds": 18.74,
-    "bytes": 112849
+    "seconds": 17.64,
+    "bytes": 106266,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1546ee2262d1371860f591bc923001429aff4f73e3c765edaf1a6def65377e6e": {
-    "seconds": 19.0,
-    "bytes": 114416
+    "seconds": 17.84,
+    "bytes": 107520,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a05843c43689aa0a678aa71c8e4d37a7b73a7f8b53d18552c4d098015ed8e1e2": {
-    "seconds": 18.94,
-    "bytes": 113946
+    "seconds": 17.83,
+    "bytes": 107363,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "49a8ef3e4e99b49816e4e01b513338a6d14b41b80ded57792de55afb111790e2": {
-    "seconds": 19.77,
-    "bytes": 118961
+    "seconds": 19.13,
+    "bytes": 115200,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b094e3ec828d12c6d7a3f6df76ca22179b1fe430f3029be4088b2dff6b9339c9": {
-    "seconds": 19.89,
-    "bytes": 119745
+    "seconds": 18.91,
+    "bytes": 113789,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "accc24805fd162810f71a74be6bd70873eb76fe887cf3c7ef0a18a85907d3572": {
-    "seconds": 20.19,
-    "bytes": 121469
+    "seconds": 18.7,
+    "bytes": 112535,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e4e22b760cb56ad06e7124037fc90bae5703e1fafd2c4fb267c5ff4e8d46e495": {
-    "seconds": 16.59,
-    "bytes": 99996
+    "seconds": 15.8,
+    "bytes": 95294,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ad227ccda43fc6e267e0ca515fd64d79763e7a88d0c9f9a30b6c9bd3b473e87b": {
-    "seconds": 18.32,
-    "bytes": 110341
+    "seconds": 17.69,
+    "bytes": 106579,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5bc920f821640874f0be67aaaa536dd13687a37f02067d5401a68dade07ab4fc": {
-    "seconds": 16.63,
-    "bytes": 100153
+    "seconds": 16.16,
+    "bytes": 97332,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "22806d30dad08034b5de1bf42a240b376495b6b431ae4bbc3d11cbef9e6ebed0": {
-    "seconds": 21.44,
-    "bytes": 128992
+    "seconds": 21.08,
+    "bytes": 126955,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "80897ea3a24a97c26e4bafed761146ce878c6c02ccd00caf9ee36c19f87eeaf8": {
-    "seconds": 24.89,
-    "bytes": 149681
+    "seconds": 23.3,
+    "bytes": 140121,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "914bc8d1816b3ae90cf7441409926501db74cb49c7c429d38a78ab72d0a773d4": {
-    "seconds": 23.46,
-    "bytes": 141061
+    "seconds": 21.83,
+    "bytes": 131343,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "eabb31507259a2d3a4c49d6dca1993aeeb9d5bc251c8909bd8e548194bc0dc36": {
-    "seconds": 18.65,
-    "bytes": 112222
+    "seconds": 18.09,
+    "bytes": 108930,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4248efac5a959ec17b8b39dad96df4e4f01a1441a782f7a6c7a1e8c8892bae08": {
-    "seconds": 20.73,
-    "bytes": 124761
+    "seconds": 21.75,
+    "bytes": 130873,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a72c2137f414e51c3446a949bec39979536f3dfb77283db8d6ec95f0dc675de4": {
-    "seconds": 17.6,
-    "bytes": 105952
+    "seconds": 16.57,
+    "bytes": 99840,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f0a217c5542dcf4330ab300d2602f8f69cd37678b132553416994adcf44e623c": {
-    "seconds": 17.26,
-    "bytes": 103915
+    "seconds": 16.33,
+    "bytes": 98272,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bec7fcd1d3f6ff480f050e77082e19ce68e254e638899cf1bf990d9dc010f1d4": {
-    "seconds": 17.48,
-    "bytes": 105325
+    "seconds": 16.29,
+    "bytes": 98116,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7f067ec0a922ffd87c77db6811ee4f39f408ce8504cd261549119bec77db77e2": {
-    "seconds": 18.77,
-    "bytes": 113005
+    "seconds": 17.7,
+    "bytes": 106579,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4b6afa8c9b18641fce9d807aef5b11faba6949c0e2d23702df886ee62db50804": {
-    "seconds": 16.41,
-    "bytes": 98899
+    "seconds": 14.92,
+    "bytes": 89965,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "918080f05322c6735026ab5522a01e3e1cac47eec0c53b2f674e9bde5f0a3e58": {
-    "seconds": 22.06,
-    "bytes": 132754
+    "seconds": 20.73,
+    "bytes": 124761,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "02560ef2ff17048506a13b21a04342e4880a3b3cb6f617bf9a3ffd7c4b3edbfe": {
-    "seconds": 15.84,
-    "bytes": 95451
+    "seconds": 15.17,
+    "bytes": 91376,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1d68fc66feffe12b6456e7d0cc4231b9d3f5123e4f76e792efdc93875af667de": {
-    "seconds": 16.76,
-    "bytes": 100937
+    "seconds": 14.75,
+    "bytes": 88868,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4bb5c79e223c534e8d211d74da98ce0b845ac5e68f88187d8d01b4c8431beb3d": {
-    "seconds": 16.21,
-    "bytes": 97645
+    "seconds": 14.6,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c8d03e3093adae50350461fc0c745c911dffaa4f7401439a46853ca069e9c600": {
-    "seconds": 20.87,
-    "bytes": 125544
+    "seconds": 19.42,
+    "bytes": 116924,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bdf1123df0d58b97d9e06a685e6fc05a1a668e59e0789d4ed9f73ebd38d6962a": {
-    "seconds": 16.15,
-    "bytes": 97332
+    "seconds": 14.86,
+    "bytes": 89495,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a497c659f682d41b189d144a87c96d7d64a5bbd955396f4d90186f77d1cfd3c4": {
-    "seconds": 16.74,
-    "bytes": 100780
+    "seconds": 15.8,
+    "bytes": 95294,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4494c726e8f47450700c0c01e439c2697283308f59a058949501725b26d9e93b": {
-    "seconds": 17.24,
-    "bytes": 103758
+    "seconds": 17.04,
+    "bytes": 102661,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "57db6f8f87166a074a4f109af92d67f45c4dea9d4deacfcc04adf0101fc92760": {
-    "seconds": 23.02,
-    "bytes": 138553
+    "seconds": 21.37,
+    "bytes": 128679,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "25cae8ecc92e0631952e93fdc8ecbbd33e9d80184d6a3c9d70b381c05fe68662": {
-    "seconds": 18.2,
-    "bytes": 109557
+    "seconds": 17.24,
+    "bytes": 103758,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0a0f652eeda31b52ed580a29463797835caa22c255acb220fae099600f506335": {
-    "seconds": 26.71,
-    "bytes": 160653
+    "seconds": 26.14,
+    "bytes": 157205,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "86683cde97ebc3d620913210746722f87e948dca39af03f8c486fab9ba215467": {
-    "seconds": 20.97,
-    "bytes": 126171
+    "seconds": 20.68,
+    "bytes": 124447,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3ce7d1ebaa68497db4ab200dd8755b51171075f2915c6fa3ea13ebd202b4e2db": {
-    "seconds": 17.2,
-    "bytes": 103601
+    "seconds": 16.31,
+    "bytes": 98272,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "83e7811c9ce19f1c026b973948439cf0366a91a93fe16dd561436cc983f1a3aa": {
-    "seconds": 18.15,
-    "bytes": 109244
+    "seconds": 17.3,
+    "bytes": 104228,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e84c2a3ac87b9b62935e6b8dac8d9d3c548818f1520801f7a0e1c2d39b28f9c3": {
-    "seconds": 19.72,
-    "bytes": 118648
+    "seconds": 17.99,
+    "bytes": 108303,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e456fb2c5adf7cb4bdecd31f1a55afa0f91b6a4015e8da540007d57b19e7a440": {
-    "seconds": 18.65,
-    "bytes": 112222
+    "seconds": 17.01,
+    "bytes": 102504,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "02eb46cb9dd923ee762e8d7a18b0035234599e1efb681370cf5dc518aed47ccc": {
-    "seconds": 16.8,
-    "bytes": 101250
+    "seconds": 16.0,
+    "bytes": 96392,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "179e4cb1696c850d44336f93ab3b1eeea4eacd1cedf037b9818eb6af0da9d2be": {
-    "seconds": 22.36,
-    "bytes": 134635
+    "seconds": 21.08,
+    "bytes": 126798,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "813e25028f7a2cac9cfa448009817a3a02ae23599257036c7ad82ae9d93620f0": {
-    "seconds": 17.07,
-    "bytes": 102818
+    "seconds": 15.13,
+    "bytes": 91219,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "869faacc6969aa9ea326312eb230799268bf7fc90177a485c7a48406b99b2967": {
-    "seconds": 18.01,
-    "bytes": 108460
+    "seconds": 16.84,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cf8afb5049b7e974b93361ff4ac33888c270026e3479d169c57da55efb551ab6": {
-    "seconds": 17.51,
-    "bytes": 105482
+    "seconds": 16.1,
+    "bytes": 97019,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0c3f226d210d40d4e98a32f783578de93a5c226b510bfbc9e6b4a27cb16885fd": {
-    "seconds": 15.93,
-    "bytes": 95921
+    "seconds": 14.96,
+    "bytes": 90122,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "997a1d399e1b7650ca6a373e9a0ad0b007d439257532f91bea646e610b666354": {
-    "seconds": 17.29,
-    "bytes": 104072
+    "seconds": 16.23,
+    "bytes": 97802,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b1a38a6c518f81c4bdc6a7526eea7cdceac9ca2ec351f6f7c4ea079ee0b4181a": {
-    "seconds": 23.11,
-    "bytes": 139023
+    "seconds": 21.19,
+    "bytes": 127582,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "da12f4adfdcdedf1071fbb5bebcced96a6cb697d919b03b193b2092a69637f8a": {
-    "seconds": 18.28,
-    "bytes": 110028
+    "seconds": 16.93,
+    "bytes": 102034,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a965d951b4e9dacc18049eab76f30d87de1fc0d08a1d83617c28cc5104980bf5": {
-    "seconds": 20.06,
-    "bytes": 120842
+    "seconds": 18.57,
+    "bytes": 111752,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "26591ff5d4a69d42598a994147ea6cf86178baca2e4ff4dda454516de6d721d4": {
-    "seconds": 18.37,
-    "bytes": 110654
+    "seconds": 16.28,
+    "bytes": 98116,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "39f3e1620f90dbfc04c455e56a8ac272a2104ee4501e530d2f8692ff7c49dcd3": {
-    "seconds": 17.27,
-    "bytes": 104072
+    "seconds": 15.91,
+    "bytes": 95921,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e002f89d7bae3041675ef09c8c2254063599d9d84d2a19f5d714dd35a24f8b0d": {
-    "seconds": 21.51,
-    "bytes": 129463
+    "seconds": 19.32,
+    "bytes": 116297,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f6606cf2266011a07c1c53ccb3d1e73f230a8a85777eef89eef76c6b2b52a3a4": {
-    "seconds": 17.3,
-    "bytes": 104228
+    "seconds": 15.54,
+    "bytes": 93570,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4cc0c0aacf22fb384b0b93b078d411e25473dc27479d28063fc38904a9724d84": {
-    "seconds": 16.6,
-    "bytes": 99996
+    "seconds": 15.48,
+    "bytes": 93257,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0f576ac65fe20b5c62427274e3b1a9cf7613b83c216589469e8d956a5e559631": {
-    "seconds": 16.99,
-    "bytes": 102348
+    "seconds": 15.57,
+    "bytes": 93884,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b098e2ec388a34a78118b7e3e0163520b64265e57934dd06182a012cab706ac9": {
-    "seconds": 19.62,
-    "bytes": 118021
+    "seconds": 17.39,
+    "bytes": 104699,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fffc6534685fd071e96d02cc33ec2bd6ec99883064d9868b350624ffd1d80f57": {
-    "seconds": 22.84,
-    "bytes": 137456
+    "seconds": 21.09,
+    "bytes": 126955,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "021833223cee0fb0a716f7b5bca41751be89e19559099f676b17eade853c545a": {
-    "seconds": 18.92,
-    "bytes": 113946
+    "seconds": 17.45,
+    "bytes": 105169,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0810cf321e9417905858aa3a547d7ee94d4293c5af5e4cb046d61c3c4a6d5399": {
-    "seconds": 17.48,
-    "bytes": 105325
+    "seconds": 16.73,
+    "bytes": 100780,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9e4ce2f935771bff8686f8929a66679a3954f0651bc338b5e7a7f0930bf50ff3": {
-    "seconds": 18.88,
-    "bytes": 113632
+    "seconds": 17.82,
+    "bytes": 107363,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b2b613fb0d725cfdfee25f5934e86ee7acc4e3ded2f6314a92e0192064b58420": {
-    "seconds": 25.33,
-    "bytes": 152346
+    "seconds": 23.76,
+    "bytes": 142942,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7cf3a8a46779f53be62f50f1d4bc4960c59bea8719a758cdcbb6216870cdbc6a": {
-    "seconds": 19.81,
-    "bytes": 119275
+    "seconds": 18.83,
+    "bytes": 113319,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "667949ba223e96dc92c802cfa58836b38154981d142645bab3ecfe6546e7bc4d": {
-    "seconds": 26.75,
-    "bytes": 160966
+    "seconds": 24.98,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0901f0bfe2a0e3c24a6c85ff5141dcc5b39edf46c59188dbcfa77a22fde62afc": {
-    "seconds": 18.11,
-    "bytes": 109087
+    "seconds": 16.74,
+    "bytes": 100780,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cb3588f8a61edba8f6e03d53ab980f12d73eae02dea09e13cefdd5c820e0437b": {
-    "seconds": 23.2,
-    "bytes": 139650
+    "seconds": 22.84,
+    "bytes": 137456,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9530168a46bcbfdceb2030ed6f20bfa74f80951629ffacfea9d43b4fccbf917a": {
-    "seconds": 23.74,
-    "bytes": 142785
+    "seconds": 23.53,
+    "bytes": 141531,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ea861a601ce3a1740e08e08929ee83b1c768f028bc401df571873a719021686b": {
-    "seconds": 25.2,
-    "bytes": 151562
+    "seconds": 25.44,
+    "bytes": 152973,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3bf36db09d693e1799d95ac7310d0588b31cbe94a95fb114c1f02ed9ab894d8d": {
-    "seconds": 24.15,
-    "bytes": 145293
+    "seconds": 24.16,
+    "bytes": 145293,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ccf5f268ebf6bbd349b1db5703ad942fbeb94b10c5906b0eefeddce6085eb602": {
-    "seconds": 24.97,
-    "bytes": 150308
+    "seconds": 24.33,
+    "bytes": 146390,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b2662ce670f8639bde6a368a685a8db9dc57880bfd31bf27ec7d94b46ee6d57b": {
-    "seconds": 23.66,
-    "bytes": 142315
+    "seconds": 23.03,
+    "bytes": 138553,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "423c1942bc6a7f3aa9d5bc2279e7c1e245eb4d40cf8f20d67f0f7779a5f254f0": {
-    "seconds": 25.4,
-    "bytes": 152816
+    "seconds": 24.36,
+    "bytes": 146547,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8b26993be0ecc0c9be5c2f57afca6c2ce7c7091ae215327cbbf6ad684f487681": {
-    "seconds": 23.65,
-    "bytes": 142315
+    "seconds": 23.33,
+    "bytes": 140277,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d5033f86970158c55ed49f0a4f4978eb6f1e2236a256749846e6b7fab38f1c36": {
-    "seconds": 24.17,
-    "bytes": 145450
+    "seconds": 24.55,
+    "bytes": 147644,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e9dffead3bcb6a9d3b22ad08d43717776befeca3eedf405d0f088e8b9c80ce55": {
-    "seconds": 26.13,
-    "bytes": 157205
+    "seconds": 26.6,
+    "bytes": 160026,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6fcfcaee5273e495d83fd1b4ce8ab6551f21e10d92a925bcae929deff1646b25": {
-    "seconds": 22.76,
-    "bytes": 136986
+    "seconds": 21.69,
+    "bytes": 130560,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fc71688fc7810032e647bdb77f6e4033a8792e99d81e8e6c0cb6a61a3dcad04a": {
-    "seconds": 22.93,
-    "bytes": 137926
+    "seconds": 22.34,
+    "bytes": 134478,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "054538f143655a46dc601aa340b760749041c622685c65d69d0f1c98f9a4b64b": {
-    "seconds": 23.47,
-    "bytes": 141218
+    "seconds": 22.37,
+    "bytes": 134635,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "67e8e20263028ac86cb9c5e06432050f54e10e511907d293b8ec2976f11e8657": {
-    "seconds": 23.36,
-    "bytes": 140591
+    "seconds": 22.91,
+    "bytes": 137926,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d1a188b3fef917d4b6295446c85729d510daafdce0bd0beb54cee33537283991": {
-    "seconds": 23.85,
-    "bytes": 143412
+    "seconds": 23.58,
+    "bytes": 141845,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f4a797eca446ee388ad4df36352bd3f1dd0b1f8c6c4bf0f45913fec359da5e68": {
-    "seconds": 21.62,
-    "bytes": 130090
+    "seconds": 20.92,
+    "bytes": 125858,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ae16203b0cb3a7acb2c76958b6bc2bebe7e0f9994b44543d8754433ad6626916": {
-    "seconds": 21.15,
-    "bytes": 127268
+    "seconds": 20.05,
+    "bytes": 120685,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "98a4f969329dbd656f1950084e2578007299385d13c3d44b8e2529f9c81b67a1": {
-    "seconds": 26.53,
-    "bytes": 159556
+    "seconds": 26.09,
+    "bytes": 156891,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ae162ff280f39ab02defd314f40b8bad68531a4917fcc6924a618c795f97d56d": {
-    "seconds": 24.16,
-    "bytes": 145450
+    "seconds": 23.71,
+    "bytes": 142628,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "13c2e77cd58a93d2134ec7785e72f6adfab39bd82a5ad1f8cedfe1942c18b403": {
-    "seconds": 26.41,
-    "bytes": 158929
+    "seconds": 27.41,
+    "bytes": 164885,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2d42c4e34419e1215f583f5f264cb1fd82ea76a0342b2c27e8797a12a38bca0b": {
-    "seconds": 25.58,
-    "bytes": 153913
+    "seconds": 24.65,
+    "bytes": 148271,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0d31e2c85a4476986e53f05a40502a41254a453667f99221f75e244ec26e9b07": {
-    "seconds": 8.63,
-    "bytes": 52192
+    "seconds": 9.13,
+    "bytes": 55170,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b9d085f10f839828c4c9c70b6d1a03e9b9a2e1fd3e38485aca440aa4b59edb79": {
-    "seconds": 6.43,
-    "bytes": 39027
+    "seconds": 6.27,
+    "bytes": 38086,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cadbe8ae3e0a1dd6101b438aadf952b85c809d6ccb63f2cbedb847fefc4d98b2": {
-    "seconds": 9.11,
-    "bytes": 55014
+    "seconds": 8.87,
+    "bytes": 53603,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e5b9e7823cb3cfea5082fc6df0725611889b49926cacc9566c070183289ac2be": {
-    "seconds": 8.31,
-    "bytes": 50155
+    "seconds": 8.08,
+    "bytes": 48901,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bdef87ef4e0ce4f5f139c9aa559a5af2f3fe1690b539082e4d12b12efdfc4727": {
-    "seconds": 8.3,
-    "bytes": 50155
+    "seconds": 8.21,
+    "bytes": 49685,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "68bdc05f3dccdf7fc00f3613cc73eccaaa30b359584fd0e28dba5a64ec2d29e3": {
-    "seconds": 6.89,
-    "bytes": 41691
+    "seconds": 6.7,
+    "bytes": 40594,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "58a509dbda02a6cbe1b990f594ded8fe4b9ac488f67a3ff41fcef825d5881736": {
-    "seconds": 11.64,
-    "bytes": 70217
+    "seconds": 10.89,
+    "bytes": 65672,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4312d4b7a5617fadea393bb4680cc9245f4b964a76bd67cbc89d8297c422a248": {
-    "seconds": 7.77,
-    "bytes": 47020
+    "seconds": 6.88,
+    "bytes": 41691,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8ad7cac09e6538970be0c1f0c386bd2f1bbc313eaeb44d6bda4f54a4e4e018f1": {
-    "seconds": 23.66,
-    "bytes": 142315
+    "seconds": 22.09,
+    "bytes": 132911,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f282cc273e15da4c44401aa7adb81d4308c9ad52a6ec9a127033e5ca2fed77d3": {
-    "seconds": 23.59,
-    "bytes": 142001
+    "seconds": 22.06,
+    "bytes": 132754,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "668e64efad0db4fe2fac96b89dfc4f8854db2dad7984b3d49ee20e8c39450608": {
-    "seconds": 23.56,
-    "bytes": 141845
+    "seconds": 22.15,
+    "bytes": 133224,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aa86b9bbdce930aa52438fa689f943cfd36b7bce7c3ebdb3c0d77873b7dc7f60": {
-    "seconds": 27.36,
-    "bytes": 164571
+    "seconds": 25.34,
+    "bytes": 152346,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4fe64e49a39a4c8f3deb0ca82b07496241d02142d7cdfb858dd94f38419d187b": {
-    "seconds": 27.29,
-    "bytes": 164101
+    "seconds": 25.39,
+    "bytes": 152659,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1ca0c812e3effa0edd247d1d91511afbecbe7207062bb005c83c905b60b4c64d": {
-    "seconds": 27.26,
-    "bytes": 163944
+    "seconds": 25.34,
+    "bytes": 152346,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f213aa2bc9766954c58f33fa220cdcee5e51623192e738897484bc597c12d108": {
-    "seconds": 27.3,
-    "bytes": 164258
+    "seconds": 25.02,
+    "bytes": 150465,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d0194ab621b276c9b0ea79685ffa07ff778cd637769d3524d1626b549235979a": {
-    "seconds": 27.24,
-    "bytes": 163788
+    "seconds": 25.07,
+    "bytes": 150779,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aa321ed7a4d608be26ec3c08c43e316a95723a43a29580feeb82f017e93bf305": {
-    "seconds": 27.21,
-    "bytes": 163631
+    "seconds": 25.24,
+    "bytes": 151876,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "19d822fe6c4cacca9d389ae4ea2127c166907905a550768fa232e9ad27f92e2a": {
-    "seconds": 27.26,
-    "bytes": 163944
+    "seconds": 25.44,
+    "bytes": 152973,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "73816962e097753742000a62472a12ca699e082a3e1ef3841977f40ad88d4ee5": {
-    "seconds": 27.19,
-    "bytes": 163631
+    "seconds": 25.11,
+    "bytes": 151092,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "44fa05c53bacf4cf3c8320582178b5437f121c622b03f93d333a342ec9e82b4d": {
-    "seconds": 27.16,
-    "bytes": 163317
+    "seconds": 25.44,
+    "bytes": 152973,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9fbe3af9346b1899d020af247cd400b071b4f73c51738f2e49fd124190872bbf": {
-    "seconds": 6.71,
-    "bytes": 40594
+    "seconds": 6.55,
+    "bytes": 39654,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "65d1689cf3a33d1f55078d89fbc5de88b44dfc7f7f0b426077f063d21187a8e1": {
-    "seconds": 18.17,
-    "bytes": 109401
+    "seconds": 17.2,
+    "bytes": 103601,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "621378b11ae2de7a38d2e721ab9ac934a1f9968fd9e414636b31aab59e279c50": {
-    "seconds": 17.58,
-    "bytes": 105952
+    "seconds": 17.3,
+    "bytes": 104228,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6664fe27fa10fa1827653f215a24a649729adbeeeb13df7e8f6e5643a9424a15": {
-    "seconds": 14.76,
-    "bytes": 88868
+    "seconds": 14.41,
+    "bytes": 86831,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1d5ceba23557c8dbf9d03b5d847382ff967ce677b3915cda6afb3c84489dacd6": {
-    "seconds": 10.9,
-    "bytes": 65828
+    "seconds": 10.94,
+    "bytes": 65985,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e545d7e08f011892b4e3fa2857e1f502023afb678619f3df677a0280f102e180": {
-    "seconds": 11.38,
-    "bytes": 68650
+    "seconds": 10.64,
+    "bytes": 64261,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "687db8f021475b892c6d5f7b8691bd2885d411955ffb71204d136a442b2eca51": {
-    "seconds": 10.58,
-    "bytes": 63791
+    "seconds": 10.09,
+    "bytes": 60970,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "248efe4c913828ed2175bdffdb0c7fafbc2c5eb60aeeb75af9493d771fb7e2f8": {
-    "seconds": 10.57,
-    "bytes": 63791
+    "seconds": 10.05,
+    "bytes": 60656,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ec9a53ed2ca263bd37e7ea94a53a9893d08807dfbb0d4f258636ff95266de3b8": {
-    "seconds": 10.04,
-    "bytes": 60656
+    "seconds": 8.9,
+    "bytes": 53760,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f064016774ef16ef338fc7aa97f692594cea4ace171785e17eaf7c35cf0760d2": {
-    "seconds": 8.98,
-    "bytes": 54230
+    "seconds": 8.59,
+    "bytes": 51879,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "81f2b3dce25758930eaf72523e760b8256da5e60e1a5fa42921a64fdfd7513d7": {
-    "seconds": 18.03,
-    "bytes": 108617
+    "seconds": 17.36,
+    "bytes": 104542,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8cdfbf9f8eed4a9b5b3c48116c820ec23f53dbb1370662c38ed6b6fbe21cc60b": {
-    "seconds": 19.45,
-    "bytes": 117081
+    "seconds": 18.63,
+    "bytes": 112222,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9fab3f344b06041e6bab3a39b73ca020fca4053801cd72196218f7033a61bb7f": {
-    "seconds": 17.77,
-    "bytes": 107050
+    "seconds": 16.88,
+    "bytes": 101721,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "970eba4bb56bc7bd7c8955856b226699afb68bc2acd8cca60af26cd4a28c2211": {
-    "seconds": 17.18,
-    "bytes": 103445
+    "seconds": 16.82,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ab930dac8a809a2d3dbca718f4619892134634724a77223d97fb5f1ccf982810": {
-    "seconds": 14.36,
-    "bytes": 86517
+    "seconds": 13.91,
+    "bytes": 83853,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1df39eb791deed38f4be042a528d7eca8cfe8f074ecbe14880c5a9c098367ac1": {
-    "seconds": 10.5,
-    "bytes": 63321
+    "seconds": 10.53,
+    "bytes": 63634,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "daf40689be4e15ad88a33a24f32e2e54d8e38e0fdaf54fa8f3f33ab7ac529556": {
-    "seconds": 10.98,
-    "bytes": 66299
+    "seconds": 10.32,
+    "bytes": 62380,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "450aa1ee384833ab74399e8466d7559e35e768fac204b58dd8929f46e28b7370": {
-    "seconds": 10.18,
-    "bytes": 61440
+    "seconds": 9.51,
+    "bytes": 57521,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6567986dd1ca90a193ddbf00679b9bcf44d68cf9826eeac16986da23fca65ee6": {
-    "seconds": 10.17,
-    "bytes": 61440
+    "seconds": 9.62,
+    "bytes": 58148,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b0083b55b86c99d69699242f4ddeceb0cbed515d9d82a53656d0985fc88d8672": {
-    "seconds": 9.64,
-    "bytes": 58148
+    "seconds": 8.43,
+    "bytes": 50939,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "28a7354da25c91902f764cb50a5e53862484c9fbfbc1ac5baf1247c07d00ca24": {
-    "seconds": 8.58,
-    "bytes": 51879
+    "seconds": 8.09,
+    "bytes": 48901,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9415772780e7b8b4006cf29fe49c2020fbff78da57d09f0b635699480c385c4a": {
-    "seconds": 17.63,
-    "bytes": 106109
+    "seconds": 16.98,
+    "bytes": 102348,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b67aa381032a51a8641c2c831ecae08f49ba1e1450c1769ae70214d81880acd4": {
-    "seconds": 19.05,
-    "bytes": 114730
+    "seconds": 18.47,
+    "bytes": 111281,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a5e5e6e19bcec664d29e60212811b62f168043b64e2c65f9679307197d11297e": {
-    "seconds": 7.12,
-    "bytes": 43102
+    "seconds": 6.63,
+    "bytes": 40124,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fdad444afd247889f8f77ec9809eb0e6b48d85820f89a33f36f461717dfe1017": {
-    "seconds": 6.34,
-    "bytes": 38400
+    "seconds": 5.81,
+    "bytes": 35265,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7acb68be1a44469df0be0655add2247d59639e3070ef2e44e22072937bc5a429": {
-    "seconds": 7.29,
-    "bytes": 44042
+    "seconds": 6.6,
+    "bytes": 39967,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "541089fb3fdcff2bce7da88e27f1deaeaec558f0ee0ce62fa86fd24e08adbedf": {
-    "seconds": 9.14,
-    "bytes": 55170
+    "seconds": 7.93,
+    "bytes": 47961,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "dda62eb623577d81b738edd28fe34995f16ca9dd328039316537ba965bc095bc": {
-    "seconds": 8.53,
-    "bytes": 51565
+    "seconds": 7.54,
+    "bytes": 45610,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2952104e5cbd3dd0d2add9c966c5a31418a3f1f29bd2bf5758e96008b0823264": {
-    "seconds": 10.24,
-    "bytes": 61753
+    "seconds": 10.03,
+    "bytes": 60499,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "02a9965ca5d9314d3fbe7d9f73943fc78fe556efdc814210d1dc70ca175e7b36": {
-    "seconds": 7.19,
-    "bytes": 43572
+    "seconds": 6.46,
+    "bytes": 39183,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "44c6e05d55a1683e7d409cbe4a00e2469dac0d324ac71c1462f1474ed96c6001": {
-    "seconds": 8.26,
-    "bytes": 49998
+    "seconds": 7.27,
+    "bytes": 44042,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "071a0b69942657904a126c4ff809f3bcdeb971d9d96c4d95b25b9898c688c5b1": {
-    "seconds": 9.08,
-    "bytes": 54857
+    "seconds": 8.26,
+    "bytes": 49998,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bc4db925b41cd175ce0978b30ff1dbd9a2004a44cb23c87bd7d2b19c70b4b470": {
-    "seconds": 6.85,
-    "bytes": 41534
+    "seconds": 6.19,
+    "bytes": 37459,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "94d9d934b426140699f8c5268695d24716d8d465ae9c214e85b7246594ac0340": {
-    "seconds": 8.07,
-    "bytes": 48744
+    "seconds": 6.97,
+    "bytes": 42161,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9ea8725eba1aabde7b8cf321b5e214662dda72981b15e1689fdf36937a9e8e83": {
-    "seconds": 6.81,
-    "bytes": 41221
+    "seconds": 5.7,
+    "bytes": 34638,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8de43d1457d4e8752de4b4efd0fe0b54194458459c9497aa6e0d6cc796727b5a": {
-    "seconds": 9.69,
-    "bytes": 58462
+    "seconds": 9.07,
+    "bytes": 54857,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "908ff2123f23ba2552e5bd4c1ff2c8ba600021d3f4d1976f46f0628ae121abe7": {
-    "seconds": 7.47,
-    "bytes": 45296
+    "seconds": 6.42,
+    "bytes": 38870,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2df6b426cac994b54372e59b1aacf78dd576822aaabccb7c8e28cb6bc97176ee": {
-    "seconds": 9.97,
-    "bytes": 60186
+    "seconds": 9.34,
+    "bytes": 56424,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9735d0d564bfc11a655426b14a74aff5f5046fe648a939629085067fd6a1af2f": {
-    "seconds": 6.98,
-    "bytes": 42318
+    "seconds": 7.58,
+    "bytes": 45923,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "40379270fb23704e5b3ca767f0d66df0cb186cae146f4e22ade78fe3397b8011": {
-    "seconds": 5.99,
-    "bytes": 36362
+    "seconds": 6.19,
+    "bytes": 37459,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7387c4b2f3b4f75c9b5dd6dc70d875bf231103d7f44f8e277613fc7e7aa8de20": {
-    "seconds": 7.05,
-    "bytes": 42632
+    "seconds": 7.21,
+    "bytes": 43572,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "817bdd022a28dcd272870c8e284850543711f72808778d29ff206d1f98b8247d": {
-    "seconds": 7.03,
-    "bytes": 42632
+    "seconds": 7.29,
+    "bytes": 44199,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4cd5941091c502214b7325630ed50ab385245a5763ebccddab1c1821d0373574": {
-    "seconds": 20.66,
-    "bytes": 124290
+    "seconds": 18.91,
+    "bytes": 113789,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "be7a505c7ae8b681e4686b0a507c7438a782d49a5eeaa2d913503624162bc911": {
-    "seconds": 18.75,
-    "bytes": 112849
+    "seconds": 17.41,
+    "bytes": 104855,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6218c79c4f7e8700c4f6ecdcf3e7585cd0e8e0a8a57c9cc1482bde35afa34c2d": {
-    "seconds": 19.89,
-    "bytes": 119745
+    "seconds": 17.87,
+    "bytes": 107520,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e745ff0e4924d889fdd82c15725111c6e0523e113b91780de61e897e435030da": {
-    "seconds": 19.77,
-    "bytes": 118961
+    "seconds": 17.67,
+    "bytes": 106423,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e5e44f468deafc6e87c99675e556a790798cacd1224acacf5ec997fe95de1578": {
-    "seconds": 28.99,
-    "bytes": 174289
+    "seconds": 27.22,
+    "bytes": 163788,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1dfddd770982c31b6fc8536cc4daa9d5d8855b7fbd4b0a8adea0535a118bfd96": {
-    "seconds": 10.11,
-    "bytes": 61126
+    "seconds": 12.08,
+    "bytes": 72881,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e6c54e088667dc348a6bf9688c6e34c5e39c4081f716ba6ffbd2b64f641ea8c1": {
-    "seconds": 8.08,
-    "bytes": 48901
+    "seconds": 8.19,
+    "bytes": 49528,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "89cb1ed5bb12c39a0755cbcaa01254e614070d672ed58fd8dfc7879bf7abfb37": {
-    "seconds": 6.34,
-    "bytes": 38400
+    "seconds": 6.28,
+    "bytes": 38086,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8e9026ce842fcca92e1e2ac76cfeda86af52ba51c024552b75d186f346ec5778": {
-    "seconds": 15.57,
-    "bytes": 93727
+    "seconds": 15.11,
+    "bytes": 91063,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d5a30c0c4254ac1cfe8b1f524e55f59368f3ea434afa9b3f3495bbba9b763518": {
-    "seconds": 15.62,
-    "bytes": 94197
+    "seconds": 15.13,
+    "bytes": 91219,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9a7d38b433f3a8eb5088089146620797109e8e1df1384d57efed1368a239d6a1": {
-    "seconds": 15.41,
-    "bytes": 92943
+    "seconds": 14.48,
+    "bytes": 87301,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6dc80944a4bc3db4a7b2d88d79c9cb12822c59472c44a3ce114d9cc74c2e4b3f": {
-    "seconds": 15.04,
-    "bytes": 90592
+    "seconds": 14.31,
+    "bytes": 86204,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c3a269e5b36f24858e585cb169e24e99bb1e2ce0465fad529597c3f19c1fcec9": {
-    "seconds": 16.83,
-    "bytes": 101407
+    "seconds": 16.5,
+    "bytes": 99370,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "81cfda9c2b4891ce374348fe2144f1c05bd07e8025eba41a3f70e49ad9274aef": {
-    "seconds": 15.41,
-    "bytes": 92943
+    "seconds": 14.74,
+    "bytes": 88868,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0ceb4fbfee4f2eee812857d0e285e2cb3e4499c20128592339cd15c24cf4680b": {
-    "seconds": 16.24,
-    "bytes": 97802
+    "seconds": 16.04,
+    "bytes": 96548,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "567f8e9a68321af0bf165338fe62559e926d453c397fe607f387b04242f9d976": {
-    "seconds": 15.44,
-    "bytes": 92943
+    "seconds": 15.78,
+    "bytes": 95138,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b6699627e4267f81a1db3870151d170b5a28669fea293047434a22ae40ae5d5f": {
-    "seconds": 14.34,
-    "bytes": 86361
+    "seconds": 14.2,
+    "bytes": 85577,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "be7b18ef8ee60124688f7171e9419de385291525c4d0b65e880a1e13b146cb3a": {
-    "seconds": 13.71,
-    "bytes": 82599
+    "seconds": 13.0,
+    "bytes": 78367,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bbea34151cd287ab60ade7e9c228c0ed58d69106bab7fc84837847d229e997e9": {
-    "seconds": 15.75,
-    "bytes": 94824
+    "seconds": 14.81,
+    "bytes": 89182,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "798da3c89497a9e17a3772c5dc75416d7ca1e8769b7433f459cbfe3ef4f09ada": {
-    "seconds": 15.5,
-    "bytes": 93414
+    "seconds": 14.62,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b5c305d4fd33c9ac4e91759ea964b6739f95ae28100a0785778b9508b1ae2463": {
-    "seconds": 16.07,
-    "bytes": 96862
+    "seconds": 15.81,
+    "bytes": 95294,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6d41af3b43a0c0ad91aa36d1b03480b183c220db7c745e3aaea24da1100e2e27": {
-    "seconds": 15.39,
-    "bytes": 92787
+    "seconds": 15.17,
+    "bytes": 91376,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8e8de78c5098b4bd76d7bcf824edec8753b1c31ede332503957de3983ad028fc": {
-    "seconds": 13.19,
-    "bytes": 79621
+    "seconds": 12.87,
+    "bytes": 77583,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a0e8c28aea76c2fc8f54f2ec376d20cdc0b59f2160c12ce59ec6ee6235d98f1b": {
-    "seconds": 6.81,
-    "bytes": 41221
+    "seconds": 6.31,
+    "bytes": 38243,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e1703ee1db2741f722dc5e6a9836b11546ee81b682e5bbe05465f891e4490bf0": {
-    "seconds": 8.65,
-    "bytes": 52349
+    "seconds": 8.31,
+    "bytes": 50312,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "00e7a82d3212bb0abe9628212250e1293a374ee084f6c3024634cace1d487a73": {
-    "seconds": 12.78,
-    "bytes": 77113
+    "seconds": 12.89,
+    "bytes": 77740,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ff22e460cc830c3b3d5dea790b20ddd6310554cf45894c93e6c935e57bd69cf4": {
     "seconds": 13.03,
-    "bytes": 78524
+    "bytes": 78524,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1361169b829404d7a64eba50042bcb805f0e84af8357d2ca597f99d21163992e": {
-    "seconds": 14.82,
-    "bytes": 89339
+    "seconds": 14.08,
+    "bytes": 84950,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a941125ccca5402852480b6b3197884f473eb7553630e91fa37fb7098d96f59c": {
-    "seconds": 14.32,
-    "bytes": 86361
+    "seconds": 13.39,
+    "bytes": 80718,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6c6373f7328d27cf43e943a761c6750fbfe4bfa88a200f2f8938efa2ceac9e73": {
-    "seconds": 13.67,
-    "bytes": 82442
+    "seconds": 12.69,
+    "bytes": 76486,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aa3f6e90e463d3c0d83a64637b04cdd9b339a8c7449e6e50ce571147cc2621e6": {
-    "seconds": 6.88,
-    "bytes": 41691
+    "seconds": 6.78,
+    "bytes": 41064,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "379d323845dbc8fa3cd796933b48bf21eb7e904d00ec1a0c49e6d61984ce75a3": {
-    "seconds": 17.92,
-    "bytes": 107833
+    "seconds": 17.99,
+    "bytes": 108303,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "65bd395175c0303e07e646c0cff57f23fd1f5e42c56fc99479842f2887fa4c48": {
-    "seconds": 15.8,
-    "bytes": 95138
+    "seconds": 15.67,
+    "bytes": 94354,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1eda16693da37e0f1d7a29fe026a18fdb2318f2f9756fda52744c43aefc56cd8": {
-    "seconds": 18.27,
-    "bytes": 110028
+    "seconds": 18.34,
+    "bytes": 110498,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1f5a95a897b656c32d2c88ecb60873c8066a63eff72e27029bc642d3a4971585": {
-    "seconds": 18.24,
-    "bytes": 109871
+    "seconds": 17.78,
+    "bytes": 107050,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2ee4ccc1ce8a911b5974a381ae658da0712cc9cd5debf7439308b4b795a4ded7": {
-    "seconds": 17.06,
-    "bytes": 102818
+    "seconds": 16.42,
+    "bytes": 98899,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7a23b5d37168ee62a3867f8b06011d555fad7b635bbb88aa5a92de91ecfeb31a": {
-    "seconds": 7.77,
-    "bytes": 47020
+    "seconds": 7.6,
+    "bytes": 46080,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6312c2b4d5cf55970d34db8932564e0c530d943afbc4b0471d5dcfa103396e5b": {
-    "seconds": 15.5,
-    "bytes": 93414
+    "seconds": 14.45,
+    "bytes": 87144,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "16f668b860172352b0dc3a6c97fb80a5d70c8ac583d938b317a2a4f59a291196": {
-    "seconds": 16.5,
-    "bytes": 99370
+    "seconds": 14.76,
+    "bytes": 89025,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1d9610f2dc4c05b8966dd431f48cc253b0bef025527641700c62d5acbb0f2918": {
-    "seconds": 13.55,
-    "bytes": 81659
+    "seconds": 12.92,
+    "bytes": 77897,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "009d299edea2e27f09a6d9ad521bbbbde706aec5e69623dc0bad20246308d868": {
-    "seconds": 15.35,
-    "bytes": 92473
+    "seconds": 14.93,
+    "bytes": 89965,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e2c3f17d9aaf33a9c40b56904f28061eeb8095d1ae62de53bd8b34408c1a6cc6": {
-    "seconds": 12.96,
-    "bytes": 78210
+    "seconds": 12.32,
+    "bytes": 74292,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0a675011743d3d2f99628faabcf60e19f4db8c075f8c5c6ae9711361e66a8b7c": {
-    "seconds": 13.63,
-    "bytes": 82129
+    "seconds": 12.74,
+    "bytes": 76800,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c11caeec22e3c48ac7f0071cb358d89eb3c7253a531be225331e529ca6cdc9cd": {
-    "seconds": 13.22,
-    "bytes": 79778
+    "seconds": 12.71,
+    "bytes": 76643,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3cd1894fa3ddc5ba4367332924aa3481e798aae77aab69f685eb085071381c4f": {
-    "seconds": 15.41,
-    "bytes": 92943
+    "seconds": 14.59,
+    "bytes": 87928,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c280ff628d8e2012ecb21192227009a61dcffcae36e3727bd9ba06c6ac13fea3": {
-    "seconds": 14.17,
-    "bytes": 85420
+    "seconds": 13.63,
+    "bytes": 82129,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f7476b9c339c97ef7b651e545012d04223b55b0c793a0809e7df3ec964cfa3a0": {
-    "seconds": 14.51,
-    "bytes": 87458
+    "seconds": 13.67,
+    "bytes": 82442,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3270d07f201a55c187ef01980a00b57ad28eebf2b9bf5eb5281711e5c59c4049": {
-    "seconds": 5.23,
-    "bytes": 31817
+    "seconds": 4.6,
+    "bytes": 27899,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "19d00c9e498345b59ab4001e690bd63d7228396b157a8f76fa122f492c2e6603": {
-    "seconds": 5.1,
-    "bytes": 31033
+    "seconds": 4.54,
+    "bytes": 27585,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "88f32c02871d213b514d0f75b36836e86b462e70812cd4205b8bf4c2760d3526": {
-    "seconds": 6.76,
-    "bytes": 40908
+    "seconds": 6.39,
+    "bytes": 38713,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "739163cc3b56cf46cec87f60ff9ffbf6481264a2ff9a35f0acb4ae0c7b2451e6": {
-    "seconds": 5.98,
-    "bytes": 36362
+    "seconds": 5.4,
+    "bytes": 32757,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "68c73907e49bafaf3379a68688c527fd86112b436af84e7d3ef27dabfc1585b2": {
-    "seconds": 7.01,
-    "bytes": 42475
+    "seconds": 6.4,
+    "bytes": 38870,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "dd78285ac565acc441dfb965388b060e6043e9c27a71bdc825f9fbdcc29442dc": {
-    "seconds": 5.97,
-    "bytes": 36205
+    "seconds": 5.08,
+    "bytes": 30876,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ccbc876d02746123ab61216242240303948597f3d88e6f9f70d86e1c1fa16cd3": {
-    "seconds": 6.9,
-    "bytes": 41848
+    "seconds": 6.08,
+    "bytes": 36832,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6af8c56e84c9beac29db9ba9fc3e2d9ab14ec7e951e4f2124af88c68182a4632": {
-    "seconds": 11.52,
-    "bytes": 69590
+    "seconds": 10.92,
+    "bytes": 65828,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cc2939348fb681a136cb758bbc10bb219648213515c430f32acbea13d595db35": {
-    "seconds": 11.51,
-    "bytes": 69433
+    "seconds": 11.24,
+    "bytes": 67866,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "312ce57eaf1a670904de78f8b8d91e6d4064684e111b7b18f0d7b8ea26021b7d": {
-    "seconds": 14.06,
-    "bytes": 84793
+    "seconds": 14.27,
+    "bytes": 86047,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "78606c3eb30adf2c375530ea5a9d68cfcb6990b376944e6135bb316661635c21": {
-    "seconds": 11.62,
-    "bytes": 70060
+    "seconds": 12.34,
+    "bytes": 74449,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f7d446bbe5058d5cd8872684d122f05bffb7bf8fa0367d4f4dc16f7ee61508bd": {
-    "seconds": 14.09,
-    "bytes": 84950
+    "seconds": 14.93,
+    "bytes": 89965,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5ff42499d91b7cd6025eab0495a3f4198af54bbf01ddcb54e4a26f30f5e1f99d": {
-    "seconds": 15.1,
-    "bytes": 91063
+    "seconds": 15.33,
+    "bytes": 92316,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "34d20707d2801d35e720efdc4994186cf5a95d59f923d2d6e7aaa29a806adbfc": {
-    "seconds": 15.91,
-    "bytes": 95765
+    "seconds": 16.06,
+    "bytes": 96705,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5254a01e981a0a41e07222ddc2affc6dd9ded74f03f270dadf194348f205a421": {
-    "seconds": 12.49,
-    "bytes": 75389
+    "seconds": 11.61,
+    "bytes": 70060,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6cbbe2a2f5f20096dac0c7abc5f2b33a47336211a60e708a35cde711729f2a38": {
-    "seconds": 12.5,
-    "bytes": 75389
+    "seconds": 12.34,
+    "bytes": 74449,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7da89808e8e76730319e7fea969aea1816a2a682eaa2d782a7eb7c4a506a67ba": {
-    "seconds": 11.69,
-    "bytes": 70530
+    "seconds": 10.89,
+    "bytes": 65672,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2dda98054ba24dc4ed7654e8ba1a1cb6bf6ffca1d113f79e805e515fa13b1f48": {
-    "seconds": 11.59,
-    "bytes": 69903
+    "seconds": 10.98,
+    "bytes": 66299,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e9193e6609dfe3d897026b8d08f3e013acf554f1a5dca5e9466be804c0b2caac": {
-    "seconds": 12.14,
-    "bytes": 73195
+    "seconds": 11.34,
+    "bytes": 68493,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "eafee0ce2722cda3be678b3b7902665114e6815ee6aa5e63f92c804a0c31666b": {
-    "seconds": 11.0,
-    "bytes": 66455
+    "seconds": 10.42,
+    "bytes": 62850,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9f4277886823eeffc0195baa67a8fd70c6df2bae27ce9855389d79be9b72001e": {
-    "seconds": 12.25,
-    "bytes": 73979
+    "seconds": 11.63,
+    "bytes": 70217,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aa2083d48c6079e9aa2a037dc0d603129893e0634bda80ae9fe622afe1354d29": {
-    "seconds": 13.04,
-    "bytes": 78681
+    "seconds": 11.15,
+    "bytes": 67239,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2588d16a00aba8d61a12fed17561776cbfb3d17e60c78960fd73b1f5648eb591": {
-    "seconds": 11.66,
-    "bytes": 70374
+    "seconds": 10.89,
+    "bytes": 65672,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cab2ce635f90d904ac5c08e27bf099713ba3e0a0c95e94771e90ff8b3d8db946": {
-    "seconds": 9.53,
-    "bytes": 57521
+    "seconds": 8.36,
+    "bytes": 50468,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "300086c1ad41d23e9471ee092c5a92f1ffa0c8d883fc262ca3e4571f676e44c9": {
-    "seconds": 14.82,
-    "bytes": 89339
+    "seconds": 14.41,
+    "bytes": 86831,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5c67219f76dc18392b3188833c3c35f0240e1634691312182f6fcd3a3859bef7": {
-    "seconds": 12.25,
-    "bytes": 73979
+    "seconds": 11.77,
+    "bytes": 71001,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0f9dd8de6869b00a29e3f1c7b5cf657651b64c4a9ca4a09a12c1c2b680cca56d": {
-    "seconds": 11.95,
-    "bytes": 72098
+    "seconds": 11.55,
+    "bytes": 69747,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4734184daa796fdab473dfb9296025835cc4cf621a3eb7ac53447e855418756d": {
-    "seconds": 13.97,
-    "bytes": 84166
+    "seconds": 12.84,
+    "bytes": 77427,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a8804e21029d6e3c1dc551a26962544bfd21e5ac7fc2b876059c1417fdf6fc01": {
-    "seconds": 12.29,
-    "bytes": 74135
+    "seconds": 11.89,
+    "bytes": 71784,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6864dd674c48daf52d0031737f3a8f2b002a78acc53e5ecc7303332a791a1378": {
-    "seconds": 12.9,
-    "bytes": 77740
+    "seconds": 12.23,
+    "bytes": 73822,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8da9c658172b5fd427f295f0d8569dd4471d6e8b281178ed7b7df645a41aac2d": {
-    "seconds": 12.72,
-    "bytes": 76800
+    "seconds": 12.48,
+    "bytes": 75232,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "495186ab000c2da30f15b455dd3c04b43cf9eb38a67e0edf462a21896c13b579": {
-    "seconds": 14.78,
-    "bytes": 89025
+    "seconds": 14.25,
+    "bytes": 85890,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ca815d907d5743d8049b2164c2d2729b7d2478b3004ec65d5d6c41f33cf833c3": {
-    "seconds": 17.83,
-    "bytes": 107363
+    "seconds": 17.47,
+    "bytes": 105169,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3e66681b1f2daf4323e1fd979f6e3578ba699ef50c85b6c947625077fdce8945": {
-    "seconds": 12.98,
-    "bytes": 78210
+    "seconds": 12.15,
+    "bytes": 73352,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1452241948fe873547277e21b78296a5cb5c66a62375069ae0abeb9e64facfe7": {
-    "seconds": 13.77,
-    "bytes": 83069
+    "seconds": 13.56,
+    "bytes": 81815,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d96032c30c08ec008a4d57b4a59e6442dcc66b1173f0fa2432a64d3ba0c587ce": {
-    "seconds": 12.93,
-    "bytes": 77897
+    "seconds": 12.09,
+    "bytes": 72881,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e919d158e4ab822bb383946c25127072784b68a4b9ef252211438feca385b0ed": {
-    "seconds": 15.28,
-    "bytes": 92160
+    "seconds": 14.79,
+    "bytes": 89182,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "16e0cc69c73526fee501a6f4e46c20d8b9cffb09e4482a95cf5f1a2b9a1818e7": {
-    "seconds": 14.61,
-    "bytes": 88085
+    "seconds": 13.91,
+    "bytes": 83853,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "69ef2707e7816487dfa5cfb5f7ad5d8f40e7dd11885679aadeb6df5f6f20d293": {
-    "seconds": 15.03,
-    "bytes": 90592
+    "seconds": 14.45,
+    "bytes": 87144,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b18dad54231492c8701292e621f6ca31f1e5ccf86598ce09619faa44286b24c4": {
-    "seconds": 13.2,
-    "bytes": 79621
+    "seconds": 13.14,
+    "bytes": 79151,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "091c9fc102c2169e365718b4692094bf39dace7868c32a17cfc0e95811805fcd": {
-    "seconds": 13.33,
-    "bytes": 80405
+    "seconds": 12.76,
+    "bytes": 76956,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "532b08d390d6318f2b57eb120f055ee918a6a24b2abf001305ed5222e91c5072": {
-    "seconds": 13.21,
-    "bytes": 79621
+    "seconds": 12.95,
+    "bytes": 78054,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cdbe8b82cf051add658b5942eeee20e9dc6212321d9511861c821a49f1d059db": {
-    "seconds": 15.01,
-    "bytes": 90436
+    "seconds": 14.09,
+    "bytes": 84950,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9cfd81b2e7eaafb2ae52ba8d4328adc2238d74fdba8bb885b0c8fae4588b9c5e": {
-    "seconds": 20.15,
-    "bytes": 121312
+    "seconds": 19.86,
+    "bytes": 119588,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "de66631c4da02272ce805153b6c0262ca55301b1cb3b8983410267bcbdc82d31": {
-    "seconds": 13.43,
-    "bytes": 81032
+    "seconds": 13.15,
+    "bytes": 79308,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "673b40a5197da320ec0b77bb298fc37049b1c39ea11708ea454273466291d65a": {
-    "seconds": 13.27,
-    "bytes": 79934
+    "seconds": 13.02,
+    "bytes": 78524,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "418e3890796e26fa7e7f5d97eb55f8cb9ef865cb941255ac0c9c62afb08a6ff9": {
-    "seconds": 15.52,
-    "bytes": 93570
+    "seconds": 14.79,
+    "bytes": 89182,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "040fe4dc7a24c46937980a31a4f17a0c74e9478a7b650feb6d00dcb80b0e5506": {
-    "seconds": 15.14,
-    "bytes": 91219
+    "seconds": 14.24,
+    "bytes": 85890,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4191565eda071e2f5a1fa19969551d6a0c00bbda9b5c823e6f50f8eff809d6f1": {
-    "seconds": 16.63,
-    "bytes": 100153
+    "seconds": 15.84,
+    "bytes": 95451,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d9550342b345ee0a5d0fdf234ea74e2a7e443737ab9b633bd47ecfadb1fd861a": {
-    "seconds": 13.05,
-    "bytes": 78681
+    "seconds": 12.86,
+    "bytes": 77583,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3022f11e88823f27f85124f9d39ead9291e6ee6f0912dc7fafb904d42c8ea23c": {
-    "seconds": 14.4,
-    "bytes": 86831
+    "seconds": 13.73,
+    "bytes": 82756,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d93243ff9c929bcb73f5257da4b5bec594c5ddbb3790229501efb23e478581be": {
-    "seconds": 13.04,
-    "bytes": 78681
+    "seconds": 12.94,
+    "bytes": 78054,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2d3f9babc5e3d4b21dd06746d42267d6814bbbad9394c30f50e62c96c1bf3e12": {
-    "seconds": 14.17,
-    "bytes": 85420
+    "seconds": 13.88,
+    "bytes": 83696,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3535bf1724607e2c016c20c910d37ff9857ba3e12a66195fd45f0b071b969a38": {
-    "seconds": 13.55,
-    "bytes": 81659
+    "seconds": 12.81,
+    "bytes": 77270,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f3b36232c3ccd6f5c34f2403d984b01cd03a529c037bb320e60446ca841c7ca3": {
-    "seconds": 14.57,
-    "bytes": 87771
+    "seconds": 13.94,
+    "bytes": 84010,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a5cf8fdead0ebbdfc3535ef5f9770d20eae9f3570cc9f722fc2e527d3669603b": {
-    "seconds": 13.39,
-    "bytes": 80718
+    "seconds": 12.78,
+    "bytes": 77113,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4fec83b6f2a60b8b9380f81eb8771369730805176c4ca819bb5591feedec398d": {
-    "seconds": 15.28,
-    "bytes": 92003
+    "seconds": 15.15,
+    "bytes": 91219,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "465209b539f1e256641a6656b7c919ff30c027bc8f6811dc2a8d801a28ec3c2f": {
-    "seconds": 14.14,
-    "bytes": 85263
+    "seconds": 13.45,
+    "bytes": 81032,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bec7cb25d07f60d820faef4d9fb2281c460c0b6a3341564812de2b3e93ece4b4": {
-    "seconds": 15.79,
-    "bytes": 95138
+    "seconds": 16.02,
+    "bytes": 96548,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f7db513ea3d5cce23128a6d4e27a01c5c8aa7c53e89562428ff3384fe6c6372a": {
-    "seconds": 18.32,
-    "bytes": 110341
+    "seconds": 17.53,
+    "bytes": 105482,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cb74f434b7fd871e0750342e1e3c539d1ca3ec2f587752654c30bd024205015e": {
-    "seconds": 15.51,
-    "bytes": 93414
+    "seconds": 15.42,
+    "bytes": 92943,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "348c02ac64102df8a9d38845ccbc225d9dc0f321db537aee110ae82b2c9aa1c0": {
-    "seconds": 13.6,
-    "bytes": 81972
+    "seconds": 12.76,
+    "bytes": 76956,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "54ac09b5195d7b3d8a8aa0f957d71879a113c32dc80e870ad92ae37b37fedfbb": {
-    "seconds": 13.33,
-    "bytes": 80405
+    "seconds": 12.93,
+    "bytes": 77897,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fcb2a7041c7fa27a305f8a13081dabb79a86aae867901bffd74c47549dee4b45": {
-    "seconds": 14.04,
-    "bytes": 84636
+    "seconds": 13.38,
+    "bytes": 80718,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "801aac627a5e6a19453dd01926e8b678361699cc067347a98bfa60131930ddcb": {
-    "seconds": 15.97,
-    "bytes": 96235
+    "seconds": 15.49,
+    "bytes": 93257,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c1e8a889ba372030a2f5740b2c7b5cb08390fac74d1b5c9af5d059df1480e07e": {
-    "seconds": 23.71,
-    "bytes": 142628
+    "seconds": 22.39,
+    "bytes": 134792,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "968b82f599caddf0d03d4622f50a3b4905ea89ed86e73a78e1453b352d005773": {
-    "seconds": 15.35,
-    "bytes": 92473
+    "seconds": 14.62,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "eec5f69e682480d9f66a0e07b121080eaa481607848013d82d962a72d8e4c0fe": {
-    "seconds": 14.73,
-    "bytes": 88868
+    "seconds": 14.25,
+    "bytes": 85890,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "084c2a2593591a2afd76feb4583f0f09455c6574d17100c6e3341d59073b1c1d": {
-    "seconds": 17.03,
-    "bytes": 102504
+    "seconds": 15.73,
+    "bytes": 94824,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8e452ba3740e2bcfa3d0bbd6ac3b4f91b9fac83f9ed3a1605ec154961d9e52f0": {
-    "seconds": 15.03,
-    "bytes": 90592
+    "seconds": 14.6,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "27927dee2d28dd433d252ab357dc0dc67ac5b31dc0c85b8d43ab6f43390dc5c2": {
-    "seconds": 15.82,
-    "bytes": 95294
+    "seconds": 14.08,
+    "bytes": 84950,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0d814046e3ce00f63aa1a477d0e479e2ef9d8f62d7e2bd16b10ca4a2c0eb6a59": {
-    "seconds": 14.54,
-    "bytes": 87614
+    "seconds": 14.09,
+    "bytes": 84950,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "48695349b518b8cd38d6409dfde17897d5679ea3dba28826ddce51511b64613e": {
-    "seconds": 13.72,
-    "bytes": 82756
+    "seconds": 13.8,
+    "bytes": 83226,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6f988ecfb9641e6b24ea007ebba02884bb5bdc70c826164ed62116f1fdf8d9f4": {
-    "seconds": 15.41,
-    "bytes": 92943
+    "seconds": 14.57,
+    "bytes": 87771,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "91d54971d6d9a41d47201cd9d36cf8d0926584dce4b26a63b256b41a1037e4b5": {
-    "seconds": 14.78,
-    "bytes": 89025
+    "seconds": 14.41,
+    "bytes": 86831,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7ed0f0c43f7534441a9811c2a847e1c8e7ad32d1e08e699d8355b7d7061ef357": {
-    "seconds": 13.87,
-    "bytes": 83696
+    "seconds": 13.92,
+    "bytes": 84010,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4a20170e9659398b165af9d1221dd1772b5477bdf7493e94bdbf2dac9aebd819": {
-    "seconds": 15.59,
-    "bytes": 93884
+    "seconds": 16.02,
+    "bytes": 96548,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "83d479e4c1263350d8ff2a2cfafaa7adf74f28004391776e38924740e132dcbc": {
-    "seconds": 13.13,
-    "bytes": 79151
+    "seconds": 12.74,
+    "bytes": 76800,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "61c3619ac704b4c0357f1265125703990827228ad5a75fafcddbac0d3cd2fca9": {
-    "seconds": 14.8,
-    "bytes": 89182
+    "seconds": 14.36,
+    "bytes": 86517,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b2d854d3c99e0077614ccde45cec458b1a9bdaa5d99e47cfaf024b87ea081183": {
-    "seconds": 14.22,
-    "bytes": 85734
+    "seconds": 13.76,
+    "bytes": 82912,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "09ddf8c448777107af0f4afd73b54a8f2aebe1f7b8e2d4cfc5f35b3b3705e9b0": {
-    "seconds": 13.59,
-    "bytes": 81972
+    "seconds": 12.88,
+    "bytes": 77740,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4d8aaa58b4c11a94458d4ed8042c590cdbac82ebd1d5c89744e4c9e95438d76a": {
-    "seconds": 16.28,
-    "bytes": 98116
+    "seconds": 16.51,
+    "bytes": 99370,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "61232a58e8237f7da3c38508cb242a318cc05007157a1eea9da3ba05652f9e58": {
-    "seconds": 14.61,
-    "bytes": 88085
+    "seconds": 13.48,
+    "bytes": 81188,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e7ac3369f777adee47df90c19a47480ea1fb3b9dc1642ff4fce28ee01d849fd6": {
-    "seconds": 15.35,
-    "bytes": 92473
+    "seconds": 14.81,
+    "bytes": 89182,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f59a5544aa8fa70375ab73ed8dc72d554ad60925d1735077ee462465f6ca228f": {
-    "seconds": 15.72,
-    "bytes": 94668
+    "seconds": 15.1,
+    "bytes": 91063,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8f828d6df409e0643a2b1bdac291d2f4c0194ca3735c6d19d149d6c28b162104": {
-    "seconds": 16.76,
-    "bytes": 100937
+    "seconds": 16.36,
+    "bytes": 98586,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4b2988115dbad8480e45ad6fdaf430427af958d09ee631d75d0501453eeafe34": {
-    "seconds": 14.95,
-    "bytes": 90122
+    "seconds": 14.85,
+    "bytes": 89495,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "205682c02d3ff7e1fa96a44ed3f389258621084309b66e052072da8c33315803": {
-    "seconds": 14.15,
-    "bytes": 85263
+    "seconds": 13.88,
+    "bytes": 83696,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "97c24da57bfd40f3513a70683055e1411c785a5fb56b33dfdc3efb48ffe6d858": {
-    "seconds": 14.37,
-    "bytes": 86674
+    "seconds": 13.6,
+    "bytes": 81972,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "66e6691be7bbc89d6b34db300dc5a7e37f09962db16956d8e4930ceecb70345f": {
-    "seconds": 15.58,
-    "bytes": 93884
+    "seconds": 14.3,
+    "bytes": 86204,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "de9c75936c94204dd65792e04966336789ba0f59173058bf2b77c707a3425fae": {
-    "seconds": 15.47,
-    "bytes": 93257
+    "seconds": 14.71,
+    "bytes": 88712,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5dba65ee308ab2d6a315ee6d5b113c52fd4c31584c507346d556ad71706832df": {
-    "seconds": 14.57,
-    "bytes": 87771
+    "seconds": 14.5,
+    "bytes": 87301,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "93167b44f9789e0eb5b4e83dfd874735a602bd61e2b438252c8233f1be656fe0": {
-    "seconds": 14.79,
-    "bytes": 89182
+    "seconds": 13.67,
+    "bytes": 82442,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1c72c8d3d44746369bfdbdc9d485a5bb22e73db268b96eff4fb29d62ccd49969": {
-    "seconds": 14.41,
-    "bytes": 86831
+    "seconds": 14.0,
+    "bytes": 84323,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ed5eb65bc753bbcdd559338bd7e028018d79e81ddf6397b7f70a8563d43be6c5": {
-    "seconds": 14.51,
-    "bytes": 87458
+    "seconds": 14.02,
+    "bytes": 84480,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "18b9f7b63665d375d2ffc0c7600b2502deaf1d5f47c63c16cdf0c44f702a4724": {
-    "seconds": 13.97,
-    "bytes": 84166
+    "seconds": 13.61,
+    "bytes": 81972,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "66a4da7e924970ea15cb86873cc054c8acb15faa57136b335dba82fcd43e80fb": {
-    "seconds": 15.95,
-    "bytes": 96078
+    "seconds": 14.94,
+    "bytes": 90122,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a5d8d0b6c17c1848bf51f3ca9727ad585c134d24918e3158f025537548600749": {
-    "seconds": 13.41,
-    "bytes": 80875
+    "seconds": 12.83,
+    "bytes": 77427,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "23ea1193c39b3a2607b57134bcb29ee26006296ed89bb0ca629cc184a05f52b2": {
-    "seconds": 13.46,
-    "bytes": 81188
+    "seconds": 11.95,
+    "bytes": 72098,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "67a6fcc9f304b1a023df9a390316321da3de303f6c1d8e81a28b614983fc3bde": {
-    "seconds": 14.74,
-    "bytes": 88868
+    "seconds": 14.62,
+    "bytes": 88085,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "33c25ae46e4533ee3fc42267e4c3c8e11cd6ea35cc27909e44ba4c268caf89f6": {
-    "seconds": 12.72,
-    "bytes": 76643
+    "seconds": 12.48,
+    "bytes": 75232,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "db71fead648567cf6ecce6e19989240a5779977963bae685157588f383289a44": {
-    "seconds": 16.79,
-    "bytes": 101094
+    "seconds": 15.84,
+    "bytes": 95451,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c2312a7b87fe8be0ebf6c394e21f10b0ce3a47158320e073b05bbc305756ac84": {
-    "seconds": 13.75,
-    "bytes": 82912
+    "seconds": 13.26,
+    "bytes": 79934,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "db24562fe8fd277f6a4e96b82f517a4c8118cdef06d880d00da7c5974524c868": {
-    "seconds": 14.71,
-    "bytes": 88712
+    "seconds": 13.65,
+    "bytes": 82285,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "da248a3ec38aed739af67d3ce53d449af7bb9025cd6d9b990dffc8d9e820dad7": {
-    "seconds": 17.51,
-    "bytes": 105482
+    "seconds": 16.56,
+    "bytes": 99683,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bc463a58ffaba7f6f4ff5ee9b206cce66b7f1ccc6d74f1f9d3e224003124e74c": {
-    "seconds": 16.17,
-    "bytes": 97489
+    "seconds": 14.54,
+    "bytes": 87614,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2c56d46311d2de53c03ff67398c495115866f883c698ae1b5a7ca3bebc289787": {
-    "seconds": 14.45,
-    "bytes": 87144
+    "seconds": 13.78,
+    "bytes": 83069,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a45d0cd949d026595022e013a233928b7fcd786f54bbe9dbca49d80ef8290900": {
-    "seconds": 14.52,
-    "bytes": 87458
+    "seconds": 13.73,
+    "bytes": 82756,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "50c652fd0f705bc458fb041a7fc7ec9828de0ac96002e0d0c4220059511a2d7b": {
-    "seconds": 14.62,
-    "bytes": 88085
+    "seconds": 14.35,
+    "bytes": 86517,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9a51de309739a4e98aea3f45dd688dc1cb47f6e8575f74256d4adaff23b8be09": {
-    "seconds": 15.9,
-    "bytes": 95765
+    "seconds": 14.92,
+    "bytes": 89965,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f27b461ed9f21407d631e88552948ce99d49e1f1f0c8f584feb9f19b8ef0b003": {
-    "seconds": 15.65,
-    "bytes": 94354
+    "seconds": 14.33,
+    "bytes": 86361,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0c9b646c678cee9c3aa3f67b0f7f772273fd0b7f6d7488eda690059b209940c7": {
-    "seconds": 17.12,
-    "bytes": 103131
+    "seconds": 17.19,
+    "bytes": 103445,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e774ae738cd016bf3d98e412b6ef8ffbe1fa104d97dfd0dd9842bf1e12575f18": {
-    "seconds": 15.17,
-    "bytes": 91376
+    "seconds": 14.3,
+    "bytes": 86204,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0f4633ca1f6578813173ebd72ceb9412ae20f9287da449bdbbc0f41322ff73cb": {
-    "seconds": 15.44,
-    "bytes": 93100
+    "seconds": 15.28,
+    "bytes": 92160,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9789b32495f6a6ef70f95cde675f77cc3d0dfe0f68e9a9035a5a67d279b03692": {
     "seconds": 18.81,
     "bytes": 113162
   },
   "5a44f0e9590d21c53d0cb1ca6dd2d529b4e96c24cc8db3bc0065373662b77dda": {
-    "seconds": 13.56,
-    "bytes": 81815
+    "seconds": 12.86,
+    "bytes": 77583,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "97b028029df926791adf4716b80b9b9851ead2357c8d808d35e26d1ed6d2f9ec": {
-    "seconds": 15.11,
-    "bytes": 91063
+    "seconds": 13.79,
+    "bytes": 83069,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d53e1b934165c93ec9d6939291f7bd03af8e6453f064c94af56f86a404d71156": {
-    "seconds": 14.54,
-    "bytes": 87614
+    "seconds": 13.73,
+    "bytes": 82756,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ef2f1b2729f8c0a78d4b60da154ed78d8e83e791ddfb0c305973a964a7aed481": {
-    "seconds": 14.96,
-    "bytes": 90122
+    "seconds": 13.85,
+    "bytes": 83539,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "320d4486a5fc3e0e720fd980895efa0ed032cdb6aca337ce5906923a25449ec4": {
-    "seconds": 15.74,
-    "bytes": 94824
+    "seconds": 14.34,
+    "bytes": 86361,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bc504e490d651ed1a4a78260243466a76302743e98cc97e2ddcf60dce3857791": {
-    "seconds": 15.03,
-    "bytes": 90592
+    "seconds": 14.29,
+    "bytes": 86047,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ee37e3ed7a4556bdf9db3ac7b9b565299f71ca464c0c898badd4e7ae207597fe": {
-    "seconds": 16.29,
-    "bytes": 98116
+    "seconds": 15.04,
+    "bytes": 90592,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ea2a6bed896b8ee040e8bb5865eee19a26bc619e3b131a2677770eab16ea97aa": {
-    "seconds": 14.94,
-    "bytes": 89965
+    "seconds": 13.45,
+    "bytes": 81032,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5cce8a06be4de99e8a733bb09c2382f2f3c8715d2a690e8d74cee634cd881e90": {
-    "seconds": 16.25,
-    "bytes": 97959
+    "seconds": 14.47,
+    "bytes": 87144,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cdeb4e1159c983efa8a1cd7d182adeea75486fee06770fb883362768fd5aaa05": {
-    "seconds": 15.33,
-    "bytes": 92316
+    "seconds": 14.01,
+    "bytes": 84480,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3cfb920d25b227949c23d671afef6b35e32f5104cad20ccf6654183793175467": {
-    "seconds": 12.66,
-    "bytes": 76330
+    "seconds": 12.32,
+    "bytes": 74292,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "72ee30cc9c76126d32c67657e1dccda47a1c136cbb096ba2c545041d128d0694": {
-    "seconds": 14.93,
-    "bytes": 89965
+    "seconds": 14.86,
+    "bytes": 89495,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c827c62319720ef55a8504455765cf94f01d1f9503d4f6351f8cdbe2029e6ced": {
-    "seconds": 12.99,
-    "bytes": 78367
+    "seconds": 13.45,
+    "bytes": 81032,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "45ce4fbf06dd80ff19fd11f505d060adfc9f537b81c83dc20ddcfde4aa24e18c": {
-    "seconds": 18.21,
-    "bytes": 109714
+    "seconds": 17.84,
+    "bytes": 107520,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "03acae6dddf5d10e13a3b976d82e28ff913895d81fc20d5539de3ba6dc759718": {
-    "seconds": 17.68,
-    "bytes": 106423
+    "seconds": 16.96,
+    "bytes": 102191,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "94551b1a0dfe3c8a66235e187d91c894eb250a7e18dc8d8fc83f485f1c0beb3f": {
-    "seconds": 17.48,
-    "bytes": 105325
+    "seconds": 16.95,
+    "bytes": 102034,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c8c676abae44eb3580f268495d8375e2710d3c0b56e7ad07e63fd6ba692186c5": {
-    "seconds": 22.66,
-    "bytes": 136359
+    "seconds": 21.62,
+    "bytes": 130090,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c1deea81bf0bffa0118d2d090ffc32e1cfd613fab25056369d583b761c4ed92b": {
-    "seconds": 17.57,
-    "bytes": 105796
+    "seconds": 17.16,
+    "bytes": 103445,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "05a5010e22315a90d0954617e95949b04c85d5a4732277a01d71dc3053d22dbb": {
-    "seconds": 16.14,
-    "bytes": 97175
+    "seconds": 15.81,
+    "bytes": 95294,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "822e40c7eaeef45543596417bce133fcd721dcabca3c44e52b26a9ec7c5f63ad": {
-    "seconds": 16.91,
-    "bytes": 101877
+    "seconds": 16.51,
+    "bytes": 99370,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "978ecd2ed4c72564f75a5c0cc14338d0be91e374c1c3251d09ea5a6e4419a92d": {
-    "seconds": 18.33,
-    "bytes": 110341
+    "seconds": 18.4,
+    "bytes": 110811,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5ed01050cfcbd2b8b91f30c4c81624b8c0f52c70b93f0f97c80e645cf0ddd298": {
-    "seconds": 14.67,
-    "bytes": 88398
+    "seconds": 14.54,
+    "bytes": 87614,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a00e9fc109ff13846d5316f66b5fe0d5105696f6af1e4941bb864a8614e417e9": {
-    "seconds": 18.34,
-    "bytes": 110498
+    "seconds": 17.28,
+    "bytes": 104072,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "029c3ce0e47a86b29a882782666806a8936129f6998255acc7d81acb4ad7052b": {
-    "seconds": 16.89,
-    "bytes": 101721
+    "seconds": 14.94,
+    "bytes": 90122,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "a1711e6e68310195c434ad6d3a2b909a24b008c241440ad55deb534ae4b92ef2": {
-    "seconds": 16.56,
-    "bytes": 99840
+    "seconds": 15.33,
+    "bytes": 92316,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "000de934024d2d96ca7426567d4950fa58612c7b777e37a75de71323d323bdc1": {
-    "seconds": 15.98,
-    "bytes": 96235
+    "seconds": 15.64,
+    "bytes": 94197,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3b3985e820f098699d6970896d9395081945963769a1f09b35aadec6833acbc9": {
-    "seconds": 18.2,
-    "bytes": 109557
+    "seconds": 17.39,
+    "bytes": 104699,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2ff828cd448f33bc86f799722b75b9c23216465bea5bfccd40b8bc2700bdc5d3": {
-    "seconds": 18.67,
-    "bytes": 112379
+    "seconds": 17.22,
+    "bytes": 103758,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c8c06341d69e84bcf9789cfd5df99228e87996422863fee3ae7343f48456e0ff": {
-    "seconds": 15.78,
-    "bytes": 95138
+    "seconds": 15.04,
+    "bytes": 90592,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2cb0c975206bebe425e1e96fc5aed7aa4ef5175e7233ef712b44d681ca17d6e2": {
-    "seconds": 16.17,
-    "bytes": 97489
+    "seconds": 16.5,
+    "bytes": 99370,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ed7bfbbc6f8a3ab70801998c6c726ef74739dcfb31fcb7836bcc6099c40f1314": {
-    "seconds": 15.59,
-    "bytes": 93884
+    "seconds": 15.3,
+    "bytes": 92160,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3d0dc6c6a002bbdb93daaecd73656ec4b3b019e1565e57274a50d443e0801822": {
-    "seconds": 16.99,
-    "bytes": 102348
+    "seconds": 15.77,
+    "bytes": 94981,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3e7cb18b52d6c8e3ca1251c78c63935a31d907bfb966cf5d82c8f72721261796": {
-    "seconds": 16.0,
-    "bytes": 96392
+    "seconds": 15.89,
+    "bytes": 95765,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0dd9cf330afeab0def03b873df19a46e912cf504f78086c22e75c5cba7f291a2": {
-    "seconds": 15.34,
-    "bytes": 92473
+    "seconds": 14.82,
+    "bytes": 89339,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "74aab710cf025cae94ead0c093b7e7524200786d9c2d2f8fb50e48bb7502268b": {
-    "seconds": 16.22,
-    "bytes": 97802
+    "seconds": 15.06,
+    "bytes": 90749,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0d9184c9b1bc050cbe45f964ed8f62560f01be81f7a6b84c4d88aa310284e8ac": {
-    "seconds": 17.08,
-    "bytes": 102818
+    "seconds": 16.05,
+    "bytes": 96705,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5d1a6ec77bf2a45cc29f04106ad2ae74f3cfd91a9b9a15456e479511e38b23ed": {
-    "seconds": 14.26,
-    "bytes": 85890
+    "seconds": 14.14,
+    "bytes": 85263,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1cb63892c82ba873b33ff98755c3fb44e2d900d2ae21781f71a64522c805ec34": {
-    "seconds": 17.46,
-    "bytes": 105169
+    "seconds": 15.66,
+    "bytes": 94354,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b66a4212881474f1136117c867203bbf9aae02145625d61a8b949934616f9fff": {
-    "seconds": 14.76,
-    "bytes": 88868
+    "seconds": 15.27,
+    "bytes": 92003,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ce6140e0a64b5f70535349c7b50f0b89def04097beaf846f0c734de35d1aec07": {
-    "seconds": 15.81,
-    "bytes": 95294
+    "seconds": 15.05,
+    "bytes": 90749,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "31ce0eefd40cf5cb7fe678177f640d1ecb29b6155048c3aa75ce28f9f86e6ace": {
-    "seconds": 17.08,
-    "bytes": 102818
+    "seconds": 16.81,
+    "bytes": 101250,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "93de7ba264711167fcd18e9ce6930d721d9f865ef233770876fe421d231beb4a": {
-    "seconds": 16.9,
-    "bytes": 101877
+    "seconds": 17.24,
+    "bytes": 103758,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fa9716edc0217b8a4bda5e24e783deb02f1335838ed7017dfcb1c4389e797c8b": {
-    "seconds": 17.75,
-    "bytes": 106893
+    "seconds": 16.67,
+    "bytes": 100467,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1d1a27cf9743f3e643f862f33671a6373ae1262d90957f009009b05e2c3bc628": {
-    "seconds": 14.52,
-    "bytes": 87458
+    "seconds": 14.07,
+    "bytes": 84793,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2de47c33075b37ddcd188593571713c6411e3ec1457874cce0f710faeb9f89f7": {
-    "seconds": 13.8,
-    "bytes": 83226
+    "seconds": 13.31,
+    "bytes": 80248,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "265c939da286fea04f5e196e6fc939b7711cdf0881c4fa7db37a35ebee6ce4e1": {
-    "seconds": 17.8,
-    "bytes": 107206
+    "seconds": 17.53,
+    "bytes": 105482,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "60206c3ba70e79cfabdcc45cb4403913c6580c3b82e59f57b917e716588b8a36": {
-    "seconds": 13.44,
-    "bytes": 81032
+    "seconds": 12.81,
+    "bytes": 77270,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f765677eea6ee9243eba996543630a102e81f180ce6dbe6d887209f2cbdc66e7": {
-    "seconds": 15.03,
-    "bytes": 90592
+    "seconds": 15.0,
+    "bytes": 90436,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8d66b782b982ccb3d9fe8ed48effc067a9924523548176cac33d70a4077a4f25": {
-    "seconds": 15.84,
-    "bytes": 95451
+    "seconds": 15.32,
+    "bytes": 92316,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5c9d83f103cada74644cde17fafd166da011f70fb635420626dd82b532ffbeb6": {
     "seconds": 15.44,
-    "bytes": 92943
+    "bytes": 93100,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "aeadc1cbfb4c41dc70634b1abe9aa6f2878b55eb8993df1a6a003681237bd338": {
-    "seconds": 17.07,
-    "bytes": 102818
+    "seconds": 16.07,
+    "bytes": 96862,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "fa4d24f075b42fb5af202c0f17c51e0ca1d9029114da78e05004055fbdf4d622": {
-    "seconds": 18.12,
-    "bytes": 109087
+    "seconds": 16.97,
+    "bytes": 102191,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "be28cdf391e0ca70f5d2ab85239b4a4de08bd55922d51132ec737807888a0879": {
-    "seconds": 19.9,
-    "bytes": 119745
+    "seconds": 18.92,
+    "bytes": 113946,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "c1a2b47be941e5d9581c1f3e7ece08025635a193916bab20db3631c2db097f55": {
-    "seconds": 16.66,
-    "bytes": 100310
+    "seconds": 16.53,
+    "bytes": 99526,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "73bfaf6de60b35c486f8f040ecd4a77931b6491d95f901dcd1c0bcbadb7123d6": {
-    "seconds": 15.81,
-    "bytes": 95294
+    "seconds": 15.66,
+    "bytes": 94354,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "67afcc939473c2a2bfef89298dfaac889e98c8c19bd470f9e7d6610488791ff8": {
-    "seconds": 13.94,
-    "bytes": 84010
+    "seconds": 13.44,
+    "bytes": 81032,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5b786e662b3edca04edb7ef7b41a904f5113ba1313787564bc65948213e895db": {
-    "seconds": 17.06,
-    "bytes": 102818
+    "seconds": 16.67,
+    "bytes": 100310,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "5e096fe63e094e613e264ffb0d23344bd613e12ec72ed86cdaa564e81dc5faa5": {
-    "seconds": 16.8,
-    "bytes": 101250
+    "seconds": 15.76,
+    "bytes": 94981,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f47a459bbe83f77d998ab9c373264195c7cd371b8b4f6992a045eea16e867e12": {
-    "seconds": 13.57,
-    "bytes": 81815
+    "seconds": 12.59,
+    "bytes": 75859,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "17850bf65f994792816cc14db83ecf33f8f04577094eef2ff75581cdc1328803": {
-    "seconds": 15.18,
-    "bytes": 91533
+    "seconds": 14.93,
+    "bytes": 89965,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "0603758e80e8f2b5237857eaf534a8bb34e90509b1a641e2b79838fe724c76da": {
-    "seconds": 16.73,
-    "bytes": 100780
+    "seconds": 15.68,
+    "bytes": 94511,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ad0b9934967342581a22f5a16766b9bec7e9aeb2abe4339641f606371a2c71ab": {
-    "seconds": 17.82,
-    "bytes": 107363
+    "seconds": 17.75,
+    "bytes": 106893,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "cd9ac01b9f9829cdac034b24a7ab53cd975a058962520c309175df4046332441": {
-    "seconds": 14.47,
-    "bytes": 87144
+    "seconds": 13.82,
+    "bytes": 83226,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "2706ed89a17a3260cfce7d42896135a539b0eea3de668aea0718e4f2221dc0ef": {
-    "seconds": 16.76,
-    "bytes": 100937
+    "seconds": 16.37,
+    "bytes": 98586,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8e5bfee633e75829c5320c226685ef77133142956de6658f01800baa15e6f7a5": {
-    "seconds": 16.19,
-    "bytes": 97489
+    "seconds": 15.76,
+    "bytes": 94981,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "33eb3b3940f1655c11c2a38909f3f4731ebe0db6685ef655db4a0ce2fab71b0f": {
-    "seconds": 16.67,
-    "bytes": 100467
+    "seconds": 16.84,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "08d13bb2c16daaf95748c2160507eb61fa2d1d5798efc6968d446913a3e82821": {
-    "seconds": 14.81,
-    "bytes": 89339
+    "seconds": 15.15,
+    "bytes": 91219,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4fa35deecb0703e0b3ece9eecdb02d824bdc0f7b0730ec29ba1117fe2d24ea92": {
-    "seconds": 18.75,
-    "bytes": 112849
+    "seconds": 17.88,
+    "bytes": 107676,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "81113d47e5876f7726a9a24e99606ff3057e71b49b94b39c52a7b4a858038998": {
-    "seconds": 14.51,
-    "bytes": 87458
+    "seconds": 14.34,
+    "bytes": 86361,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "64fca4942576f981607f709099d416d3793c0aa084a41f6ba61d8e32249e6a6c": {
-    "seconds": 13.17,
-    "bytes": 79464
+    "seconds": 12.76,
+    "bytes": 76956,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "f064b8a8f3faa10893c90b31b3e6e63ac9568e6e91241f3c4cf609bf3106f3ef": {
-    "seconds": 17.8,
-    "bytes": 107206
+    "seconds": 17.04,
+    "bytes": 102661,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "704fafb8867e5c7f4a3aa152c6dc5f0764a4422af63ea9c87f04d3bd8438299c": {
-    "seconds": 17.24,
-    "bytes": 103758
+    "seconds": 17.87,
+    "bytes": 107520,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b4e4094f1601dad2e776642c96182d59d43a1f37d77cb31fa93727b1dbb2970c": {
-    "seconds": 17.28,
-    "bytes": 104072
+    "seconds": 16.12,
+    "bytes": 97175,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "4cfb44d55b8a4f3a1a5079e902a89161e34a6bca273c4235d504dc680f9c05d2": {
-    "seconds": 17.89,
-    "bytes": 107676
+    "seconds": 18.58,
+    "bytes": 111908,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "12770bfbbb73109c7d4b4c6e0367cf436b0a3fea74d24826a1d9e72f1fcffa3f": {
-    "seconds": 16.16,
-    "bytes": 97332
+    "seconds": 15.85,
+    "bytes": 95451,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b77bfb4f981147420d3882700c46e5f662e40571191f03d472c20e67bed54382": {
-    "seconds": 15.93,
-    "bytes": 95921
+    "seconds": 15.07,
+    "bytes": 90749,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e15d984ba4a5bb292d6dc9c2fb349db51ffd2739a82aff9fcbcf5ec4b984b707": {
-    "seconds": 19.54,
-    "bytes": 117551
+    "seconds": 17.95,
+    "bytes": 108147,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3f14bf5073ed17d8982e0b61a97b5d404893e4c30f5e986d2852ce226b05ad6d": {
-    "seconds": 15.91,
-    "bytes": 95921
+    "seconds": 15.37,
+    "bytes": 92630,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "675b55ace4abf9d0c7970318bb38e5b39cbfa3f0d5905db733cb7333e0e638f3": {
-    "seconds": 17.57,
-    "bytes": 105796
+    "seconds": 16.97,
+    "bytes": 102191,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "324dfdddb2e52da40b3d07176baa6c980af85a6368acb6d269b3d25b4d6e5eba": {
-    "seconds": 17.58,
-    "bytes": 105796
+    "seconds": 16.06,
+    "bytes": 96705,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "7aebcfcb34412f620a0139b52f8e7843f1fdd824cf12bc42231eef97b1b7338d": {
-    "seconds": 17.14,
-    "bytes": 103288
+    "seconds": 15.93,
+    "bytes": 95921,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "706c7500908964366f8f27be6900cd50ee593dc3b9e209f952b6712b918c6ef1": {
-    "seconds": 18.55,
-    "bytes": 111752
+    "seconds": 17.52,
+    "bytes": 105482,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "ec9863fb3db65eaca82d9dc12a4d54e2af69a6de6cc76fe484bea1f4a765751a": {
-    "seconds": 18.83,
-    "bytes": 113319
+    "seconds": 18.75,
+    "bytes": 112849,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "469fa502f9a80528b631a7e5c47c2cd416cf8166d9d36f3f0571d9c68d5514ee": {
-    "seconds": 14.93,
-    "bytes": 89965
+    "seconds": 14.03,
+    "bytes": 84636,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "32ab8ef0d98cf08607225de74350e0137c1db5a25a12da6eb905e42019bb227a": {
-    "seconds": 18.02,
-    "bytes": 108460
+    "seconds": 18.05,
+    "bytes": 108617,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d2a5e1be84b59c219ee559cd7f6f6ee24d13176fff1b90c307240a1f3fa4f9ca": {
-    "seconds": 14.95,
-    "bytes": 90122
+    "seconds": 14.73,
+    "bytes": 88712,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9a022954be68e1e25e9f86a837c5f941d092a67851c8381da19d20aae8206f1a": {
-    "seconds": 14.61,
-    "bytes": 88085
+    "seconds": 14.13,
+    "bytes": 85107,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "429c6733701fa82ce2c5dc4efc4b8abef02e085d0983f596a2b7cd682f1166f9": {
-    "seconds": 15.59,
-    "bytes": 93884
+    "seconds": 15.88,
+    "bytes": 95608,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "3a1e25681b0c1bb256d6c8c5361761f86a6546fdfa5601906b18c11767744f31": {
-    "seconds": 19.75,
-    "bytes": 118961
+    "seconds": 19.13,
+    "bytes": 115200,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "e7d94cf3d0f7065e563b32a09f828510cd409143c3b1529455089336ad017540": {
-    "seconds": 21.35,
-    "bytes": 128522
+    "seconds": 20.09,
+    "bytes": 120842,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "625ade4b17a887e30b58a692cfe269ce60e66840439437f8d4b79cbf7131b8ea": {
-    "seconds": 13.51,
-    "bytes": 81502
+    "seconds": 13.18,
+    "bytes": 79464,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "73ae4fc3481c4d0ad53636b2833eba9c816f073461c75e3191267128cad1b331": {
-    "seconds": 15.86,
-    "bytes": 95608
+    "seconds": 15.51,
+    "bytes": 93414,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "6aa5604906deb88865ced1e00cffe7e77799880ffb7288bca89b90611240bb5c": {
-    "seconds": 14.62,
-    "bytes": 88085
+    "seconds": 13.72,
+    "bytes": 82756,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "bdfbd177564a908217b622a687ab0dcf2d1386204941263b38e647662e1d052f": {
-    "seconds": 15.36,
-    "bytes": 92630
+    "seconds": 14.24,
+    "bytes": 85890,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "42d44ce3a931cab9bc9e8621e36d4743d60ca4f6f46f95d8ba4e94e4efdf4f08": {
-    "seconds": 20.86,
-    "bytes": 125544
+    "seconds": 18.41,
+    "bytes": 110811,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "1afb0af51b741be05fc3cc3b47c0640def6e4dd43f39caceb6d705e867d4d471": {
-    "seconds": 17.65,
-    "bytes": 106266
+    "seconds": 18.35,
+    "bytes": 110498,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "59ef60bcf7cb0707819b13c797c2395065e7f342e0018a51cdd30b1276bf9b83": {
-    "seconds": 17.68,
-    "bytes": 106423
+    "seconds": 17.43,
+    "bytes": 105012,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "45fa99bfb0f748305b037fc7076f7e51d77ae6c5d3ff8539fd14c5d3ccb7f867": {
-    "seconds": 18.3,
-    "bytes": 110184
+    "seconds": 18.23,
+    "bytes": 109714,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "dfb4d789ac80dc27fbcc14bffdb6960a3f06711ecc6e8be81093b3f223bd7220": {
-    "seconds": 19.71,
-    "bytes": 118648
+    "seconds": 18.75,
+    "bytes": 112849,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "d1b859dc4bdf683c1ea31a11f6b8c670cfa879de88135c4e37ecad0ed10bd634": {
-    "seconds": 20.09,
-    "bytes": 120842
+    "seconds": 19.59,
+    "bytes": 117864,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "8df551d843a16a7eba1350ef7007e960310f396f83a1a04eec7ce12e8ff56906": {
-    "seconds": 16.32,
-    "bytes": 98272
+    "seconds": 15.72,
+    "bytes": 94668,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "04753d3d315daaa944c535bde6426da246fd57357b00629e3656b9c3dee48515": {
-    "seconds": 15.45,
-    "bytes": 93100
+    "seconds": 15.11,
+    "bytes": 91063,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "9b5fbcc05c19ab6f86024c6278fccee7f15e481cde07aba28d0aee14dd1d4928": {
-    "seconds": 24.27,
-    "bytes": 145920
+    "seconds": 23.42,
+    "bytes": 140904,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b46079dcf7b388c6fb284647ffc45c609e3516aa78016d77f4e2b4f2470ed189": {
-    "seconds": 25.63,
-    "bytes": 154227
+    "seconds": 24.93,
+    "bytes": 149995,
+    "voice": "es_ES-sharvard-medium-F1"
   },
   "b27ad428094df9a6a0af16e43949d863923eb59c5b8d514b2ed0550c7a3d3853": {
-    "seconds": 17.31,
-    "bytes": 104228
+    "seconds": 15.72,
+    "bytes": 94668,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "1b54939a53ea054e4f57b8c328f9ec1f5be340bf5c6c162d8602d66010d321c9": {
+    "seconds": 17.27,
+    "bytes": 104072,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "53975026ad05f96900145b19853e1787cf70feb5f9e5b834d292d3a753d6bdbb": {
+    "seconds": 17.43,
+    "bytes": 105012,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "1e0f80517256c7767c95e559df87c19c4cee06edb9985f9db2c216cd4da46710": {
+    "seconds": 16.38,
+    "bytes": 98586,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "31490f050e385b075678bfda515c6ed0b936410e8325687fce17360a43d10ae4": {
+    "seconds": 16.16,
+    "bytes": 97332,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "1ab30e033c3b3c91d1581e390a7b93595f96b83c919bcdff9e7478e8f10d0e7d": {
+    "seconds": 18.09,
+    "bytes": 108930,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "4aeacfbf000ec7e54302dab475077d4be4548309842ac318644559355cc67a19": {
+    "seconds": 17.96,
+    "bytes": 108147,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "74632643e1caf291fd81824f0d40e36becae482878494c8b89164d25ffd2dafc": {
+    "seconds": 15.26,
+    "bytes": 92003,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "de81bcd18854107e8938de67bb485e05f1827d583104e45afe73161b8bc2a5b7": {
+    "seconds": 18.6,
+    "bytes": 111908,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "0b0f34e23d7f7f936d9db287e60758dbd4a77eaab4604c7a4eddf1538c425ca4": {
+    "seconds": 18.1,
+    "bytes": 108930,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "498ee25d80a68423ba81c696a8a924961e3fac232125d16533726df78ab86451": {
+    "seconds": 23.01,
+    "bytes": 138396,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "390db18a546e1cc2edc62bb9f6615eec5205af37d36b6a8a80bf98d29e617404": {
+    "seconds": 17.73,
+    "bytes": 106736,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "93c1f42e0f64ca3b2d0dc3b785604dea0fb241e83aa1505091f6b3230174d96a": {
+    "seconds": 17.5,
+    "bytes": 105482,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "e6de51e1dae9a3a040f194bf23cf7412bc3da5e61f041eb292e5fd3c16b52dec": {
+    "seconds": 16.97,
+    "bytes": 102191,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6672fdfdd98fb39da789c3853ce559c5e371243b65b07a35add1a7e0c38fb08e": {
+    "seconds": 17.99,
+    "bytes": 108303,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9171f0acf94eb89a32af564cecf710b03bf4aec55de1ee81609ba7c983d5e4a0": {
+    "seconds": 17.19,
+    "bytes": 103445,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "395979b2cb78b6f0f8ac67b6f51a45e690b4c301659a484f2a792a54476b6ffa": {
+    "seconds": 17.32,
+    "bytes": 104385,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d8adf7726665d81c806989994b74cdfaf3e24f37cbf141ff25b83537a723b62f": {
+    "seconds": 20.5,
+    "bytes": 123350,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "dab6e1ce9510b9afd585d4b4400d41624aa0a2e79725e8c83e53af2188e0c9c0": {
+    "seconds": 19.19,
+    "bytes": 115513,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b93140b84c3783df3b686461599c29e769b0e8b91fe0f1532d9ed9b3cf7318da": {
+    "seconds": 16.57,
+    "bytes": 99840,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "cb2883deb97798164b9667516edcf6550e12514430d68eea49e6c1d67a1d1830": {
+    "seconds": 14.96,
+    "bytes": 90122,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "70fd1f6aef5be77a36d875ffd6772f4a6905587bb660ddb97a92906412a284c0": {
+    "seconds": 16.05,
+    "bytes": 96705,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f1872c4f59aeb3901f685f13cf2f84f9b4e2f56039446039cdcf366be7f5a7af": {
+    "seconds": 17.49,
+    "bytes": 105325,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "91a07625662e0312d589bd241615f4b3bb1c1c230d3623cd81c2f590b49ac031": {
+    "seconds": 16.34,
+    "bytes": 98429,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "da3ca0772a4f0081f2d00bbec50d1ef35e252b113f7e0b26220e371ce7b2df32": {
+    "seconds": 16.05,
+    "bytes": 96705,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "09a9e53db21a44be4489e2ee37c8a5c6061d379b964a7d201a79ff39a31a6f69": {
+    "seconds": 16.53,
+    "bytes": 99526,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "861b27c4311017cdf15ea5f975d7c36a93ff79f1b13b972c6560b84adbbed25f": {
+    "seconds": 17.49,
+    "bytes": 105325,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d248ed3b5af446d886bd2a478c120ad9ea4b5eacc9e3f435ea8b88b2ffb4b564": {
+    "seconds": 18.53,
+    "bytes": 111595,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "33e63cfe0e89fe43d28c48991a337770ccc6b36db26ca09a3a4629ea17c60160": {
+    "seconds": 16.85,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "72ba2f6a83a9d3d95415e63f947965c914035b1e9542f78042bb728b31b8a660": {
+    "seconds": 16.85,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7f22d7f04e3eaf008a46b63c22b7ccf785d71fe0c454c54a1f9172826117131c": {
+    "seconds": 13.48,
+    "bytes": 81188,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c9676d605683b13f7e309fbbf4390f7edc79b5c2b05b6a81f89cd8cd93edea71": {
+    "seconds": 16.35,
+    "bytes": 98429,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "19df5a1071e40cbda0ba20645ebd2d98bb80b28dda06a42a9aea53805e4c0792": {
+    "seconds": 17.77,
+    "bytes": 107050,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7fbf8336c2d13f4e04e1c7298f99d8200493ab9332a131a8d454f67f3b211fe6": {
+    "seconds": 16.0,
+    "bytes": 96392,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d4bcd849cb358754eb4de99257ca7010f443bef3068581cf649060c9ab0b4f04": {
+    "seconds": 15.88,
+    "bytes": 95608,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "128517904aaa2ae5810fd732e4e9101c2184e4539a2157bbc50ac60c8bd8e69e": {
+    "seconds": 18.58,
+    "bytes": 111908,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f514362306c830ed1134ac46f950b2d3e453956f812bb2273e55cfbee6a62d5a": {
+    "seconds": 18.34,
+    "bytes": 110498,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "54834d461e8862f618fd192fe2d81cc6ef34f997929367ecbad133204c76af4a": {
+    "seconds": 17.37,
+    "bytes": 104542,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a369600611db162fd5dc3705f6867f30959f69bdb6c0c427b1a220be912bd6b0": {
+    "seconds": 17.09,
+    "bytes": 102974,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "02bbbb383393b6e3a2f485ee6b2c6c7dbc38b96fcd19c868760c931b4324dc1d": {
+    "seconds": 17.08,
+    "bytes": 102818,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b209d94540362b85f26784b6c4006e8ce9cb5e9223124317c23aaf43cab04f38": {
+    "seconds": 16.59,
+    "bytes": 99996,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "bd41a61c7d52a6e024247c0c5210a329c6015bdf8dd8ed4ccfb2714313797085": {
+    "seconds": 18.92,
+    "bytes": 113946,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f119674a185c4dab3f7c0deb1c814e00acc32e2be548882dc03b1383544fa7d0": {
+    "seconds": 16.98,
+    "bytes": 102348,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a6c0649843eb2048036679bc2f5028205b2789b2945517943c6bfca9e84fb752": {
+    "seconds": 19.37,
+    "bytes": 116610,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "cf37d488bd1d685c3ce53d8e7c66258f6fb1fcde38fc06ca6f0d5459a8f02085": {
+    "seconds": 18.46,
+    "bytes": 111125,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "46ed2e22a242d424bb65d0bd4eb7b36e9bcfc00e19a6d661c297e796027b153e": {
+    "seconds": 19.61,
+    "bytes": 118021,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6edbb2250439a0bb2da88f328decafc1536bfc86ddce4c641e1b2f409f7bbbf1": {
+    "seconds": 4.96,
+    "bytes": 30093,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "5a8d8a5b61762ee1411276a43ec66e878070c3f3c996423bc6dd9e75c4ea1a13": {
+    "seconds": 16.85,
+    "bytes": 101407,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "29396dd7626e2f4030b66aee432bf5c36be7a11acc66643f42da483f0ce6a6e4": {
+    "seconds": 32.61,
+    "bytes": 196075,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6efa8f653d1f61feaa7ea7dccb591e1986affac9ce609d0bf560382da90407b3": {
+    "seconds": 32.41,
+    "bytes": 194821,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2d698eb84d2fef5a7d6562e5882fbcebb5096e17cf38aaa96f1235995d4242f1": {
+    "seconds": 28.59,
+    "bytes": 171938,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6efcf3a94c56a58278654024ef0ab2b79fd7c1899a84d3d882a0d50e8d148b38": {
+    "seconds": 28.26,
+    "bytes": 169900,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "fe4d106f2c295bb38ab38880e66a8d94ccf867de4cbcd02308bd7ecedc792063": {
+    "seconds": 33.2,
+    "bytes": 199523,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "53cc45ef20486ae8b4a8cbd0cbdfe2fc839efaa0b6706f5425ae1097de6b99de": {
+    "seconds": 33.12,
+    "bytes": 199053,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f01b709c171fdd83c8c52330d8ec20b955c389c30186688f84299ad34ae78e07": {
+    "seconds": 28.14,
+    "bytes": 169273,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f78f5eedb005389ea900a08ea2acf0ef7512e01b11009c8f097b495a73df82d2": {
+    "seconds": 28.4,
+    "bytes": 170841,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a1a3da62d267a7af0c46cbe202fe8d8845947e0d6b2f9c8eb6028c2dcbd2bf6c": {
+    "seconds": 28.58,
+    "bytes": 171938,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "eb24b3daba842d0a6ad0d7ab6e633fb785d9320b180e870fdb3504222fd7be94": {
+    "seconds": 28.72,
+    "bytes": 172721,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "984e3647086e451cc97f750b3080708ea621b3be72a1fbb27023854325120326": {
+    "seconds": 27.96,
+    "bytes": 168176,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9952ff7226a84dc7bffdf52471eebc48171c2e70c637d3c69273f41bd09e8656": {
+    "seconds": 28.24,
+    "bytes": 169900,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "47bdaedc7695882718da4362e04476e7df19967d001f7c6457f66a387db7a507": {
+    "seconds": 26.19,
+    "bytes": 157518,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a94157e0cdda1e45d939e0a21f070171a89302a158a2e670c08dd26468da4926": {
+    "seconds": 27.86,
+    "bytes": 167549,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6eaa8095ddf4bf0b031b3e21aff08b93f1cf17efb187760f0904dabebe887e78": {
+    "seconds": 33.58,
+    "bytes": 201874,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "5df19ee958dfbc10f53e303d4410dd8415726d37643baf7b828b468ee6e4b7d9": {
+    "seconds": 34.75,
+    "bytes": 208927,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c8c24aa021ad5b8423e65dbdc11bb52eac0a4161dfc99eae823701fd94933d61": {
+    "seconds": 24.98,
+    "bytes": 150308,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "403b57ffd2b934db71fea385867a663324408039d6f4a7a5d923b91c6d5e9644": {
+    "seconds": 25.16,
+    "bytes": 151405,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "afb6f7998beb43bab7b7fec9c6bb9b0509df0efd0d9419090659e9d2e22201fd": {
+    "seconds": 27.69,
+    "bytes": 166609,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a838b355f7122eb5beeae185c4db8cbd2e08d6f481974d942282675345191f28": {
+    "seconds": 28.43,
+    "bytes": 170997,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3485c56d551ca1dc195791dfff7c7f5b3fd494b19df2041780c58d664d67521c": {
+    "seconds": 29.42,
+    "bytes": 176953,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "10e870c9293c50a31201d564af67c6cd21db1cb6485c23d7c552fa4af5774a53": {
+    "seconds": 30.06,
+    "bytes": 180715,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "583f79aeb42df11f0ead2e17d9fcfb5a0450233277665c3689a689eac73e2399": {
+    "seconds": 32.44,
+    "bytes": 194978,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d62a2dd56f7f0d5cff2d796391ae2c166dd447608f1c21495fcffcc2cef51ecd": {
+    "seconds": 31.85,
+    "bytes": 191530,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f77f623de5136d1d3ee7a5914a6fd4b4b63c2fc810ef084b73990c309fdbec33": {
+    "seconds": 27.47,
+    "bytes": 165198,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6775a15c33cabd6c3d516d998281019a647846e75deb400769c7c7e52a2626a5": {
+    "seconds": 27.36,
+    "bytes": 164571,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3a31578caa1c8da69b6b675c79da9a38f6f2766c34529d60e4c88548c424d170": {
+    "seconds": 27.87,
+    "bytes": 167706,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "0200d9c55e54484ab011de65aa2d869a8e1e8dcba6754c4549ab359a9f1d1b04": {
+    "seconds": 28.32,
+    "bytes": 170370,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9acff5e396274d4a92a2cc8da695cf8e4f9f087f6d3c428e693f75db3c8796d8": {
+    "seconds": 28.48,
+    "bytes": 171311,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "153c87246ba425e729e6f82d0c02cdfc86cbbdafca352ec87108e679634c5609": {
+    "seconds": 28.1,
+    "bytes": 168960,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "63fcb38140ff74e011e3f0019de797f2fcd8a11a2d8317ef074e0f7eda2ac563": {
+    "seconds": 36.32,
+    "bytes": 218331,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f2ced1189c0a46690f112f9a64c195e1455850a1e7a1fc843360f6b4f2bde0e5": {
+    "seconds": 36.62,
+    "bytes": 220055,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2b9f3ebc93b38847df5e6daa8a88920fbcd0ee43f5898cb2bd91df065e23b6f9": {
+    "seconds": 35.04,
+    "bytes": 210651,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b2b2d8bb97e558487ee6d1c40c3b6a463e4bdd7426381bea3788320bfebf7e24": {
+    "seconds": 35.76,
+    "bytes": 214883,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "68648efd99601414ffcbc33688c3dc39fcfaeb21b6e42acbfeb0c366742a58dc": {
+    "seconds": 34.66,
+    "bytes": 208300,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2ebc51291a78af723cac6bf7873b72b9db20fa4369def92b9e44e55b023d2f4c": {
+    "seconds": 34.64,
+    "bytes": 208300,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f63687d8112c6f38933eca277205c815ff1881e49d63eb5d72739e33d22cd598": {
+    "seconds": 28.14,
+    "bytes": 169273,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c0cca939d7335b16284c41d98a94d35b946973ee831e40d8d0025c2acb7ccc7c": {
+    "seconds": 28.37,
+    "bytes": 170684,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "5edbbb091a792683e8fb2dea66f1250ba2af6a41351a6cd922c778788fda7d96": {
+    "seconds": 27.55,
+    "bytes": 165668,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c6eff80b1de9f16cfd95f2d3f2f6b4de21c8263d3c4de5f0d57284c2b0c2b9ef": {
+    "seconds": 27.53,
+    "bytes": 165668,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "8a4c4ed97482f013ddbe48a3e76c2186edec4e49058fbdef282403d6f3c30ab9": {
+    "seconds": 29.82,
+    "bytes": 179304,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f9a77fdf309962405aa3a13cd4856aacf5482b2944326ebd0bbea572da75ac1e": {
+    "seconds": 28.58,
+    "bytes": 171938,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "e7077cabbe5b357f1a5cb20cf380d74ef0a6405ddb6ee6e8b1ec6342c0e3efe9": {
+    "seconds": 28.03,
+    "bytes": 168646,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "662e509a3b9c501b1603ecad770bdfc1153b28aa618344e22f851e2039a805a9": {
+    "seconds": 28.43,
+    "bytes": 170997,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9414c515d69645eb51c11da67d88898b40c368e9d1c93903cc80c7341c08fd04": {
+    "seconds": 28.15,
+    "bytes": 169273,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7b0367e2ca5c93b04bf98f00b5f0e68148864859cc31ae0868a27d03781215e3": {
+    "seconds": 27.66,
+    "bytes": 166295,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "cfd8ce4fc3ab8509d696229a1c1e937d16131bf6ced7834afe0d0e920ca29016": {
+    "seconds": 32.1,
+    "bytes": 192940,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "1f7a59ff1b891146b08269fa1fd8d11862f47acd13e56130928508c5a58a3e23": {
+    "seconds": 32.62,
+    "bytes": 196075,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f581789efe4d402ba73d3a752bf8bc4a18ca22bc02c918d522878ae69a91a9f4": {
+    "seconds": 30.96,
+    "bytes": 186201,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "47ce90bcc3f9dcbc1575342ef7c02fc42ad1bb3a12d38df832231b9bb8f71a88": {
+    "seconds": 31.34,
+    "bytes": 188395,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "38efbd7a03069260351ea2116e2845a28f0b7ec1c60e25ee5dc39ba392a8f26a": {
+    "seconds": 32.17,
+    "bytes": 193410,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "eff8e8307636d21c137f11bad274580b4c2831c5da9025ef749af64fb37c9de7": {
+    "seconds": 32.52,
+    "bytes": 195448,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6308b1ba997fa3fc5675e26f353a6c4b286d19dc6b5a33b8f8d7e5014fb49f06": {
+    "seconds": 29.4,
+    "bytes": 176796,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "96f063f39c2564a20c5579ce111782c59c38b1c5a57f1b42ce12493b5f3d889a": {
+    "seconds": 29.92,
+    "bytes": 179931,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c734952cda54698a0943a8e1e5d3fd16297946a5f8db92482a394ee31c33f38b": {
+    "seconds": 30.02,
+    "bytes": 180558,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "92e74c50f10c87fda41ff03bdb8b232c3a88aefd88e0f088134d47a37b6da765": {
+    "seconds": 30.87,
+    "bytes": 185574,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6f99c266c0fa351a48c29354c133f51eb11744d10f5c9dd6a15923ab9c133475": {
+    "seconds": 31.42,
+    "bytes": 188865,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9916294097f1991528bb88e6056689558ffc54eb1765aa7a1f0659ca2086d1e7": {
+    "seconds": 32.04,
+    "bytes": 192627,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b70135abe29c6cf61b7403b5f3ed99f3f94a524a5244550a3a741cc39580b754": {
+    "seconds": 30.03,
+    "bytes": 180558,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f387f277b5f251ada9635e24fa98d935df2b79fbc2e09f4dea578f5e6a9958e4": {
+    "seconds": 31.49,
+    "bytes": 189335,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3c39411dbc6885d781b85c271a9634d2b6d6fa4bb496ebae981b2adce4bd080f": {
+    "seconds": 30.71,
+    "bytes": 184633,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "713f05a6b081db9fce95381c91c8f6268744525a01d565f5406ef9362b2dd190": {
+    "seconds": 29.91,
+    "bytes": 179931,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "18aa2dcc15d23d80a29aacd6720cfcb1380a4a678b93f4ff8f96c1ea103d1e30": {
+    "seconds": 29.55,
+    "bytes": 177737,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a6a0db98cefb2abe712ae5a05dc5e2a246afcfc04854bf3874fc75a17668d692": {
+    "seconds": 30.37,
+    "bytes": 182596,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "efa6ec18ffc6d647289915f5d15256465527a0ed1df6ebeebc6dcc6a170474bd": {
+    "seconds": 28.63,
+    "bytes": 172094,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "8007bef33adf54b7f5f0d26df6c20efbbdfa221e060f7b59280766de812b0c97": {
+    "seconds": 29.62,
+    "bytes": 178050,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "0c07822bc650b9a94dea91c4b73fbacaff2a8f0164912096b95ab5ae106ef0e0": {
+    "seconds": 36.73,
+    "bytes": 220839,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "311b3acd10552563e7f5eab03f474c1101afcbca1b3f000053d4ca3f1dce63de": {
+    "seconds": 36.24,
+    "bytes": 217861,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "42724edeeba624199e99230a5e69f8ce1bd7c065c94c605d8b416a502b7a1df7": {
+    "seconds": 29.49,
+    "bytes": 177267,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "191bd902661bbb78ab1532813fbee008c0a931039ac605a3edfee9691dfe82f9": {
+    "seconds": 29.25,
+    "bytes": 175856,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c4e40547f0becac2f5ca263ec907d60c20de6ec24818c9180efa02f4f96942de": {
+    "seconds": 32.34,
+    "bytes": 194351,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2354c25ddce793a4975ba4a7ff8b3e30e4931d05b001bf0c4e3535a33e6b05f4": {
+    "seconds": 31.73,
+    "bytes": 190746,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3eeef068dd153cf0130e4e55a31f9437540ebeb271e00e62ddd23edb0efaca31": {
+    "seconds": 30.06,
+    "bytes": 180715,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "931f4875f155a923de2de934da77858dd2c172956fc104a859fd5426b9db45f3": {
+    "seconds": 30.71,
+    "bytes": 184633,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "90d5280ffca1d778643a6aba83690aa2afae3e970103c467406130079acff1f5": {
+    "seconds": 28.74,
+    "bytes": 172878,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "409b44199023a5a2c1e3c846fe86b7f186ac5f89d01e576bb2811ddb540f54d9": {
+    "seconds": 29.31,
+    "bytes": 176170,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "e8908241bd16b966c9d562175c64a5555ab6f0f4d352e825a9d5b3b15aa9f976": {
+    "seconds": 30.24,
+    "bytes": 181812,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "bd12bf3d31ff5ad7dd614b8747107f7005746d4b73b534ac07bc72ff70d879d8": {
+    "seconds": 29.97,
+    "bytes": 180245,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "71b157dc5b23705355e947c337d1bf91a03e09ca7815041ad2d42ab7b68b43a7": {
+    "seconds": 31.6,
+    "bytes": 189962,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b979d9083cd26c92d163f144a52c9844976ba7155a4e417b7e179d726a6af5a5": {
+    "seconds": 31.98,
+    "bytes": 192313,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "932e2abda0f015c1571fc6376ffcf379da2cb3ae32c9eb0b8b8967c149ee43a0": {
+    "seconds": 30.75,
+    "bytes": 184947,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "997316feb52583bf7721fe8feedbdb4d5f4be5e4342bc71f6df4708ff63dd629": {
+    "seconds": 31.1,
+    "bytes": 186984,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6e7dffbc28bc7e787c432b603816e79a1d909fd5ca48f0116cc1b8d3d2474285": {
+    "seconds": 30.69,
+    "bytes": 184476,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3366790ceea3e24c5f1a5edf6c671337341120a191015e67b1392bc177b3daee": {
+    "seconds": 31.47,
+    "bytes": 189179,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "055846e866e35786ec8f73dca3d3ce113f1d15b35587d88b3af3aa37dc7b2b2e": {
+    "seconds": 32.0,
+    "bytes": 192313,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "aaffa27524957577cf0ff0dcb970eef6693bbab793b1113bc16f857deae7b1dd": {
+    "seconds": 33.73,
+    "bytes": 202814,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c63c215f684a96c365750b97694acbf3937e18bf71d1bb44e5ef69800add16e4": {
+    "seconds": 28.93,
+    "bytes": 173975,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "858972e59d45f05d6b9e8eac09419f4b703b8295be18c44a04abd4da57534815": {
+    "seconds": 30.51,
+    "bytes": 183379,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b1a062d34e05f6dd2d30a969b09a95dedeac5558fcba798eefa21f790de29469": {
+    "seconds": 30.08,
+    "bytes": 180872,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "e7ff7ef3d69d8b26c5c18749c507ad0a525d2a482b16eba9aaee8d4049b478f6": {
+    "seconds": 32.34,
+    "bytes": 194351,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "eab39f3df6ef4aba3e5505edcb55cc9a0c3cda93762501ee20e68a887ea17e87": {
+    "seconds": 32.47,
+    "bytes": 195291,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "8124fa5d0c3cb3097f8d4efe3c58c497095e47e8559336f051cc7ce98f306f03": {
+    "seconds": 31.68,
+    "bytes": 190432,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "4b3a3281360e65f8999bec802304af95ced34fdad6ff4fe688a83af7764372c9": {
+    "seconds": 31.49,
+    "bytes": 189335,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "fe2fb5cc6bc09c8a6e38e2918473df40479f0a49764f6751688717d8586c8e3d": {
+    "seconds": 31.64,
+    "bytes": 190276,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "fbeb4c201defc995792b9138e2b7c8af176aabe553b4e82a1cbd79c3e7ca585d": {
+    "seconds": 35.1,
+    "bytes": 210965,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d5f4bebed8201ef75059a3e33f6d090b7f53277ad2905176a237dec854ecf8af": {
+    "seconds": 35.58,
+    "bytes": 213786,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "ac1eb9be005bca10b30ef9088c7fcd4a53616b81058eb45b6f269df285b090f0": {
+    "seconds": 29.05,
+    "bytes": 174759,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "eefb43494c2658d3398ff0ba4ef9c8e0406c0c316b44be55a857846b80995424": {
+    "seconds": 28.13,
+    "bytes": 169116,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7cd91b7f7b6c779f165e042651bf2b81ec95994e51e49b8398264e2c2f619a44": {
+    "seconds": 36.55,
+    "bytes": 219742,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7661014cb628afdf7c40abcc0238de076440154e76dbdb1223faaaad866085a1": {
+    "seconds": 37.68,
+    "bytes": 226481,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "dfe99c8a7137660ac1bda1e6eea22d9fcf03f836f443ed5c18fa8670d018b6d6": {
+    "seconds": 28.04,
+    "bytes": 168646,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9c809626925f7643a486daffda945f298df6f3c3e17858e0b08cbbff6734cf45": {
+    "seconds": 28.75,
+    "bytes": 172878,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b502ab6b633e241f2b64bad516a7dd7ebac492d8b49e59f64ef5e2d6c3c60876": {
+    "seconds": 34.18,
+    "bytes": 205479,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "885f10e00c434f32ad7897b5501449aac2d9abb40b0047c5d23ce9cd9966b9ab": {
+    "seconds": 33.41,
+    "bytes": 200777,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7b32797b80653593b3db34732fe8efd990c708c38037d0661f6a4b9232ef4e62": {
+    "seconds": 29.75,
+    "bytes": 178991,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "5a091423d8f18c0eb181e23ca6e3091da79fcadf07d5bdadf691e68e555a36e3": {
+    "seconds": 30.47,
+    "bytes": 183223,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "181c11489111af847d6dd31d4f678a202988462072ce8dc34c3217a9446212f2": {
+    "seconds": 34.06,
+    "bytes": 204695,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "e87bc969c9bd5b14a4711e8ba425c8d5bf3dae9945dbe05f93806ce2499a091a": {
+    "seconds": 32.9,
+    "bytes": 197799,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "38db6f3e36d00f70caf265871c07fcbe30350f46756c37c469e522f3c31af2ae": {
+    "seconds": 26.36,
+    "bytes": 158615,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "72fda67e2acdddc318478674370d63b99934e6dcc402b3c41a4204af144dac80": {
+    "seconds": 29.06,
+    "bytes": 174759,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f27a14d6a9879c57ad5daa981e1bc785326627e7f376210559368957c19104d8": {
+    "seconds": 32.3,
+    "bytes": 194194,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6bfb7cdf9e8dd3d1736496f6625f7e626f6026430d13234f1bbdd960bcc921da": {
+    "seconds": 32.44,
+    "bytes": 194978,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "0bb526beed2bd36cec10cac717198f007cee821703febe089a4690d8eefea4ac": {
+    "seconds": 28.84,
+    "bytes": 173505,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "c602729abdff4b15c427819bcc5911f27b7362dd75624e29bf23afb7d6ef3686": {
+    "seconds": 29.61,
+    "bytes": 178050,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9789ac2799c5da945ad148e96f32471069221e274fe23f9255f127d864878dc5": {
+    "seconds": 34.79,
+    "bytes": 209084,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "bec12f693b8eb1f08d26d938d17ccedd5428bba7055ba4e241acf97b02aed2a3": {
+    "seconds": 34.49,
+    "bytes": 207360,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "b3c08425d96c265e225afccdf8860c4bc04d1f6aea15ce541761237e6519f48d": {
+    "seconds": 31.26,
+    "bytes": 187925,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d53a3ab5efdb36f1438a37894632874ec9842594d9ac6764f4bd49fbedc8bbc0": {
+    "seconds": 29.49,
+    "bytes": 177267,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "51d101c8c295fc6597d4f7daddac2fcea2cf9d229027dd86ad1151f4e216df1f": {
+    "seconds": 30.18,
+    "bytes": 181499,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "7e1080dc060b72e3b8d272b35944cb4fc283627650dd0b08da31e4b76f19381a": {
+    "seconds": 29.89,
+    "bytes": 179774,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "63171a4667701a83c1081d5719031e3333c0025c7b1bc9d3ca4607e76252ace5": {
+    "seconds": 32.74,
+    "bytes": 196859,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "386e45b2ca9f94abaf403dcb28fc3a5103ed9082f624a2b24bf6f4f2b3669bd7": {
+    "seconds": 32.88,
+    "bytes": 197642,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "ca9cb518b7bb5eda3927a8a993f89c3ac9be677872c1026189850ecdef2dc88b": {
+    "seconds": 33.32,
+    "bytes": 200307,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "4603f8571631e4ebfc02d353dc9a29a0cbee71f6ddcc7990f3de0ba58eead403": {
+    "seconds": 34.6,
+    "bytes": 207987,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "48b6d207c5dbeed7a3e611570d5c4629062b15300d93cdae2b6f30b0bf8dd8a8": {
+    "seconds": 37.22,
+    "bytes": 223660,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "f4853b9dc627d1ad11ff8cfd6552a38a684c2929363c585c7e160e2cf4c9aa14": {
+    "seconds": 36.14,
+    "bytes": 217234,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "ef34ce4d808152316a15348c7c7239d4b99a4c5fd970dd0ec8d2b3d7d1e96c3b": {
+    "seconds": 31.71,
+    "bytes": 190589,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "d531a93d5fe2f1b2e7d4a68f3855217bf255a070471973283a14f3f18c1789de": {
+    "seconds": 31.79,
+    "bytes": 191216,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "25d85616c3d3f231f16e71726d661e54f177e402be78deb39a78a13a6b9b40ab": {
+    "seconds": 40.49,
+    "bytes": 243409,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "ab40509dc03c1ffa133df5f18d85e9afbb6ed76dcf3e64d6d7c590eafb4a9f5b": {
+    "seconds": 40.16,
+    "bytes": 241371,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "9b383f3ab93b502205d8f8d5a2abc6a835e3ed4c012da915a36442092233f524": {
+    "seconds": 31.85,
+    "bytes": 191530,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "24bfa911fc80806715e362febd643139e5bc3f340f1fdb26dd0c0adc1b9a9012": {
+    "seconds": 32.25,
+    "bytes": 193881,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "3a7fdd419c5b4c6bb75de9700f28d98b8eda6ecfb707320d8f39579ecfa5a792": {
+    "seconds": 35.47,
+    "bytes": 213159,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "aa70ca181800302fc67268c33bc8b64901b36d4703b1716f3f0a62c2f97f9087": {
+    "seconds": 36.45,
+    "bytes": 219115,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2e38e1f100f7d093d4c71d710423ad4b602b6ecc795a68eedb5d1ccadb5b7a10": {
+    "seconds": 31.49,
+    "bytes": 189335,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "040c7bc3b7801bf38964cc6ce74d17f070926186d4c7e8afe3fbc64bc10d4e60": {
+    "seconds": 30.75,
+    "bytes": 184947,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "6fd74d7cc26128a1c41b66a0fdecefd0baaf1a405249eba12fdb03a928241ddc": {
+    "seconds": 32.04,
+    "bytes": 192627,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "a5a59d851305d040553aba2c550f6c31e2f0be80e18fcbab866143ec7ad8781b": {
+    "seconds": 32.0,
+    "bytes": 192313,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2359298de517a4c88d30b98518932006050198417d6d3362daa8e928432f8d49": {
+    "seconds": 32.91,
+    "bytes": 197799,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "751230c54cbc9c57787eba7f8926c0a0ed0f802d00b868e97a61626dcd1d7e87": {
+    "seconds": 33.3,
+    "bytes": 200150,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "5e1648c86533eea6c4bd3b5b143749c7ff421e309f39a06b4e6c3ed7de8d0f74": {
+    "seconds": 29.98,
+    "bytes": 180245,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "2629c68dc82bda81927872758f646ed1f5e7a0d35933037743154575d044ea0c": {
+    "seconds": 30.77,
+    "bytes": 185103,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "78bfc8639a5fc29a2684064fb345a3847ac7e834136d4d059eefa2df883d829b": {
+    "seconds": 36.36,
+    "bytes": 218645,
+    "voice": "es_ES-sharvard-medium-F1"
+  },
+  "90ea5fcf47219f9344b3a89c37659b4b07b3cac9c757c1e8900d3d4aa78536a0": {
+    "seconds": 37.31,
+    "bytes": 224287,
+    "voice": "es_ES-sharvard-medium-F1"
   }
 }

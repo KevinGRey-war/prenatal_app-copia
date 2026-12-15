@@ -276,3 +276,9 @@ body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [rol
  .st-key-patient_portal:has(.st-key-nia_consultation){padding:7px;border-radius:24px}
  .block-container:has(.st-key-nia_consultation){padding:8px!important}
 }
+.st-key-patient_dashboard .st-key-nia_menu_sound div.stButton>button:first-child {
+ background:var(--vn-soft)!important;border:1px solid var(--vn-stroke)!important;box-shadow:none!important;
+ color:var(--vn-deep)!important;border-radius:24px!important;min-height:40px!important;padding:7px 14px!important;
+}
+.st-key-patient_dashboard .st-key-nia_menu_sound div.stButton>button:first-child:hover {background:var(--vn-tint)!important}
+.st-key-patient_dashboard .st-key-nia_menu_sound div.stButton>button:first-child :is(p,span){color:var(--vn-deep)!important}

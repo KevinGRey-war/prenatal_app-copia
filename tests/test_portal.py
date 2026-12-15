@@ -304,6 +304,15 @@ class PortalFlowTests(unittest.TestCase):
         self.click('EXPLORAR MI ETAPA')
         self.assertNotEqual(context, self.tutor.call_args.args[1])
 
+    def test_nia_voice_setting_survives_navigation(self):
+        self.click('Silenciar a Nia')
+        self.assertTrue(self.app.session_state['nia_muted'])
+        self.click('EXPLORAR MI ETAPA')
+        self.assertTrue(self.app.session_state['nia_muted'])
+        self.click('← Volver al menú')
+        self.click('Activar voz de Nia')
+        self.assertFalse(self.app.session_state['nia_muted'])
+
     def test_menu_motion_preference_survives_visiting_another_screen(self):
         self.app.toggle[0].set_value(False).run()
         self.assertFalse(self.app.session_state['portal_animations_enabled'])

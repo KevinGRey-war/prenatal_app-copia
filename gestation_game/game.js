@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id), E=GameEngine;
 const percent=value=>value===null?'—':value.toLocaleString('es-EC',{maximumFractionDigits:2})+' %';
 let stages=[],state=E.fresh(),session='',paused=false,emotionTimer,lastHeight=0,voiceGeneration=0;
 let artworkReady=false,lastPublished='',voiceBusy=false,lastFeedback='';
+let muted=false,voiceClips=[],narrator=null,lastIndex=-1;
 const artworkUrls=[];
 function loadArtwork(artwork){
   if(artworkReady||!artwork?.characters||!artwork?.foods)return;
@@ -35,22 +36,54 @@ fitDesktop();
 function resize(){const h=Math.ceil($('game').getBoundingClientRect().height)+4;if(h!==lastHeight){lastHeight=h;post('streamlit:setFrameHeight',{height:h});}}
 new ResizeObserver(resize).observe($('game'));
 function save(){try{sessionStorage.setItem('vida-game-'+session,JSON.stringify(state));}catch(_){}}
-function stopVoice(){voiceGeneration++;if('speechSynthesis'in window)window.speechSynthesis.cancel();Music.duck(false);}
-function speak(text){
-  stopVoice();lastFeedback=text;voiceBusy=true;render();if(!('speechSynthesis'in window)){voiceFailure();return;}
+function stopVoice(){
+  voiceGeneration++;
+  if(narrator){narrator.onended=narrator.onerror=null;narrator.pause();narrator=null;}
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  Music.duck(false);
+}
+function setMuted(value){
+  muted=value;
+  $('niaVoice').textContent=muted?'Activar voz de Nia':'Silenciar a Nia';
+  if(muted&&voiceBusy){stopVoice();voiceBusy=false;}
+}
+$('niaVoice').onclick=()=>{
+  setMuted(!muted);
+  if(!muted&&lastFeedback&&!paused&&!state.done)speak(lastFeedback);
+  else render();
+  post('streamlit:setComponentValue',{value:{action:'nia_voice',muted},dataType:'json'});
+};
+function speak(text,index=lastIndex){
+  stopVoice();lastFeedback=text;lastIndex=index;voiceBusy=!muted;render();
+  if(muted)return;
   const generation=voiceGeneration,parts=text.match(/[^.!?]+[.!?]?/g)||[text];let i=0;
   Music.duck(true);
-  function next(){if(generation!==voiceGeneration)return;if(i>=parts.length){Music.duck(false);voiceBusy=false;lastFeedback='';render();return;}
-    const utterance=new SpeechSynthesisUtterance(parts[i++]);utterance.lang='es-ES';utterance.rate=.96;
-    const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(voice)utterance.voice=voice;
+  function ended(){
+    if(generation!==voiceGeneration)return;
+    narrator=null;Music.duck(false);voiceBusy=false;lastFeedback='';render();
+  }
+  function next(){if(generation!==voiceGeneration)return;if(i>=parts.length){ended();return;}
+    if(!('speechSynthesis'in window)){voiceFailure();return;}
+    const utterance=new SpeechSynthesisUtterance(parts[i++]);utterance.lang='es-ES';utterance.rate=.93;utterance.pitch=.92;utterance.volume=.9;
+    const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
+    const voice=voices.find(v=>/Andrea|Elvira|Dalia|Laura|Paulina|Mónica/i.test(v.name))||voices[0];
+    if(voice){utterance.voice=voice;utterance.lang=voice.lang;}
     utterance.onend=next;utterance.onerror=()=>{if(generation===voiceGeneration)voiceFailure();};speechSynthesis.speak(utterance);
-  }next();
+  }
+  if(!voiceClips[index]){next();return;}
+  const audio=narrator=new Audio('data:audio/mpeg;base64,'+voiceClips[index]);
+  const fallback=()=>{
+    if(generation!==voiceGeneration||narrator!==audio)return;
+    audio.onerror=audio.onended=null;audio.pause();narrator=null;next();
+  };
+  audio.onended=ended;audio.onerror=fallback;
+  audio.play().catch(fallback);
 }
 function voiceFailure(){Music.duck(false);$('hint').textContent='La voz está bloqueada. Toca el mensaje de retroalimentación para reintentar antes de continuar.';resize();}
 $('feedback').tabIndex=0;
 $('feedback').onclick=()=>{if(voiceBusy&&lastFeedback)speak(lastFeedback);};
 $('feedback').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(voiceBusy&&lastFeedback)speak(lastFeedback);}};
-function musicLabel(){$('music').textContent=Music.playing?'♫ Silenciar':'♫ Música';$('music').setAttribute('aria-pressed',String(Music.playing));}
+function musicLabel(){$('music').textContent=Music.playing?'♫ Pausar música':'♫ Música';$('music').setAttribute('aria-pressed',String(Music.playing));}
 function art(stage){
   return `<span class="character stage-${stage}" aria-hidden="true"></span>`;
 }
@@ -86,7 +119,7 @@ function render(){
     for(const [tag,cls,text] of [['b','',f.name],['small','',f.detail],['span','recipient','Para '+f.recipient]]){const el=document.createElement(tag);el.className=cls;el.textContent=text;button.append(el);}
     if(used){const mark=document.createElement('span');mark.className='check';mark.textContent=f.good?'✓':'✕';button.append(mark);}
     button.onclick=()=>choose(i);button.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='copy';};return button;}));
-  $('next').disabled=!stats.ready||voiceBusy;$('next').textContent=state.stage===stages.length-1?'FINALIZAR Y ESCUCHAR REPASO →':'SIGUIENTE ETAPA →';
+  $('next').disabled=!stats.ready||voiceBusy;$('next').textContent=state.stage===stages.length-1?'FINALIZAR Y REPASAR →':'SIGUIENTE ETAPA →';
   const remaining=stats.target-stats.stageGood;
   $('hint').textContent=voiceBusy?'Escucha la explicación antes de elegir otra acción o avanzar.':stats.ready?'¡Etapa completada! Puedes seguir explorando o avanzar.':`Descubre ${remaining} ${remaining===1?'elección adecuada':'elecciones adecuadas'} más para avanzar.`;
   if(state.done)renderSummary(stats);resize();
@@ -105,7 +138,7 @@ function choose(index){
   $('reaction').textContent=f.good?'¡Muy bien! ★':'Repasemos juntas';
   clearTimeout(emotionTimer);$('dropzone').classList.remove('error','success');$('dropzone').classList.add(f.good?'success':'error');
   emotionTimer=setTimeout(()=>$('dropzone').classList.remove('error','success'),1800);
-  Music.effect(f.good);speak((f.good?'Bien aplicado. ':'Revisemos esta decisión. ')+f.explanation);resize();
+  Music.effect(f.good);speak((f.good?'Bien aplicado. ':'Revisemos esta decisión. ')+f.explanation,index);resize();
 
 }
 function renderSummary(stats){
@@ -146,6 +179,8 @@ window.addEventListener('message',event=>{
   if(event.source!==window.parent||event.data?.type!=='streamlit:render')return;
   const args=event.data.args;if(!Array.isArray(args.stages)||!args.session)return;
   if(args.palette)$('vida-palette').textContent=args.palette;
+  voiceClips=args.voiceClips||[];
+  setMuted(Boolean(args.muted));
   loadArtwork(args.artwork);
   $('metricGuide').textContent=args.metric_guide||'';
   stages=args.stages;if(session!==args.session){session=args.session;let saved=null;try{saved=sessionStorage.getItem('vida-game-'+session);}catch(_){}state=saved?E.restore(saved,stages):E.fresh();}

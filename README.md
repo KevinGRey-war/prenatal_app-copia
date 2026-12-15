@@ -1,3 +1,13 @@
+## Voz de Nia
+
+La narración se inicia activada. Para leer sin audio, desactiva **Voz de Nia** antes de entrar o pulsa **Silenciar a Nia** en el menú o en una explicación. La elección dura toda la sesión y se puede cambiar en cualquier momento. La música, los efectos del juego y el micrófono se controlan por separado.
+
+Con la voz desactivada puedes avanzar al leer cada respuesta. Las guías y los repasos conservan el orden de las tarjetas y se recorren con **Siguiente paso**. Pulsa **Terminar repaso** al terminar la última tarjeta. Con la voz activada el avance espera al final de la explicación. Si el audio falla, puedes reintentarlo o cambiar al modo de lectura.
+
+La aplicación incluye los MP3 en `voice_assets`. Para actualizar los textos educativos, instala `piper-tts==1.9.2`, `lameenc==1.9.0` y NumPy en el entorno de desarrollo. Descarga el [modelo de Piper y su configuración](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) en la misma carpeta y ejecuta `python scripts/build_nia_voice.py ruta/es_ES-sharvard-medium.onnx`. El generador omite los archivos ya actualizados. El servidor en producción sirve los MP3 y el navegador puede usar una voz local de respaldo.
+
+Las grabaciones usan [Piper Sharvard medium](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD), locutora 1, con ajustes de tono, ritmo y pausas. Créditos del [corpus Sharvard](https://datashare.ed.ac.uk/handle/10283/574) bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) a [Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke](https://pubmed.ncbi.nlm.nih.gov/24863133/).
+
 ## Pregúntale a Nia · diciembre de 2026
 
 El apartado de asesoría incluye 170 preguntas en 21 temas. Abarca las primeras dudas sobre el embarazo, los controles, el parto, el posparto, la lactancia, el cuidado del recién nacido y el inicio de la alimentación complementaria. Cada explicación tiene audio, ejemplo y fuente educativa. Nia utiliza una biblioteca local. Ante una consulta personal, ambigua o sin cobertura, ofrece contacto con el equipo de salud. Las señales de alarma reconocidas tienen prioridad.
@@ -8,11 +18,11 @@ Las preguntas escritas abren una ventana con Nia, su explicación hablada y el e
 
 En «Preguntar por voz», el micrófono se activa solo al tocar el botón y dar permiso. Nia deja de hablar mientras escucha. Al terminar la frase, se envía una sola consulta con el borrador y el dictado. Si el navegador termina sin marcar el texto como definitivo, se espera una última corrección y se utiliza la transcripción disponible. Comprueba la frase que aparece junto a «Escuché». Puedes tocar «Hacer otra pregunta» para repetirla. «Cancelar» restaura el borrador. Al salir o cambiar de pestaña se cancela la escucha.
 
-El dictado usa el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) en español. Puede requerir conexión y procesar la voz en línea. La aplicación recibe el texto y no guarda grabaciones de pacientes. Si el navegador no admite el reconocimiento, toca «Dictar con el teclado» y usa el micrófono de tu teclado si está disponible. Ese modo envía la pregunta tras tres segundos sin cambios. La escritura normal conserva el envío manual. Si el navegador bloquea la reproducción automática, toca «Escuchar» en la respuesta.
+El dictado usa el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) en español. Puede requerir conexión y procesar la voz en línea. La aplicación recibe el texto y no guarda grabaciones de pacientes. Si el navegador no admite el reconocimiento, toca «Dictar con el teclado» y usa el micrófono de tu teclado si está disponible. Ese modo envía la pregunta tras tres segundos sin cambios. La escritura normal conserva el envío manual. Si el navegador bloquea la reproducción automática, toca la ilustración de Nia en la respuesta o elige leer sin voz.
 
 La consulta conserva hasta seis intercambios en la sesión y los elimina al salir. No genera participaciones, resultados de ranking ni informes clínicos. Al abandonar el apartado se desmonta el reproductor.
 
-`nia_knowledge.py` reúne las respuestas y revisa los avisos de seguridad antes de buscar coincidencias. Añade las nuevas fichas en `nia_lessons.py` y genera su voz con `scripts/build_voice_assets.py`. En `nia_language.py` se mantienen las expresiones equivalentes, los ejemplos de preguntas y las palabras de contexto que pueden variar según el tema. El servidor y el buscador usan las mismas reglas. «¿Desde qué semana se mueve mi bebé?» y «¿Cuándo empiezo a sentir las pataditas?» llevan a la misma explicación. «Mi bebé dejó de moverse» activa el aviso de atención inmediata.
+`nia_knowledge.py` reúne las respuestas y revisa los avisos de seguridad antes de buscar coincidencias. Añade las nuevas fichas en `nia_lessons.py` y genera su voz con `scripts/build_nia_voice.py`. En `nia_language.py` se mantienen las expresiones equivalentes, los ejemplos de preguntas y las palabras de contexto que pueden variar según el tema. El servidor y el buscador usan las mismas reglas. «¿Desde qué semana se mueve mi bebé?» y «¿Cuándo empiezo a sentir las pataditas?» llevan a la misma explicación. «Mi bebé dejó de moverse» activa el aviso de atención inmediata.
 
 # Vida Nueva - Cuidado Prenatal Inteligente
 
@@ -126,7 +136,7 @@ Las categorías aprobadas para el aprendizaje son 0–6 aciertos: riesgo educati
 
 Validación: `python -m unittest discover -s tests -v`. Las pruebas comprueban conservación exacta de estilos y preguntas originales, cinco etapas, diez preguntas en cada sección nueva, explicaciones con ejemplos y audios completos.
 
-Para regenerar los audios en Windows, se necesita una voz SAPI española e instalar `lameenc==1.9.0` solo para desarrollo; ejecutar `python scripts/build_voice_assets.py`. El despliegue no necesita Windows ni lameenc.
+La generación actual se explica en «Voz de Nia». El generador de Windows queda como referencia histórica.
 
 Esta ampliación se publica únicamente en `KevinGRey-war/prenatal_app-copia`. No modifica el repositorio ni el despliegue originales.
 

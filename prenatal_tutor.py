@@ -1,4 +1,4 @@
-"""Sequential spoken feedback. Only an ended queue unlocks the next activity."""
+"""Sequential feedback with narrated and self-paced reading modes."""
 import base64
 import hashlib
 import json
@@ -8,6 +8,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from voice_feedback import clip_path
 from prenatal_theme import PALETTE
+from nia_voice import voice_settings
 
 
 def _spoken_card(card):
@@ -31,7 +32,7 @@ def consultation_input(stage_index, stage_label, *, reply=None):
             token='nia-voice-' + st.session_state.nia_response_id,
             voiceReply=dict(question=st.session_state.portal_chat[-2]['text'],
                             urgent=bool(reply.get('urgent'))),
-            palette=PALETTE, advice=True, key='nia_search', default=None,
+            palette=PALETTE, advice=True, **voice_settings('nia_search'), default=None,
         )
     featured = [
         ['primer-control', 'ecografia', 'nauseas'],
@@ -43,7 +44,7 @@ def consultation_input(stage_index, stage_label, *, reply=None):
     return _tutor_component()(
         cards=[_spoken_card(INTRO)], token='nia-home-v4-' + str(stage_index),
         discovery=dict(suggestion_data(), featured=featured, stage=stage_label),
-        palette=PALETTE, advice=True, key='nia_search', default=None,
+        palette=PALETTE, advice=True, **voice_settings('nia_search'), default=None,
     )
 
 
@@ -58,6 +59,7 @@ def show_tutor(cards, context, compact=False, overlay=False, guided=False, advic
         return True
     payload = [_spoken_card(card) for card in cards]
     component = _tutor_component()
+    settings = voice_settings('tutor_' + token)
     if overlay:
         st.markdown('''<style>
         .st-key-animated_review_overlay {position:fixed!important;inset:0;z-index:999990;
@@ -66,9 +68,9 @@ def show_tutor(cards, context, compact=False, overlay=False, guided=False, advic
         .st-key-animated_review_overlay iframe {border-radius:28px;box-shadow:0 24px 80px var(--vn-overlay);}
         </style>''', unsafe_allow_html=True)
         with st.container(key='animated_review_overlay'):
-            result = component(palette=PALETTE, cards=payload, token=token, compact=False, key='tutor_' + token, default=None)
+            result = component(palette=PALETTE, cards=payload, token=token, compact=False, overlay=True, **settings, default=None)
     else:
-        result = component(palette=PALETTE, cards=payload, token=token, compact=compact, guided=guided, advice=advice, key='tutor_' + token, default=None)
+        result = component(palette=PALETTE, cards=payload, token=token, compact=compact, guided=guided, advice=advice, **settings, default=None)
     ready = isinstance(result, dict) and result.get('token') == token and result.get('completed') == len(cards)
     if overlay and ready:
         st.session_state[completed_key] = True

@@ -6,6 +6,8 @@ import uuid
 import streamlit as st
 import streamlit.components.v1 as components
 from prenatal_theme import PALETTE
+from nia_voice import voice_settings
+from voice_feedback import clip_path
 
 ROOT = Path(__file__).parent / "gestation_game"
 
@@ -116,6 +118,18 @@ def game_stages(stage_name):
     raise ValueError('La etapa del juego debe coincidir con una etapa válida del test.')
 
 
+def game_line(choice):
+    return ('Bien aplicado. ' if choice['good'] else 'Revisemos esta decisión. ') + choice['explanation']
+
+
+def stage_clips(stage):
+    clips = []
+    for choice in stage['foods']:
+        path = clip_path(game_line(choice))
+        clips.append(base64.b64encode(path.read_bytes()).decode('ascii') if path.is_file() else '')
+    return clips
+
+
 def show_game(database_path=None, participant=None, *, stage_name):
     stages = game_stages(stage_name)
     st.markdown('''<style>
@@ -137,7 +151,10 @@ def show_game(database_path=None, participant=None, *, stage_name):
     result = game(palette=PALETTE, stages=stages, session=st.session_state.nutrition_session, sources=SOURCES,
          metric_guide=GAME_METRIC_GUIDE,
          artwork=artwork_payload(),
-         key="gestation_nutrition_" + st.session_state.nutrition_session, default=None)
+         voiceClips=stage_clips(stages[0]),
+         **voice_settings("gestation_nutrition_" + st.session_state.nutrition_session), default=None)
+    if isinstance(result, dict) and result.get('action') == 'nia_voice':
+        return None
     if result is not None and database_path and participant:
         from learning_score import validated_game_score, save_score
         import sqlite3

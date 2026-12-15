@@ -11,6 +11,7 @@ from learning_guides import MODULES, guide_cards, warning_cards, warning_catalog
 from portal_store import record_event, get_contacts, ACTIVITIES, valid_contact
 from portal_progress import stage_progress
 from portal_art import illustration
+from nia_voice import is_muted, toggle_voice
 from learning_metrics import game_accuracy, game_risk, show_game_risk
 
 
@@ -123,7 +124,11 @@ def render_portal(path, bank, prepare, pool):
 
 
 def show_dashboard(path):
-    st.markdown('<div class="portal-top">'+illustration('play', STAGES.index(st.session_state.trimestre))+'<div><p class="portal-kicker">VIDA NUEVA · CUIDADO MATERNO INFANTIL</p><h1>Aprende. Cuídate. Decide.</h1></div></div>', unsafe_allow_html=True)
+    with st.container(horizontal=True, key='nia_menu_header', vertical_alignment='center'):
+        st.markdown('<div class="portal-top">'+illustration('play', STAGES.index(st.session_state.trimestre))+'<div><p class="portal-kicker">VIDA NUEVA · CUIDADO MATERNO INFANTIL</p><h1>Aprende. Cuídate. Decide.</h1></div></div>', unsafe_allow_html=True)
+        st.button('Activar voz de Nia' if is_muted() else 'Silenciar a Nia', key='nia_menu_sound',
+                  icon=':material/volume_off:' if is_muted() else ':material/volume_up:',
+                  on_click=toggle_voice, width='content')
     st.markdown(f'<p class="portal-sub">Hola, {html.escape(st.session_state.user)}. Elige tu etapa y cómo quieres aprender.</p>', unsafe_allow_html=True)
     selected = st.selectbox('Tu etapa de cuidado', STAGES,
                             index=STAGES.index(st.session_state.trimestre), format_func=lambda s: LABELS[s], key='portal_stage',
@@ -136,7 +141,7 @@ def show_dashboard(path):
     cols = st.columns(3)
     for col, kind, title, desc, button, target in zip(cols,
             ['learn', 'play', 'help'], ['Puntos clave', '¿Quieres jugar?', '¿Necesitas asesoría?'],
-            ['Cuidados y señales de alarma, en 5 módulos con voz.', 'Practica cómo actuar ante una situación de tu etapa.', 'Resuelve dudas con Nia o consulta a tu equipo de salud.'],
+            ['Cuidados y señales de alarma en 5 módulos a tu ritmo.', 'Practica cómo actuar ante una situación de tu etapa.', 'Resuelve dudas con Nia o consulta a tu equipo de salud.'],
             ['EXPLORAR MI ETAPA', 'JUGAR AHORA', 'CONSULTAR CON NIA'],
             ['puntos_clave', 'juego', 'asesoria']):
         with col:
@@ -215,11 +220,12 @@ def show_lesson_card(path, stage):
         current = ' aria-current="step"' if i == index else ''
         items.append(f'<li class="{state}"{current} aria-label="Módulo {i+1}: {html.escape(lesson["title"])}"><span>{marker}</span><div><small>MÓDULO {i+1}</small>{html.escape(lesson["title"])}</div></li>')
     st.markdown(f'<ol class="guide-path" style="--module-count:{count}" aria-label="Tu recorrido de aprendizaje">'+''.join(items)+'</ol>', unsafe_allow_html=True)
-    st.markdown(f'<div class="guide-module-heading"><div><span class="eyebrow">MÓDULO {index+1} DE {count} · {html.escape(sub)}</span><h2>{html.escape(title)}</h2></div><span class="guide-voice-label">Voz automática · 3 pasos</span></div>', unsafe_allow_html=True)
+    mode = 'Lectura' if is_muted() else 'Voz automática'
+    st.markdown(f'<div class="guide-module-heading"><div><span class="eyebrow">MÓDULO {index+1} DE {count} · {html.escape(sub)}</span><h2>{html.escape(title)}</h2></div><span class="guide-voice-label">{mode} · 3 pasos</span></div>', unsafe_allow_html=True)
     ready = show_tutor(guide_cards(stage, index), guide_context('lesson', stage, index), guided=True)
     if ready:
         seen.add(index)
-    st.caption(f'{len(seen)} de {count} módulos escuchados · [Fuente de este módulo]({source})')
+    st.caption(f'{len(seen)} de {count} módulos completados · [Fuente de este módulo]({source})')
     left, right = st.columns(2)
     if left.button('← ANTERIOR', disabled=index == 0, use_container_width=True):
         st.session_state.lesson_index -= 1
@@ -236,7 +242,7 @@ def show_lesson_card(path, stage):
                 finish_activity(path, 'learn')
                 route('actividades')
     if not ready:
-        st.caption('Escucha los tres pasos para continuar. Puedes consultar las señales de alarma o volver al menú en cualquier momento.')
+        st.caption('Repasa los tres pasos para continuar. Puedes consultar las señales de alarma o volver al menú en cualquier momento.')
     st.caption('Las señales de alarma no son exclusivas de una etapa. La guía es educativa y no sustituye tu atención.')
 
 
@@ -331,7 +337,7 @@ def show_signals(path):
         st.success(title) if answer['correct'] else st.warning(title)
         st.write(row['reason'])
         st.markdown(f'[Fuente educativa]({row["source"]})')
-        ready = show_tutor([dict(title=title, text=title+'. '+row['reason'])], f"signal-{state['index']}", compact=True)
+        ready = show_tutor([dict(title=title, text=title+'. '+row['reason'], textShown=True)], f"signal-{state['index']}", compact=True)
         if st.button('CONTINUAR', disabled=not ready, use_container_width=True):
             state['index'] += 1
             state['checked'] = False
@@ -360,7 +366,7 @@ def show_professional_contacts(path):
 
 # The consultation uses a standard dismissible dialog, independent of the
 # mandatory end-of-activity review and its completion token.
-@st.dialog('Nia te explica', width='medium')
+@st.dialog('Nia te explica', width='medium', on_dismiss='rerun')
 def show_nia_answer(path, response, context):
     from nia_knowledge import narration_card
     from prenatal_tutor import show_tutor
