@@ -2,7 +2,13 @@
 
 La narración se inicia activada. Para leer sin audio, desactiva **Voz de Nia** antes de entrar o pulsa **Silenciar a Nia** en el menú o en una explicación. La elección dura toda la sesión y se puede cambiar en cualquier momento. La música, los efectos del juego y el micrófono se controlan por separado.
 
-Con la voz desactivada puedes avanzar al leer cada respuesta. Las guías y los repasos conservan el orden de las tarjetas y se recorren con **Siguiente paso**. Pulsa **Terminar repaso** al terminar la última tarjeta. Con la voz activada el avance espera al final de la explicación. Si el audio falla, puedes reintentarlo o cambiar al modo de lectura.
+En el test y en **Reconoce la señal**, la recomendación aparece por escrito al verificar la respuesta. Puedes pulsar **Continuar** aunque Nia esté hablando. En **Cuidar una vida** puedes elegir la siguiente tarjeta mientras suena la explicación anterior. El juego sigue requiriendo las cinco acciones adecuadas y mantiene la misma puntuación.
+
+**Detener audio** interrumpe solo la explicación actual. **Escuchar** la reproduce desde el principio. Puedes elegir la velocidad de las actividades entre 1×, 1,25× y 1,5×. En las guías y los repasos puedes avanzar con **Siguiente paso**. En los cierres también puedes **Omitir repaso** sin cambiar el resultado.
+
+## Contactar a un profesional
+
+Desde el menú puedes abrir el directorio sin hacer una consulta a Nia. También está disponible en la pantalla de Nia, en sus respuestas, al terminar las actividades, en el progreso y en el ranking. En el ranking aparece desplegado. Cada enlace abre el canal configurado del profesional. La aplicación no adjunta la consulta ni los resultados y la paciente decide si envía un mensaje. Ante una urgencia, busca atención inmediata sin esperar una respuesta por WhatsApp.
 
 La aplicación incluye los MP3 en `voice_assets`. Para actualizar los textos educativos, instala `piper-tts==1.9.2`, `lameenc==1.9.0` y NumPy en el entorno de desarrollo. Descarga el [modelo de Piper y su configuración](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) en la misma carpeta y ejecuta `python scripts/build_nia_voice.py ruta/es_ES-sharvard-medium.onnx`. El generador omite los archivos ya actualizados. El servidor en producción sirve los MP3 y el navegador puede usar una voz local de respaldo.
 

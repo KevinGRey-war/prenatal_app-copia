@@ -118,6 +118,21 @@ class PortalFlowTests(unittest.TestCase):
         self.app.run()
         self.assertFalse(self.app.exception)
 
+    def test_missing_directory_does_not_block_progress(self):
+        with patch.dict(os.environ, {'PROFESSIONAL_CONTACTS_JSON': 'invalid'}):
+            self.click('MI PROGRESO Y RESULTADOS')
+            self.assertEqual(self.app.session_state['fase'], 'progreso')
+            self.assertTrue(any('Utiliza el teléfono' in info.value for info in self.app.info))
+            self.assertFalse(self.app.get('link_button'))
+
+    def test_direct_professional_contact_does_not_start_nia_or_an_activity(self):
+        self.click('Contactar a un profesional')
+        self.assertEqual(self.app.session_state['fase'], 'etapa')
+        self.assertEqual(len(self.app.get('link_button')), 3)
+        self.assertFalse(self.tutor.called)
+        self.assertFalse(self.app.session_state.filtered_state.get('portal_chat'))
+        self.assertEqual(read_events(self.path), [])
+
     def test_nia_selected_question_is_narrated_once_without_creating_activity_results(self):
         event = dict(action='ask', nonce='q1', id='agarre', question='agar')
         with patch('prenatal_tutor.consultation_input', return_value=event):
@@ -125,6 +140,7 @@ class PortalFlowTests(unittest.TestCase):
             self.assertTrue(self.tutor.call_args.kwargs['advice'])
             self.assertEqual(self.app.session_state['nia_response']['id'], 'agarre')
             self.assertEqual(self.tutor.call_args.args[0][0]['title'], '¿Qué favorece un buen agarre?')
+            self.assertEqual(len(self.app.get('link_button')), 3)
             self.tutor.reset_mock()
             self.rebind_after_navigation()
             self.tutor.assert_not_called()
@@ -292,7 +308,7 @@ class PortalFlowTests(unittest.TestCase):
         self.assertFalse(next(b for b in self.app.button if b.label == 'SIGUIENTE MÓDULO →').disabled)
         self.tutor.return_value = False
         self.click('SIGUIENTE MÓDULO →')
-        # A callback claiming to click a disabled button cannot skip narration.
+        # A module still needs all its cards, even when read manually.
         self.assertEqual(self.app.session_state['lesson_index'], 0)
         self.tutor.return_value = True
         self.app.run()
@@ -354,7 +370,7 @@ class PortalFlowTests(unittest.TestCase):
         self.assertEqual(detail.iloc[0]['Situación por reforzar'], 'Situación real de prueba')
         self.assertEqual(detail.iloc[0]['Ejemplo para orientar'], 'Cómo pedir ayuda')
 
-    def test_signal_game_feedback_gate_recap_and_admin_record(self):
+    def test_signals_can_advance_during_narration_and_offer_contacts_at_end(self):
         self.click('Ver test y otras actividades')
         self.click('RECONOCER SEÑALES')
         for i in range(8):
@@ -365,9 +381,8 @@ class PortalFlowTests(unittest.TestCase):
                 correct = not correct
             self.tutor.return_value = False
             self.click('PEDIR AYUDA AHORA' if correct else 'CUIDADO COTIDIANO')
-            self.assertTrue(next(b for b in self.app.button if b.label == 'CONTINUAR').disabled)
-            self.tutor.return_value = True
-            self.app.run()
+            self.assertFalse(next(b for b in self.app.button if b.label == 'CONTINUAR').disabled)
+            self.assertTrue(any(row['reason'] in m.value for m in self.app.markdown))
             self.click('CONTINUAR')
         rows = read_events(self.path)
         self.assertEqual(len(rows), 1)
@@ -380,6 +395,7 @@ class PortalFlowTests(unittest.TestCase):
         self.assertTrue(next(b for b in self.app.button if b.label == 'VOLVER A MIS ACTIVIDADES').disabled)
         self.tutor.return_value = True
         self.app.run()
+        self.assertEqual(len(self.app.get('link_button')), 3)
         self.click('VOLVER A MIS ACTIVIDADES')
         self.assertEqual(len(read_events(self.path)), 1)
 

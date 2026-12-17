@@ -55,3 +55,14 @@
  header .brand .eyebrow{display:none}
  header .tools{gap:4px}
 }
+#clipTools:not([hidden]) {display:flex;gap:6px;align-items:center;flex-shrink:0}
+#clipRate,#clipToggle {
+  min-height:36px;padding:6px 9px;font:inherit;font-weight:650;font-size:13px;
+  border:1px solid var(--vn-stroke);background:var(--vn-soft);color:var(--vn-deep);border-radius:12px;cursor:pointer
+}
+#clipRate:focus-visible {outline:3px solid var(--vn-mark)}
+@media(max-width:768px){
+  #game .actions {display:flex;flex-flow:column;align-items:stretch;gap:10px}
+  #clipTools {justify-content:center}
+  #clipRate,#clipToggle {min-height:44px}
+}

@@ -121,6 +121,7 @@ def render_portal(path, bank, prepare, pool):
                 show_advice(path)
         elif phase == 'progreso':
             show_progress()
+            contact_panel(path)
 
 
 def show_dashboard(path):
@@ -141,7 +142,7 @@ def show_dashboard(path):
     cols = st.columns(3)
     for col, kind, title, desc, button, target in zip(cols,
             ['learn', 'play', 'help'], ['Puntos clave', '¿Quieres jugar?', '¿Necesitas asesoría?'],
-            ['Cuidados y señales de alarma en 5 módulos a tu ritmo.', 'Practica cómo actuar ante una situación de tu etapa.', 'Resuelve dudas con Nia o consulta a tu equipo de salud.'],
+            ['Cuidados y señales de alarma en 5 módulos a tu ritmo.', 'Practica cómo actuar ante una situación de tu etapa.', 'Pregunta a Nia o escribe a un profesional por WhatsApp.'],
             ['EXPLORAR MI ETAPA', 'JUGAR AHORA', 'CONSULTAR CON NIA'],
             ['puntos_clave', 'juego', 'asesoria']):
         with col:
@@ -159,6 +160,9 @@ def show_dashboard(path):
                     route(target)
             if kind == 'play' and st.button('Ver test y otras actividades', key='portal_other_activities', type='tertiary', use_container_width=True):
                 route('actividades')
+            if kind == 'help' and st.button('Contactar a un profesional', key='portal_professionals',
+                                            icon=':material/chat:', width='stretch'):
+                show_nia_contacts(path)
     with st.container(key='portal_dashboard_footer'):
         motion, progress_button, exit_button = st.columns([1.1, 1.8, .65], vertical_alignment='center')
         with motion:
@@ -241,6 +245,7 @@ def show_lesson_card(path, stage):
             if ready and len(seen) == count:
                 finish_activity(path, 'learn')
                 route('actividades')
+        contact_panel(path)
     if not ready:
         st.caption('Repasa los tres pasos para continuar. Puedes consultar las señales de alarma o volver al menú en cualquier momento.')
     st.caption('Las señales de alarma no son exclusivas de una etapa. La guía es educativa y no sustituye tu atención.')
@@ -311,6 +316,8 @@ def show_signals(path):
         ready = show_tutor(cards, 'signals-final', overlay=True)
         show_game_risk(score)
         st.caption('Se conserva la métrica: menos de 70 % alto; 70 % a menos de 90 % leve; 90–100 % sin riesgo educativo.')
+        if ready:
+            contact_panel(path)
         if st.button('VOLVER A MIS ACTIVIDADES', disabled=not ready, use_container_width=True):
             route('actividades')
         return
@@ -337,8 +344,8 @@ def show_signals(path):
         st.success(title) if answer['correct'] else st.warning(title)
         st.write(row['reason'])
         st.markdown(f'[Fuente educativa]({row["source"]})')
-        ready = show_tutor([dict(title=title, text=title+'. '+row['reason'], textShown=True)], f"signal-{state['index']}", compact=True)
-        if st.button('CONTINUAR', disabled=not ready, use_container_width=True):
+        show_tutor([dict(title=title, text=title+'. '+row['reason'], textShown=True)], f"signal-{state['index']}", compact=True)
+        if st.button('CONTINUAR', use_container_width=True):
             state['index'] += 1
             state['checked'] = False
             st.rerun()
@@ -354,18 +361,38 @@ def save_nia_response(question, response):
 
 
 def show_professional_contacts(path):
-    st.write('Elige a un profesional para recibir orientación o pedir una derivación. Tu pregunta no se envía automáticamente.')
-    contacts = [c for c in get_contacts(path) if c.get('name') and valid_contact(c.get('url', ''))]
+    st.caption('Ante una urgencia, acude a emergencias sin esperar una respuesta por WhatsApp.')
+    # A directory configuration issue should never prevent access to results.
+    try:
+        entries = get_contacts(path)
+    except (sqlite3.Error, OSError, ValueError):
+        entries = []
+    contacts = []
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get('name'), str) or not entry['name'].strip():
+            continue
+        url = entry.get('url')
+        try:
+            if isinstance(url, str) and valid_contact(url):
+                contacts.append(entry)
+        except ValueError:
+            continue
+    if contacts:
+        st.write('Elige con quién hablar. Tú decides qué escribir y cuándo enviarlo. Tu conversación con Nia queda aquí.')
     for info in contacts:
         label = ('WhatsApp · ' if info['url'].startswith('https://wa.me/') else 'Contactar · ') + info['name']
         st.link_button(label, info['url'], width='stretch')
     if not contacts:
-        st.info('Utiliza el teléfono o canal que te entregaron en tus controles; no hay un contacto configurado aquí.')
-    st.caption('WhatsApp no garantiza una respuesta inmediata. Ante una urgencia, acude al servicio de emergencias sin esperar un mensaje.')
+        st.info('Utiliza el teléfono o canal que te entregaron en tus controles. Aún no hay un contacto configurado aquí.')
 
 
-# The consultation uses a standard dismissible dialog, independent of the
-# mandatory end-of-activity review and its completion token.
+def contact_panel(path, *, expanded=False):
+    # Opening the panel is local to the page. It must not resubmit an activity.
+    with st.container(key='professional_panel'):
+        with st.expander('Contactar a un profesional', icon=':material/chat:', expanded=expanded):
+            show_professional_contacts(path)
+
+
 @st.dialog('Nia te explica', width='medium', on_dismiss='rerun')
 def show_nia_answer(path, response, context):
     from nia_knowledge import narration_card
@@ -374,13 +401,12 @@ def show_nia_answer(path, response, context):
         if response.get('urgent'):
             st.error('Busca atención inmediata si esto te ocurre ahora. No esperes la voz ni un mensaje de WhatsApp.')
         show_tutor([narration_card(response)], context, advice=True)
-        if response.get('refer'):
-            show_professional_contacts(path)
+        contact_panel(path, expanded=bool(response.get('refer')))
         if st.button('Hacer otra pregunta', key='nia_again', width='stretch'):
             st.rerun()
 
 
-@st.dialog('Equipo de salud', width='medium')
+@st.dialog('Contactar a un profesional', width='medium')
 def show_nia_contacts(path):
     with st.container(key='nia_contacts'):
         show_professional_contacts(path)
@@ -417,8 +443,8 @@ def show_advice(path):
                     st.session_state.nia_voice_open = True
                     st.rerun()
                 show_nia_answer(path, response, 'nia-advice-' + st.session_state.nia_response_id)
-    if reply and reply.get('refer'):
-        show_professional_contacts(path)
+    if reply:
+        contact_panel(path, expanded=bool(reply.get('refer')))
     history = st.session_state.get('portal_chat', [])
     if history:
         with st.expander('Mis consultas de esta sesión'):

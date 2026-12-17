@@ -1046,7 +1046,10 @@ elif st.session_state.fase == "juego":
 
 elif st.session_state.fase == "repaso_juego":
     from journey_completion import show_game_review
+    from patient_portal import contact_panel
     ready = show_game_review()
+    if ready:
+        contact_panel(RANKING_DB_PATH)
     matching_test = st.session_state.get('test_stage', st.session_state.trimestre) == st.session_state.trimestre
     if st.session_state.test_completed and matching_test:
         if st.button("VER RANKING", disabled=not ready, use_container_width=True):
@@ -1058,12 +1061,13 @@ elif st.session_state.fase == "repaso_juego":
 
 elif st.session_state.fase == "ranking":
 
-    from journey_completion import show_game_review
+    from patient_portal import contact_panel
     st.markdown("<h1 class='screen-title'>¡Recorrido completado!</h1>", unsafe_allow_html=True)
     st.caption("Tu resultado del test y de Cuidar una vida · Reconoce la señal tiene su seguimiento independiente.")
     show_learning_ranking(RANKING_DB_PATH, st.session_state.user,
                           current_test=st.session_state.journey_test_score,
                           current_game=st.session_state.journey_game_score)
+    contact_panel(RANKING_DB_PATH, expanded=True)
     if st.button("VOLVER AL MENÚ", use_container_width=True):
         st.session_state.fase = "etapa"
         st.rerun()
@@ -1273,10 +1277,12 @@ elif st.session_state.fase == "test":
         else:
 
             from prenatal_tutor import show_tutor
-            ready = show_tutor([{'title': 'Correcto' if st.session_state.correcto else 'Vamos a reforzar',
-                                'text': st.session_state.fb}], f'question-{st.session_state.idx}', compact=True)
+            # Keep the recommendation readable even if the audio frame is still loading.
+            st.write(st.session_state.fb)
+            show_tutor([{'title': 'Correcto' if st.session_state.correcto else 'Vamos a reforzar',
+                         'text': st.session_state.fb, 'textShown': True}], f'question-{st.session_state.idx}', compact=True)
 
-            if st.button("CONTINUAR", disabled=not ready):
+            if st.button("CONTINUAR"):
 
                 st.session_state.idx += 1
 
@@ -1360,6 +1366,9 @@ elif st.session_state.fase == "final":
     """, unsafe_allow_html=True)
 
     review_ready = show_survey_review(st.session_state.trimestre)
+    if review_ready:
+        from patient_portal import contact_panel
+        contact_panel(RANKING_DB_PATH)
 
     st.caption("Ya aprendiste las ideas principales. Puedes practicar con mamá o volver a elegir una actividad.")
     if st.button("CONTINUAR AL JUEGO", disabled=not review_ready, use_container_width=True):

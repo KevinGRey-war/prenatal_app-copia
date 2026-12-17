@@ -55,7 +55,10 @@ def show_tutor(cards, context, compact=False, overlay=False, guided=False, advic
     token = hashlib.sha256((attempt + context + json.dumps(cards, ensure_ascii=False)).encode()).hexdigest()
     completed_key = 'review_finished_' + token
     if overlay and st.session_state.get(completed_key):
-        st.success('Repaso terminado. Ya puedes continuar.')
+        if st.session_state[completed_key] == 'skipped':
+            st.caption('Omitiste el repaso. Tu resultado se mantiene.')
+        else:
+            st.success('Repaso terminado. Ya puedes continuar.')
         return True
     payload = [_spoken_card(card) for card in cards]
     component = _tutor_component()
@@ -71,9 +74,11 @@ def show_tutor(cards, context, compact=False, overlay=False, guided=False, advic
             result = component(palette=PALETTE, cards=payload, token=token, compact=False, overlay=True, **settings, default=None)
     else:
         result = component(palette=PALETTE, cards=payload, token=token, compact=compact, guided=guided, advice=advice, **settings, default=None)
-    ready = isinstance(result, dict) and result.get('token') == token and result.get('completed') == len(cards)
-    if overlay and ready:
-        st.session_state[completed_key] = True
+    current = isinstance(result, dict) and result.get('token') == token
+    skipped = overlay and current and result.get('action') == 'skip_review'
+    ready = current and result.get('completed') == len(cards)
+    if overlay and (ready or skipped):
+        st.session_state[completed_key] = 'skipped' if skipped else True
         st.rerun()
     return ready
 

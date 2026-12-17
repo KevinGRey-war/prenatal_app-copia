@@ -3,6 +3,24 @@ from final_review import review_cards, survey_cards
 
 
 class FinalReviewTests(unittest.TestCase):
+    def test_skip_review_is_bound_to_this_attempt_and_does_not_claim_completion(self):
+        from unittest.mock import patch
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string("""import streamlit as st
+from prenatal_tutor import show_tutor
+ready = show_tutor([dict(title='Repaso', text='Explicación.')], 'practice', overlay=True)
+st.button('Siguiente', disabled=not ready)
+""")
+        with patch('prenatal_tutor.components.declare_component', return_value=lambda **kw: dict(token='stale', action='skip_review')):
+            app.run()
+        self.assertTrue(app.button[0].disabled)
+        with patch('prenatal_tutor.components.declare_component', return_value=lambda **kw: dict(token=kw['token'], action='skip_review')):
+            app.run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.button[0].disabled)
+        self.assertFalse(app.success)
+        self.assertIn('Omitiste', app.caption[0].value)
+
     def test_test_recap_excludes_correct_answers(self):
         rows = [dict(correct=True, question='No debe aparecer', selected='A', answer='A', feedback='', example='') for _ in range(10)]
         rows[4].update(correct=False, question='Error real', feedback='Motivo', example='Ejemplo útil')

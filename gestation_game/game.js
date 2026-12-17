@@ -4,6 +4,25 @@ const percent=value=>value===null?'—':value.toLocaleString('es-EC',{maximumFra
 let stages=[],state=E.fresh(),session='',paused=false,emotionTimer,lastHeight=0,voiceGeneration=0;
 let artworkReady=false,lastPublished='',voiceBusy=false,lastFeedback='';
 let muted=false,voiceClips=[],narrator=null,lastIndex=-1;
+let rate=1;
+try{rate=Number(sessionStorage.getItem('vida-nia-rate'));}catch(_){}
+if(![1,1.25,1.5].includes(rate))rate=1;
+$('clipRate').value=String(rate);
+$('clipRate').onchange=()=>{
+  rate=Number($('clipRate').value);
+  try{sessionStorage.setItem('vida-nia-rate',String(rate));}catch(_){}
+  if(narrator)narrator.playbackRate=rate;
+  else if(voiceBusy&&!paused)speak(lastFeedback);
+};
+function clipControls(){
+  $('clipTools').hidden=muted||!lastFeedback||state.done;
+  $('clipToggle').textContent=voiceBusy?'Detener audio':'Escuchar';
+}
+$('clipToggle').onclick=()=>{
+  if(paused||muted||!lastFeedback||state.done)return;
+  if(!voiceBusy){speak(lastFeedback);return;}
+  stopVoice();voiceBusy=false;clipControls();
+};
 const artworkUrls=[];
 function loadArtwork(artwork){
   if(artworkReady||!artwork?.characters||!artwork?.foods)return;
@@ -54,17 +73,17 @@ $('niaVoice').onclick=()=>{
   post('streamlit:setComponentValue',{value:{action:'nia_voice',muted},dataType:'json'});
 };
 function speak(text,index=lastIndex){
-  stopVoice();lastFeedback=text;lastIndex=index;voiceBusy=!muted;render();
+  stopVoice();lastFeedback=text;lastIndex=index;voiceBusy=!muted;clipControls();
   if(muted)return;
   const generation=voiceGeneration,parts=text.match(/[^.!?]+[.!?]?/g)||[text];let i=0;
   Music.duck(true);
   function ended(){
     if(generation!==voiceGeneration)return;
-    narrator=null;Music.duck(false);voiceBusy=false;lastFeedback='';render();
+    narrator=null;Music.duck(false);voiceBusy=false;clipControls();
   }
   function next(){if(generation!==voiceGeneration)return;if(i>=parts.length){ended();return;}
     if(!('speechSynthesis'in window)){voiceFailure();return;}
-    const utterance=new SpeechSynthesisUtterance(parts[i++]);utterance.lang='es-ES';utterance.rate=.93;utterance.pitch=.92;utterance.volume=.9;
+    const utterance=new SpeechSynthesisUtterance(parts[i++]);utterance.lang='es-ES';utterance.rate=.93*rate;utterance.pitch=.92;utterance.volume=.9;
     const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
     const voice=voices.find(v=>/Andrea|Elvira|Dalia|Laura|Paulina|Mónica/i.test(v.name))||voices[0];
     if(voice){utterance.voice=voice;utterance.lang=voice.lang;}
@@ -72,6 +91,7 @@ function speak(text,index=lastIndex){
   }
   if(!voiceClips[index]){next();return;}
   const audio=narrator=new Audio('data:audio/mpeg;base64,'+voiceClips[index]);
+  audio.preservesPitch=true;audio.playbackRate=rate;
   const fallback=()=>{
     if(generation!==voiceGeneration||narrator!==audio)return;
     audio.onerror=audio.onended=null;audio.pause();narrator=null;next();
@@ -79,16 +99,17 @@ function speak(text,index=lastIndex){
   audio.onended=ended;audio.onerror=fallback;
   audio.play().catch(fallback);
 }
-function voiceFailure(){Music.duck(false);$('hint').textContent='La voz está bloqueada. Toca el mensaje de retroalimentación para reintentar antes de continuar.';resize();}
-$('feedback').tabIndex=0;
-$('feedback').onclick=()=>{if(voiceBusy&&lastFeedback)speak(lastFeedback);};
-$('feedback').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(voiceBusy&&lastFeedback)speak(lastFeedback);}};
+function voiceFailure(){
+  stopVoice();voiceBusy=false;clipControls();
+  $('hint').textContent='Puedes seguir leyendo o tocar «Escuchar» para reintentar el audio.';resize();
+}
 function musicLabel(){$('music').textContent=Music.playing?'♫ Pausar música':'♫ Música';$('music').setAttribute('aria-pressed',String(Music.playing));}
 function art(stage){
   return `<span class="character stage-${stage}" aria-hidden="true"></span>`;
 }
 function render(){
   if(!stages.length)return;
+  clipControls();
   $('introText').textContent=stages.length===1?`Elegiste ${stages[0].name.toLowerCase()}. Practica con un caso de esta etapa: elige qué harías para cuidarte y pedir ayuda.`:'Aplica lo aprendido: elige acciones para cuidarte y pedir ayuda durante el embarazo y el posparto.';
   $('intro').hidden=state.started;$('board').hidden=!state.started||state.done;$('summary').hidden=!state.done;
   $('pause').disabled=!state.started||state.done;
@@ -113,19 +134,19 @@ function render(){
   $('decisionQuestion').textContent=s.prompt||'¿Qué harías tú?';
   const order=s.foods.map((_,i)=>i).sort((a,b)=>((a*7+artIndex*3)%9)-((b*7+artIndex*3)%9));
   $('foods').replaceChildren(...order.map(i=>{const f=s.foods[i],used=state.chosen.includes(`${state.stage}:${i}`),button=document.createElement('button');
-    button.type='button';button.className='food'+(used?' chosen '+(f.good?'good':'bad'):'');button.disabled=used||voiceBusy;button.draggable=!used&&!voiceBusy;
+    button.type='button';button.className='food'+(used?' chosen '+(f.good?'good':'bad'):'');button.disabled=used;button.draggable=!used;
     button.setAttribute('aria-label',`${f.name}. ${f.detail}. Para ${f.recipient}${used?'. Ya elegida':''}`);
     const icon=document.createElement('span');icon.className='emoji';icon.innerHTML=choiceArt(artIndex,i)||careIcon(f.icon);button.append(icon);
     for(const [tag,cls,text] of [['b','',f.name],['small','',f.detail],['span','recipient','Para '+f.recipient]]){const el=document.createElement(tag);el.className=cls;el.textContent=text;button.append(el);}
     if(used){const mark=document.createElement('span');mark.className='check';mark.textContent=f.good?'✓':'✕';button.append(mark);}
     button.onclick=()=>choose(i);button.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='copy';};return button;}));
-  $('next').disabled=!stats.ready||voiceBusy;$('next').textContent=state.stage===stages.length-1?'FINALIZAR Y REPASAR →':'SIGUIENTE ETAPA →';
+  $('next').disabled=!stats.ready;$('next').textContent=state.stage===stages.length-1?'FINALIZAR Y REPASAR →':'SIGUIENTE ETAPA →';
   const remaining=stats.target-stats.stageGood;
-  $('hint').textContent=voiceBusy?'Escucha la explicación antes de elegir otra acción o avanzar.':stats.ready?'¡Etapa completada! Puedes seguir explorando o avanzar.':`Descubre ${remaining} ${remaining===1?'elección adecuada':'elecciones adecuadas'} más para avanzar.`;
+  $('hint').textContent=stats.ready?'¡Etapa completada! Puedes avanzar.':`Elige ${remaining} ${remaining===1?'acción adecuada':'acciones adecuadas'} más. Puedes seguir sin esperar el audio.`;
   if(state.done)renderSummary(stats);resize();
 }
 function choose(index){
-  if(paused||voiceBusy)return;const before=state;state=E.choose(state,stages,index);if(before===state)return;
+  if(paused)return;const before=state;state=E.choose(state,stages,index);if(before===state)return;
   const f=stages[state.stage].foods[index];save();render();
   $('feedback').className='feedback '+(f.good?'good':'bad');$('feedback').replaceChildren();
   const title=document.createElement('strong');title.textContent=(f.good?'✓ Buena elección: ':'✕ Revisemos esta elección: ')+f.name;
@@ -160,7 +181,7 @@ $('pause').onclick=()=>{paused=true;$('board').inert=true;$('pausePanel').hidden
 $('resume').onclick=async()=>{paused=false;$('board').inert=false;$('pausePanel').hidden=true;await Music.start();musicLabel();$('pause').focus();if(voiceBusy&&lastFeedback)speak(lastFeedback);};
 $('learn').onclick=()=>{const s=stages[state.stage];$('lessonTitle').textContent=s.name;$('lessonText').textContent=s.lesson+' '+$('metricGuide').textContent;$('lesson').showModal();stopVoice();};
 $('closeLesson').onclick=()=>{$('lesson').close();if(voiceBusy&&lastFeedback)speak(lastFeedback);};
-$('next').onclick=()=>{if(paused||voiceBusy)return;const previous=state;state=E.next(state,stages);if(previous===state)return;stopVoice();save();
+$('next').onclick=()=>{if(paused)return;const previous=state;state=E.next(state,stages);if(previous===state)return;stopVoice();voiceBusy=false;lastFeedback='';save();
   $('feedback').className='feedback';$('feedback').textContent='Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?';render();
   if(state.done){const stats=E.stats(state,stages);Music.stop();musicLabel();
     publishFinal();

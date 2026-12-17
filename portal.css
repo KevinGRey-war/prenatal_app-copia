@@ -26,7 +26,7 @@
 .portal-lesson .eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--vn-accent);font-weight:700}
 .portal-lesson .practice{margin-top:20px;padding:14px 18px;background:var(--vn-soft);border-left:4px solid var(--vn-mark);border-radius:10px;color:var(--vn-body);line-height:1.6}
 .portal-callout{padding:13px 16px;background:var(--vn-soft);border:1px solid var(--vn-stroke);border-radius:14px;color:var(--vn-muted);font-size:13px;line-height:1.6}
-.signal-scene{padding:30px 24px;border-radius:22px;background:var(--vn-card);border:1px solid var(--vn-stroke);min-height:210px;text-align:center}
+.signal-scene{padding:30px 24px;margin-bottom:12px;border-radius:22px;background:var(--vn-card);border:1px solid var(--vn-stroke);min-height:210px;text-align:center}
 .signal-scene svg{width:72px;height:72px}.signal-scene h2{font-size:25px!important;line-height:1.45!important;color:var(--vn-body)!important;padding:12px 0!important}
 .st-key-portal_back button,.st-key-portal_exit button{background:var(--vn-paper)!important;border:1px solid var(--vn-stroke)!important;color:var(--vn-deep)!important;box-shadow:none!important}
 .st-key-portal_back button p,.st-key-portal_exit button p{color:var(--vn-deep)!important}
@@ -282,3 +282,10 @@ body:has(.st-key-patient_portal) [data-testid="stSelectboxVirtualDropdown"] [rol
 }
 .st-key-patient_dashboard .st-key-nia_menu_sound div.stButton>button:first-child:hover {background:var(--vn-tint)!important}
 .st-key-patient_dashboard .st-key-nia_menu_sound div.stButton>button:first-child :is(p,span){color:var(--vn-deep)!important}
+.st-key-patient_dashboard .st-key-portal_professionals div.stButton>button:first-child {
+ background:var(--vn-soft)!important;color:var(--vn-deep)!important;border:1px solid var(--vn-stroke)!important;
+ border-radius:13px!important;box-shadow:none!important;padding:7px 9px!important;min-height:44px!important;height:auto!important
+}
+.st-key-patient_dashboard .st-key-portal_professionals div.stButton>button:first-child :is(p,span){color:var(--vn-deep)!important}
+.st-key-patient_dashboard .st-key-portal_professionals div.stButton>button:first-child:hover{background:var(--vn-tint)!important}
+.st-key-nia_answer details summary {color:var(--vn-deep)!important;background:var(--vn-soft)!important}

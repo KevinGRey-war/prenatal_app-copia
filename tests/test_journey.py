@@ -50,9 +50,8 @@ class JourneyTests(unittest.TestCase):
                 choice = next(o for o in q['opts'] if o != q['corr']) if i == 0 else q['corr']
                 app.radio[0].set_value(choice).run()
                 next(b for b in app.button if b.label == 'VERIFICAR').click().run()
-                self.assertTrue(next(b for b in app.button if b.label == 'CONTINUAR').disabled)
-                tutor.return_value = True
-                app.run()
+                self.assertFalse(next(b for b in app.button if b.label == 'CONTINUAR').disabled)
+                self.assertTrue(any(app.session_state['fb'] in m.value for m in app.markdown))
                 next(b for b in app.button if b.label == 'CONTINUAR').click().run()
                 self.assertFalse(app.exception)
             self.assertEqual(app.session_state['fase'], 'final')
@@ -62,6 +61,7 @@ class JourneyTests(unittest.TestCase):
             self.assertTrue(next(b for b in app.button if b.label == 'CONTINUAR AL JUEGO').disabled)
             tutor.return_value = True
             app.run()
+            self.assertEqual(len(app.get('link_button')), 3)
             next(b for b in app.button if b.label == 'CONTINUAR AL JUEGO').click().run()
             self.assertEqual(app.session_state['fase'], 'juego')
             self.assertEqual(app.session_state['game_stage_name'], selected_stage)
@@ -87,8 +87,10 @@ class JourneyTests(unittest.TestCase):
             self.assertTrue(next(b for b in app.button if b.label == 'VER RANKING').disabled)
             tutor.return_value = True
             app.run()
+            self.assertEqual(len(app.get('link_button')), 3)
             next(b for b in app.button if b.label == 'VER RANKING').click().run()
             self.assertEqual(app.session_state['fase'], 'ranking')
+            self.assertEqual(len(app.get('link_button')), 3)
             self.assertTrue(any('86.7/100' in m.value for m in app.metric))
             next(b for b in app.button if b.label == 'FINALIZAR Y VOLVER AL INICIO').click().run()
             self.assertEqual(app.session_state['fase'], 'login')

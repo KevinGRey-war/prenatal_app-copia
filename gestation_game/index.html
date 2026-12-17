@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style id="vida-palette"></style><title>Cuidar una vida · Eventos obstétricos</title><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="playful.css?v=5"><link rel="stylesheet" href="desktop.css?v=6"><link rel="stylesheet" href="choice_art.css"></head>
+<style id="vida-palette"></style><title>Cuidar una vida · Eventos obstétricos</title><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="playful.css?v=5"><link rel="stylesheet" href="desktop.css?v=7"><link rel="stylesheet" href="choice_art.css"></head>
 <body><main id="game">
   <header><div><div class="brand"><img src="logo.svg" width="56" height="56" alt="Mamá y bebé · Cuidar una vida"><p class="eyebrow">VIDA NUEVA<br>CUIDADO MATERNO INFANTIL</p></div><h1>Cuidar una vida</h1></div>
     <div class="tools"><button id="niaVoice" class="soft" type="button">Silenciar a Nia</button><button id="music" class="soft" aria-pressed="false">♫ Música</button><button id="pause" class="soft" disabled>Ⅱ Pausa</button></div></header>
@@ -24,11 +24,20 @@
       <section class="pantry"><div class="pantry-title"><h3 id="decisionQuestion">¿Qué harías tú?</h3><span>Toca una tarjeta o arrástrala hacia mamá</span></div><div id="foods" class="foods"></div></section>
     </div>
     <div id="feedback" class="feedback" role="status" aria-live="polite">Piensa en lo aprendido: ¿qué harías para cuidarte en esta situación?</div>
-    <div class="actions"><p id="hint"></p><button id="next" class="primary" disabled>SIGUIENTE ETAPA →</button></div>
+    <div class="actions">
+      <p id="hint"></p>
+      <div id="clipTools" hidden>
+        <button id="clipToggle" type="button" class="soft">Detener audio</button>
+        <select id="clipRate" aria-label="Velocidad de la voz" title="Velocidad de la voz">
+          <option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+        </select>
+      </div>
+      <button id="next" class="primary" disabled>SIGUIENTE ETAPA →</button>
+    </div>
     <details class="reference"><summary>¿Cómo se calcula mi resultado?</summary><p id="metricGuide"></p></details>
   </section>
   <section id="summary" class="welcome" hidden><div id="completionArt" class="final-embrace" role="img" aria-label="Tu etapa de cuidado"></div><h2 id="completionTitle">¡Completaste tu práctica!</h2><p>¡Felicitaciones por completar tu aprendizaje y practicar decisiones de cuidado! Pedir ayuda también es una buena práctica. Esta escena celebra tu recorrido: las complicaciones no son culpa de la madre ni dependen de los puntos.</p><p id="finalScore"></p><p id="finalRisk"></p><h3>Tu repaso para cuidar mejor</h3><div id="review"></div><button id="restart" class="primary">VOLVER A EXPLORAR</button></section>
   <section id="pausePanel" class="overlay" hidden><div><span>☁</span><h2>Un momento para respirar</h2><p>Tu progreso está guardado en esta sesión.</p><button id="resume" class="primary">CONTINUAR EL JUEGO</button></div></section>
   <dialog id="lesson"><h2 id="lessonTitle"></h2><p id="lessonText"></p><button id="closeLesson" class="primary">ENTENDIDO</button></dialog>
   <footer><details><summary>Fuentes de aprendizaje</summary><div id="sources"></div><p>Material educativo. Para decisiones sobre tu embarazo o posparto, consulta a tu equipo de salud.</p></details></footer>
-</main><script src="music.js"></script><script src="engine.js"></script><script src="icons.js"></script><script src="choice_art.js"></script><script src="game.js?v=6"></script></body></html>
+</main><script src="music.js"></script><script src="engine.js"></script><script src="icons.js"></script><script src="choice_art.js"></script><script src="game.js?v=7"></script></body></html>

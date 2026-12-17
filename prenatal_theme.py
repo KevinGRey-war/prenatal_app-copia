@@ -70,6 +70,14 @@ def apply_theme():
     [data-testid="stExpander"] summary:hover {background:var(--vn-tint)!important}
     [data-testid="stExpander"] summary :is(p,span,svg) {color:var(--ink)!important}
     [data-testid="stExpander"] summary svg {fill:currentColor!important}
+    .st-key-professional_panel summary {min-height:48px;border-radius:12px}
+    .st-key-professional_panel summary p {font-weight:700!important}
+    .st-key-professional_panel [data-testid="stLinkButton"] a {
+        min-height:46px!important;border-radius:12px!important;background:var(--vn-soft)!important;
+        border:1px solid var(--vn-stroke)!important;color:var(--vn-deep)!important
+    }
+    .st-key-professional_panel [data-testid="stLinkButton"] a p {color:var(--vn-deep)!important}
+    .st-key-professional_panel [data-testid="stLinkButton"] a:hover {background:var(--vn-tint)!important}
     [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {
         background:var(--vn-soft)!important;color:var(--vn-deep)!important;
     }
